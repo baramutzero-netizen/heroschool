@@ -3,6 +3,9 @@ from split_assets import split_file
 src=split_file('game.html')   # 박혀 있는 그림 · 효과음은 assets/ 로 뺀다 (0928)
 from build_guard import validate_game_source
 validate_game_source(src)
+# 1203 — 본편은 새 원화 16직업 · 측면 전투판이다: game.html 위에 시험판 패치 사슬을 얹은 것을 원본으로 쓴다 (tools/gen/newart/build_v2.py · 그림은 assets/v2)
+import sys; sys.path.insert(0, 'tools/gen/newart'); import build_v2
+src = build_v2.source()
 STAMP=datetime.datetime.now().strftime('%m%d-%H%M')
 src=re.sub(r'const BUILD = "[^"]*";', 'const BUILD = "%s";' % STAMP, src, count=1)
 from build_strip import strip_dev

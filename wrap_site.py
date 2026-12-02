@@ -3,6 +3,9 @@ from split_assets import split_file
 src=split_file('game.html')   # 박혀 있는 그림 · 효과음은 assets/ 로 뺀다 (0928)
 from build_guard import validate_game_source
 validate_game_source(src)
+# 1203 — 본편은 새 원화 16직업 · 측면 전투판이다: game.html 위에 시험판 패치 사슬을 얹은 것을 원본으로 쓴다 (tools/gen/newart/build_v2.py · 그림은 assets/v2)
+import sys; sys.path.insert(0, 'tools/gen/newart'); import build_v2
+src = build_v2.source()
 STAMP=datetime.datetime.now().strftime('%m%d-%H%M')
 src=re.sub(r'const BUILD = "[^"]*";', 'const BUILD = "%s";' % STAMP, src, count=1)
 NOW=datetime.datetime.now()
@@ -19,6 +22,7 @@ except ImportError:
 # site/index.html 은 한 칸 아래 폴더에 있다 — 그림(assets/) · 배경음(bgm/) 은 저장소 맨 위의 것을 같이 쓴다
 from split_assets import relink
 src = relink(src, '../')
+src = src.replace('var NSF_REL="";', 'var NSF_REL="../";', 1)   # 따로 불러오는 스크립트 안의 그림 경로도 한 칸 위로 (assets/v2/**.js)
 src = src.replace('const BGM_DIR = "bgm/";', 'const BGM_DIR = "../bgm/";', 1)
 i=src.index('<div id="app">')
 head=src[:i]; body=src[i:]

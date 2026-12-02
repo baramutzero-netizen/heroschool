@@ -1296,7 +1296,7 @@ html body #btnTut.tutbtn{border:0!important;box-shadow:none!important;background
 /* 1124 — 졸업식 창에 세로 스크롤이 생기지 않게 (사용자 '증서 우측에 스크롤이 존재하는데 굳이 필요한가?'): 스텝롤이 스스로 흐르니 창은 넘치지 않게 —
    창을 세로 줄로 놓고 스텝롤 칸만 남는 높이에 맞춰 줄어든다 (제목 · 단추는 그대로) */
 .modal:has(#gradRoll){display:flex;flex-direction:column;overflow:hidden}
-.modal:has(#gradRoll) > *{flex:0 0 auto}
+.modal > .cerhead, #gradRoll ~ *{flex:0 0 auto}   /* 1202 BFPERF — '> *' 는 어느 창에든 요소가 들어올 때마다 창 전체를 다시 셈하게 한다 */
 .modal:has(#gradRoll) > .gradroll{flex:0 1 min(62vh,600px);height:auto;min-height:160px}
 .gr-head,.gr-end{text-align:center;padding:40px 10px}
 /* 1125 — 첫 졸업식 스태프 롤 */
@@ -65187,6 +65187,10 @@ function opDrops(){
     if(snd && typeof sfxPlay === "function") sfxPlay(snd, 1 + i * .025);   // 피격음 — 타마다 조금씩 높게
     ST.snd.push({k: snd, at: Math.round(tt * 1000) / 1000, hit: i + 1});
     const L = N - 1, F = hitFrac(N, opt.w);   // 1103 스물셋째 — opt.w(타마다 무게)가 있으면 그 비율로 나눈다 (없으면 똑같이)
+    /* 1202 BFPERF — 재는 일을 먼저 다 하고 넣는 일을 나중에 (유닛마다 번갈아 하면 그때마다 스타일 · 배치를 다시 셈한다) */
+    const RC = document.querySelector(".pfx-poptop") ? D.map(d => d.el.isConnected ? {r: d.el.getBoundingClientRect(), w: d.el.offsetWidth, h: d.el.offsetHeight} : null) : null;
+    if(!opt.heal) D.forEach((d, j) => { if(d.el.isConnected && d.parts.length) try{ window.HITFX && hitNow(d.el, {from: caster, crit: d.crit && i === L, sf: rate, seed: i * 131 + j}); }catch(e){} });
+    let critFit = false;
     D.forEach((d, j) => {
       const el = d.el; if(!el.isConnected) return;
       const pops = [];
@@ -65201,21 +65205,21 @@ function opDrops(){
         let w;
         const top = document.querySelector(".pfx-poptop");
         if(top){   // 화면째 덮는 필터가 떠 있다 — 피해 숫자는 그 위 층에 (유닛 화면 자리 · 크기를 따라 — 전투판의 숫자 층 .bpl 은 필터 위로 못 나온다)
-          const r = el.getBoundingClientRect(), s = r.width / Math.max(1, el.offsetWidth);
+          const q = (RC && RC[j]) || {r: el.getBoundingClientRect(), w: el.offsetWidth, h: el.offsetHeight}, r = q.r, s = r.width / Math.max(1, q.w);
           w = document.createElement("div"); w.className = "pfx-pophold";
-          Object.assign(w.style, {left: r.left + "px", top: r.top + "px", width: el.offsetWidth + "px", height: el.offsetHeight + "px", transform: `scale(${s})`});
+          Object.assign(w.style, {left: r.left + "px", top: r.top + "px", width: q.w + "px", height: q.h + "px", transform: `scale(${s})`});
           w.innerHTML = html; top.append(w);
         } else { el.insertAdjacentHTML("beforeend", html); w = el.lastElementChild; }
         setTimeout(() => w.remove(), (i === L ? 1400 : 950));
-        try{ if(i === L && typeof popCritFit === "function") popCritFit(document.querySelector("#modalRoot")); }catch(e){}
+        if(i === L) critFit = true;
       }
       if(!d.parts.length) return;
       [["hp", ".bf-meter.hp i"], ["sh", ".bf-shield"]].forEach(([key, q]) => { const m = bar(el, q), a = pct(d[key][0]), b = pct(d[key][1]);
         if(m && !isNaN(a) && !isNaN(b)) m.style.height = (a + (b - a) * F[i + 1]) + "%"; });
       if(opt.heal) return;   // 회복 · 보호막은 막대만 (흰 반짝임 · 피격 자세 없이)
-      try{ window.HITFX && hitNow(el, {from: caster, crit: d.crit && i === L, sf: rate, seed: i * 131 + j}); }catch(e){}
       const c = el.querySelector("canvas.spr"); if(c){ c.dataset.m = SPR_M.hit; c.dataset.f = i % 2; delete c.dataset.still; delete c.dataset.once; }
     });
+    try{ if(critFit && typeof popCritFit === "function") popCritFit(document.querySelector("#modalRoot")); }catch(e){}
   }
   /* 앞 간격의 r 배씩 짧아지는 n 타 — from ~ to 초 */
   const accel = (n, from, to, r) => { const g = (to - from) * (1 - r) / (1 - Math.pow(r, n - 1)); return Array.from({length: n}, (_, i) => from + g * (1 - Math.pow(r, i)) / (1 - r)); };

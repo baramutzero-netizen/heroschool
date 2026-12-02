@@ -2480,5 +2480,7 @@
  "{0} — <b>{1} ▲</b> · <b>{2} ▼</b> · 컨디션 -{3}/일{4}": "{0} — <b>{1} ▲</b> · <b>{2} ▼</b> · Condition -{3}/day{4}",
  "· 업보 -{0}/일": "· Karma -{0}/day",
  "이번 주 의뢰 {0} · 보수 {1} G/일 · 컨디션 -{2}/일{3} · {4} ▲ · {5} ▼ · {6}등급 ({7})": "This week's errand {0} · Pay {1} G/day · Condition -{2}/day{3} · {4} ▲ · {5} ▼ · Rank {6} ({7})",
- "남은 학생들은 스스로 <b>{0}</b>{1} 하며 하루를 보냈다.": "The remaining students spent the day practicing <b>{0}</b> on their own."
+ "남은 학생들은 스스로 <b>{0}</b>{1} 하며 하루를 보냈다.": "The remaining students spent the day practicing <b>{0}</b> on their own.",
+ "설산 등반 코스": "Snow Climb Course",
+ "난롯가": "Fireside"
 }
