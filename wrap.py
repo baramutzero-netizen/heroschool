@@ -3,10 +3,11 @@ from split_assets import split_file
 src=split_file('game.html')   # 박혀 있는 그림 · 효과음은 assets/ 로 뺀다 (0928)
 from build_guard import validate_game_source
 validate_game_source(src)
-# 1203 — 본편은 새 원화 16직업 · 측면 전투판이다: game.html 위에 시험판 패치 사슬을 얹은 것을 원본으로 쓴다 (tools/gen/newart/build_v2.py · 그림은 assets/v2)
-import sys; sys.path.insert(0, 'tools/gen/newart'); import build_v2
-src = build_v2.source()
-STAMP=datetime.datetime.now().strftime('%m%d-%H%M')
+# 1203 — 판 고르기: 클래식판(기본 · game.html 그대로) / 리뉴얼판(--art renewal · 새 원화 16직업 · 측면 전투판 — tools/gen/newart/build_v2.py · 그림은 assets/v2). build_art.py
+import build_art
+ART = build_art.pick()
+src = build_art.source(ART, src)
+STAMP=build_art.stamp(ART, datetime.datetime.now().strftime('%m%d-%H%M'))
 src=re.sub(r'const BUILD = "[^"]*";', 'const BUILD = "%s";' % STAMP, src, count=1)
 from build_strip import strip_dev
 src = strip_dev(src)   # 배포 빌드에서는 테스트 기능(진행 페이지 테스트 모드 · 애니메이션 테스트)을 뺀다
@@ -30,5 +31,6 @@ out=f'''<!doctype html>
 {body}
 {tail}
 </body></html>'''
-open('heroschool.html','w',encoding='utf-8').write(out)
-print('wrapped', len(out), 'build', STAMP)
+OUT = 'heroschool.html' if ART == 'classic' else 'heroschool-%s.html' % ART
+open(OUT,'w',encoding='utf-8').write(out)
+print('wrapped', OUT, len(out), 'build', STAMP)

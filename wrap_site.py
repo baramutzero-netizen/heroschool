@@ -3,10 +3,11 @@ from split_assets import split_file
 src=split_file('game.html')   # 박혀 있는 그림 · 효과음은 assets/ 로 뺀다 (0928)
 from build_guard import validate_game_source
 validate_game_source(src)
-# 1203 — 본편은 새 원화 16직업 · 측면 전투판이다: game.html 위에 시험판 패치 사슬을 얹은 것을 원본으로 쓴다 (tools/gen/newart/build_v2.py · 그림은 assets/v2)
-import sys; sys.path.insert(0, 'tools/gen/newart'); import build_v2
-src = build_v2.source()
-STAMP=datetime.datetime.now().strftime('%m%d-%H%M')
+# 1203 — 판 고르기: 클래식판(기본 · game.html 그대로) / 리뉴얼판(--art renewal · 새 원화 16직업 · 측면 전투판 — tools/gen/newart/build_v2.py · 그림은 assets/v2). build_art.py
+import build_art
+ART = build_art.pick()
+src = build_art.source(ART, src)
+STAMP=build_art.stamp(ART, datetime.datetime.now().strftime('%m%d-%H%M'))
 src=re.sub(r'const BUILD = "[^"]*";', 'const BUILD = "%s";' % STAMP, src, count=1)
 NOW=datetime.datetime.now()
 TS=int(NOW.timestamp()*1000)
@@ -53,9 +54,12 @@ out=f'''<!doctype html>
 {body}
 {tail}
 </body></html>'''
-open('site/index.html','w',encoding='utf-8').write(out)
+import os
+SITE = 'site' if ART == 'classic' else 'site-%s' % ART   # 리뉴얼판은 site-renewal/ — 같은 깊이라 ../assets · ../bgm 이 그대로 맞는다
+os.makedirs(SITE, exist_ok=True)
+open(SITE + '/index.html','w',encoding='utf-8').write(out)
 # 새 버전 알림 — 게임이 켤 때 · 30분마다 이 파일을 읽어 자기 빌드와 견준다. index.html 과 같이 올려야 한다.
 # msg 에 한 줄 적어 두면 알림 띠에 같이 뜬다 (예: "마왕 대항전 보상 조정").
 import json
-json.dump({"build":STAMP, "ts":TS, "rules":RULES, "msg":""}, open('site/version.json','w',encoding='utf-8'), ensure_ascii=False)
-print('site/index.html', len(out), 'build', STAMP, 'rules', RULES, '+ site/version.json')
+json.dump({"build":STAMP, "ts":TS, "rules":RULES, "art":ART, "msg":""}, open(SITE + '/version.json','w',encoding='utf-8'), ensure_ascii=False)
+print(SITE + '/index.html', len(out), 'build', STAMP, 'rules', RULES, '+ ' + SITE + '/version.json')
