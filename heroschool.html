@@ -724,6 +724,8 @@ html[data-ui-concept="journal"] .npcname{color:#8a6a45}
 .dr-room{position:absolute;width:104.166667%;height:312.5%;left:-2.083333%;top:var(--crop-top,-73.4375%);object-fit:fill;max-width:none;user-select:none;pointer-events:none}
 .dr-stage[data-facility="beach"] .dr-room{width:100%;height:100%;left:0;top:0;object-fit:cover}
 .dr-stage[data-facility="snowyard"] .dr-room{object-fit:cover;object-position:center bottom}
+.dr-stage[data-facility="fireside"] .dr-room{width:100%;height:100%;left:0;top:0;object-fit:cover}   /* 1203 PXMAP — 난롯가 */
+.dr-stage[data-facility="snowclimb"] .dr-room{width:100%;height:100%;left:0;top:0;object-fit:cover}   /* 1203 PXMAP — 설산 등반 코스 (해변처럼 무대에 꼭 맞춘 그림) */
 .dr-top{position:absolute;top:18px;left:18px;right:18px;display:flex;align-items:flex-start;justify-content:space-between;z-index:90;pointer-events:none;gap:8px}
 .dr-top>div{display:flex;align-items:center;background:#fff9eeef;box-shadow:0 3px 18px #32263d20;backdrop-filter:blur(5px);color:#534734}.dr-top h3{color:#3e3046;line-height:1.2}.dr-chain{border-radius:20px;background:#926b21;color:#fff6d1;padding:7px 13px;font-size:12px;font-weight:700;box-shadow:0 2px 12px #493d2730}
 .dr-bottom{position:absolute;bottom:12px;left:14px;right:14px;z-index:90;display:flex;justify-content:space-between;gap:8px;color:#5a4a61;font-size:11px;pointer-events:none}.dr-bottom span{border-radius:14px;padding:5px 9px;background:#fffaf1dc}
@@ -1843,6 +1845,33 @@ html[data-cmk-side="r"] .card .ceff{text-align:left}
 .dr-days button > .cmk-day{position:absolute;right:8px;bottom:7px;width:24px;height:24px;image-rendering:pixelated}
 @media (max-width:600px){.dr-days button > .cmk-day{display:none}}   /* 폰 — 요일 칸이 좁아 훈련 이름을 가린다 */
 /* CMARK_CSS_END */
+/* PXLMAP_CSS_START — 1206 경과 보고 새 맵 16종 (apply_pxlmap.py): 학생 층을 한 겹으로 묶고(소품 · 학생의 깊이 순서가 이 안에서만 겨룬다) 예전 손님 · 원장님 그림은 감춘다 */
+#drStudents{position:absolute;inset:0;z-index:1;isolation:isolate}
+.dr-stage .pxl-prop{position:absolute;pointer-events:none;background-repeat:no-repeat;background-position:0 0}
+.dr-stage .dr-student{transform:none;margin:-7.8cqw 0 0 -6cqw}   /* 겹침 묶음을 만들지 않는다 — 도트 · 그림자가 소품과 한 층에서 깊이로 겨룬다 */
+.dr-stage .dr-student > :not(.dr-avatar):not(.pxl-shadow){z-index:30000!important}   /* 이름표 · 컨디션 · 말풍선은 언제나 맨 위 */
+.dr-stage .pxl-shadow{position:absolute;border-radius:50%;pointer-events:none}
+.dr-stage .dr-inn-guest,.dr-stage .dr-tavern-guest,.dr-stage .dr-salon-owner{display:none!important}
+.dr-stage .dr-student.resting .dr-avatar .spr-anchor{animation:none}
+/* 난롯가 — 말하는 학생 머리 위 이모티콘 */
+.dr-stage .pxl-emo{position:absolute;left:50%;bottom:86%;translate:-50% 0;z-index:5;min-width:1.5em;padding:.12em .34em .2em;border:2px solid #3b2a2e;border-radius:.5em;
+  background:#fff8e8;color:#3b2a2e;font:700 13px/1 system-ui,sans-serif;text-align:center;pointer-events:none}
+.dr-stage .pxl-emo::after{content:"";position:absolute;left:50%;top:100%;translate:-50% 0;border:4px solid transparent;border-top-color:#3b2a2e}
+/* 나르기 총총 걸음 — 걷는 동안만 한 장을 위로 0 · 1 · 2 · 1px (캔버스 256 의 0.39% 가 도트 1px) · 해변 달리기는 제자리 뜀 */
+@keyframes pxl-hop{0%{translate:0 0}25%{translate:0 -.39%}50%{translate:0 -.78%}75%{translate:0 -.39%}100%{translate:0 0}}
+.dr-stage .dr-student.pxl-walk canvas.spr{animation:pxl-hop .36s steps(1,end) infinite}
+@keyframes pxl-jog{0%,100%{translate:0 0;animation-timing-function:ease-out}50%{translate:0 -9px;animation-timing-function:ease-in}}
+.dr-stage .dr-student.pxl-jog .spr-anchor{animation:pxl-jog 230ms infinite;animation-delay:var(--pxl-late,0ms)}
+@media(prefers-reduced-motion:reduce){.dr-stage .dr-student.pxl-walk canvas.spr,.dr-stage .dr-student.pxl-jog .spr-anchor{animation:none}}
+/* PXLMAP_CSS_END */
+/* GYMCSL_CSS_START — 1206 상담 창의 운동복 도트 (128 칸 여섯 장: 대기 4 · 기대 · 기쁨 — tools/gen/patch/gymcsl_block.css) */
+.cw-spr.gx{background-size:1536px 256px;animation:gxCalm 2.6s step-end infinite}
+@keyframes gxCalm{0%{background-position:0 0}30%{background-position:-256px 0}50%{background-position:-512px 0}80%,100%{background-position:-768px 0}}
+.cw-spr.gx.gx-hope{animation:none;background-position:-1024px 0}
+.cw-spr.gx.gx-joy{animation:gxHop .36s steps(4) 3;background-position:-1280px 0}
+@keyframes gxHop{0%,100%{transform:translateY(0)}40%{transform:translateY(-12px)}70%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.cw-spr.gx,.cw-spr.gx.gx-joy{animation:none}}
+/* GYMCSL_CSS_END */
 /* CREC_CSS_START — 일과 카드 추천 (1022 · apply_crec.py) ─ 추천 얼굴 말풍선(원정 띠 .bl-bub 모양 — 글꼴 · 색 · 테두리 · 꼬리 그대로) · 새 카드는 날아오기 전에 숨긴다 */
 .crec-bub{position:fixed;left:0;top:0;z-index:75;box-sizing:border-box;max-width:min(232px,calc(100vw - 12px));padding:4px 8px 5px;pointer-events:none;
   font:400 12px/1.45 "Mulmaru",sans-serif;color:#2a1a12;background:#fff8e8;box-shadow:0 0 0 2px #2a1a12,3px 3px 0 2px #0005;
@@ -7106,7 +7135,7 @@ html[lang=en] #bootLoader .ko,html[lang=ja] #bootLoader .ko,html[lang=zh-Hans] #
 <script src="assets/spr_x_img/rogue.png.js?v=6597ad5e"></script>
 <script src="assets/spr_x_img/druid.png.js?v=6c99d284"></script>
 <script src="assets/spr_x_img/timemage.png.js?v=45f9e55c"></script>
-<script src="assets/spr_x_img/sword.png.js?v=a237b4b3"></script>
+<script src="assets/spr_x_img/sword.png.js?v=c52a5dda"></script>
 <script src="assets/expedition/sd.png.js?v=cbaad503"></script>
 <script src="assets/belt/sd.webp.js?v=096765e8"></script>
 <script src="assets/counsel-cookie/rogue.png.js?v=74466f1b"></script>
@@ -7794,6 +7823,21 @@ const SPR_PLAYBACK_RATE = 0.7; // 70% 속도: 모션 길이는 약 1.43배
 const SPR_LOOP = [1,0,0,0,1,1,1,1,1,1,1,1,1,1];
 /* 모션별로 쓰는 장 (0929) — 쓰러짐은 1~3번째 장만 (멈춰 있을 때는 3번째), 음식 나르기는 재생 없이 4번째 장 한 장 */
 const SPR_USE = {3:[0,1,2], 8:[3]};
+/* SWSEASON_START — 1203 소드맨 계절 카드 모션 (apply_swseason.py) · 시트의 12행부터: 눈싸움 · 눈덩이 · 수박 · 난롯가 · 설산 */
+(() => {
+  const add = (name, ms, loop) => { if(SPR_M[name] == null){ SPR_M[name] = SPR_MS.length; SPR_MS.push(ms); SPR_LOOP.push(loop); } };
+  add("melonstrike", 220, 0); add("fireside", 260, 1); add("snowclimb", 220, 1);
+  const ROWS = {snowthrow:[11, 0], snowroll:[12, 2], melonstrike:[13, 2], fireside:[14, 2], snowclimb:[15, 2]};   // 시트의 행 · 내려 자르는 px
+  const J = SPR_JOB.sword, M = SPR_META.sword;
+  if(!J || !M) return;
+  for(const k in ROWS){
+    const m = SPR_M[k], [row, dy] = ROWS[k];
+    while(J.length <= m) J.push(0);
+    while(M.length <= m) M.push([]);
+    J[m] = 4; M[m] = [0, 1, 2, 3].map(c => ({rect:[c * 256, row * 256 + dy, 256, 256], duration:SPR_MS[m]}));
+  }
+})();
+/* SWSEASON_END */
 function sprUse(j, m){
   const all = SPR_META[SPR_KEYS[j]][m] || [], u = SPR_USE[m];
   const idx = u ? u.filter(i=> i < all.length) : null;
@@ -7863,6 +7907,7 @@ function sprRgb(h,s,v){
 }
 /* 머리색 치환표 — 원래 색 → 바꿀 색 */
 function sprLut(job, pi){
+  return null;   /* 1206 NOHAIR — 학생마다 머리색을 바꾸지 않는다 (원화 색 그대로) */
   if(pi < 0) return null; // 원본 검수용
   const hairs = (typeof SPR_HAIR!=="undefined" && SPR_HAIR[job]) || [];
   if(!hairs.length) return null;
@@ -7898,6 +7943,13 @@ function sprCellCv(ji, pi, m, f){
   const cx = cv.getContext("2d", {willReadFrequently:true});
   cx.imageSmoothingEnabled = false;
   const frame = SPR_META[SPR_KEYS[ji]][m][f];
+  if(frame.img) PXLMAP.need(SPR_KEYS[ji]);   /* 1206 PXLBATTLE — 전투 · 명단의 새 도트: 아직 안 읽은 시트는 지금 읽기 시작한다 */
+  if(frame.img){   /* 1206 PXLMAP — 경과 보고용 학생 도트는 따로 읽는 시트에서 그린다 (머리색 치환 없음 · 아직 안 읽혔으면 다음 틱에 다시) */
+    if(!(frame.img.complete && frame.img.naturalWidth)) return null;
+    cx.drawImage(frame.img, ...frame.rect, 0, 0, SPR_CELL, SPR_CELL);
+    SPR_CACHE.set(key, cv); if(SPR_CACHE.size > SPR_CAP) SPR_CACHE.delete(SPR_CACHE.keys().next().value);
+    return cv;
+  }
   cx.drawImage(base, ...frame.rect, 0, 0, SPR_CELL, SPR_CELL);
   const lut = sprLut(SPR_KEYS[ji], pi);
   if(lut) sprSwap(cx, SPR_CELL, SPR_CELL, lut);
@@ -7935,6 +7987,7 @@ function sprTick(){
   if(window.HITFX) HITFX.tick(now);   // 1027 열여덟째 — 타격 반짝임 · 흰 도트 파티클 (HITFX · 도트 캔버스를 다 그린 뒤라 실루엣이 이 프레임 장)
   tournamentCharacterTick(now);
   reportShadowTick(now);   // 1021 — 경과 보고 무대 그림자 (apply_report)
+  PXLMAP.tick(now);   /* 1206 PXLMAP — 소품 장 넘기기 · 발밑 그림자 */
   tqCamSync();   // 1007 — 대회 쿼터뷰 지도도 카메라를 따라 줌
 }
 // 개별 프레임의 상대 시간을 보존하면서 전투 속도(ms)는 기존과 동일하게 맞춘다.
@@ -13241,11 +13294,17 @@ const REPORT_RECOVERY = "assets/report_recovery.mp3?v=b9ccada2";
 
 // Work animation selection is presentation-only and never consumes game RNG.
 const REPORT_CARD_MOTION = {sbeach:"run", basic:"run", ssnow:"snowthrow", sman:"snowroll"};
+Object.assign(REPORT_CARD_MOTION, {smelon:"melonstrike", sfire:"fireside", sclimb:"snowclimb"});   /* 1203 SWSEASON */
 /* REPRUN_START — 1203 경과 보고 달리기: 달리는 장이 없는 도트는 대기 장 + 총총 + 먼지로 무대를 가로지른다 (apply_reprun.py) */
-const REPORT_RUN = {ids: ["basic", "sbeach"], x0: 9, x1: 91, row: 11, hop: 9, step: 230, min: 900};   // 왼쪽 끝 · 오른쪽 끝 · 학생 사이(무대 폭 %) · 뛰는 높이 px(도트 128 기준) · 한 걸음 ms · 한 번 가로지르는 가장 짧은 ms
+const REPORT_RUN = {ids: ["basic", "sbeach", "sclimb"], x0: 9, x1: 91, row: 11, hop: 9, step: 230, min: 900};   // 왼쪽 끝 · 오른쪽 끝 · 학생 사이(무대 폭 %) · 뛰는 높이 px(도트 128 기준) · 한 걸음 ms · 한 번 가로지르는 가장 짧은 ms
 function reportRunOn(scene, student){
   return scene.phase === "am" && !scene.job && REPORT_RUN.ids.includes(scene.trainingId)
     && student.state !== "rest" && student.state !== "failed" && !sprN(student.job, SPR_M.run);
+}
+/* 가로지르는 동안 돌릴 장 — 그 카드의 걷는 모션이 있는 직업은 그것(설산 등반 · apply_swseason.py), 없으면 대기 장 */
+function reportRunMotion(scene, student){
+  const m = scene.trainingId === "sclimb" ? "snowclimb" : null;
+  return m && sprN(student.job, SPR_M[m]) ? m : "idle";
 }
 /* 한 장면이 도는 시간(ms) 동안 줄지어 왼쪽 끝 → 오른쪽 끝. 장면이 멈춰 있으면(일시정지 · 마지막 장면) 돌아서 되돌아오기를 되풀이한다 */
 function reportRunStart(root, ms){
@@ -13272,6 +13331,7 @@ function reportRunStart(root, ms){
 }
 /* REPRUN_END */
 function reportWorkMotion(scene, student, index){
+  { const pm = PXLMAP.motion(scene, student, index); if(pm !== undefined) return pm; }   /* 1206 PXLMAP — 해변 동작 · 수련관 무릎 공부 */
   if(scene.phase==="am" && !scene.job && student.state!=="rest" && student.state!=="failed"){
     const motion=REPORT_CARD_MOTION[scene.trainingId];
     if(motion && sprN(student.job,SPR_M[motion])) return motion;
@@ -13340,9 +13400,86 @@ const REPORT_JOB_LAYOUTS = {
 const REPORT_JOB_LAYOUT = REPORT_JOB_LAYOUTS.farm;   // 목록에 없는 의뢰가 생기면 이 배치를 쓴다
 REPORT_PX.snowyard="assets/field_img/winter.webp";
 REPORT_LAYOUTS.snowyard=REPORT_LAYOUTS.arena;
+/* 1203 PXMAP — 겨울 학원 마당은 리뉴얼판 마당 그림의 도트 방으로 (예전: 겨울 필드 그림) · 난롯가 토론 오전 장면은 난롯가에서. 자리는 리뉴얼판 값 */
+REPORT_PX.snowyard="assets/report_px/snowyard.webp?v=4bece15c";
+REPORT_LAYOUTS.snowyard={crop:0, scale:1105, capacity:5, face:"RLRLR", slots:[[25.3,68.8],[75.6,68.8],[35.4,62.2],[65,62.2],[15,75]]};
+REPORT_PX.fireside="assets/report_px/fireside.webp?v=8a240dda";
+REPORT_LAYOUTS.fireside={crop:0, scale:1105, capacity:5, face:"RLRLR", slots:[[37.5,65.9],[62.5,65.9],[23.2,74.9],[73.3,77.1],[47.4,81]]};
+/* 1203 PXMAP — 설산 등반(sclimb) 오전 장면은 설산 등반 코스에서 (예전: 카드의 시설 방을 빌려 썼다). 한 줄로 오른쪽을 보고 오른다 */
+REPORT_PX.snowclimb="assets/report_px/snowclimb.webp?v=d51f39da";
+REPORT_LAYOUTS.snowclimb={crop:0, scale:1105, capacity:5, face:"RRRRR", slots:[[78.3,75.6],[64.2,69.4],[50,78.8],[35.8,71.6],[21.7,76.9]]};
 const reportPx = s => REPORT_PX[s.job || s.facility] || null;   // 1021 — 도트 배경 (보이는 곳만 자른 그림 · 없으면 예전 그림)
 const reportRoom = s => reportPx(s) || s.job && REPORT_JOB_MAPS[s.job] || REPORT_ROOMS[s.facility];
 /* 그림 상자 (무대 %) — 방 그림(정사각형)은 무대 폭의 104.17% 가 기준, 3:1 그림(수련관 · 해수욕장 · 의뢰)은 무대에 꼭 맞는 크기가 기준 */
+/* PXMAP_FX_START — 1203 겨울 장면 연출 (apply_pxmap.py) */
+const REPORT_SFX = {
+  far:"assets/report_fx/climb-far.webp?v=6f635e77", ground:"assets/report_fx/climb-ground.webp?v=b37213c5", front:"assets/report_fx/climb-front.webp?v=a3b06dc3",
+  blizzard:"assets/report_fx/blizzard.webp?v=f08e1590", flame:"assets/report_fx/flame.webp?v=89982c03",
+  manA:"assets/report_fx/snowman-scarf.webp?v=59854fc2", manB:"assets/report_fx/snowman-small.webp?v=878baff6",
+  wallL:"assets/report_fx/snow-wall.webp?v=1bfe5f73", wallR:"assets/report_fx/snow-wall-right.webp?v=0b1b5b6d",
+  pace:37.5, bz:{frames:96, cols:10, w:320, h:107, fps:12}                      // 지면이 흐르는 빠르기 (무대 폭 960 기준 px/초) · 눈보라 시트
+};
+let reportSfxTimer = 0, reportSfxImg = null;
+function reportSeasonFx(s){
+  const st = document.querySelector("#drStage"), room = document.querySelector("#drRoom");
+  if(!st || !room) return;
+  st.querySelectorAll(".dr-sfx").forEach(e => e.remove());
+  clearInterval(reportSfxTimer); reportSfxTimer = 0;
+  if(s.job || s.phase !== "am") return;
+  let still = false; try{ still = matchMedia("(prefers-reduced-motion:reduce)").matches; }catch(e){}
+  const F = REPORT_SFX, PX = "position:absolute;pointer-events:none;image-rendering:pixelated;";
+  const put = (tag, css, front) => { const el = document.createElement(tag); el.className = "dr-sfx"; el.setAttribute("aria-hidden", "true"); el.style.cssText = PX + css + (front ? "z-index:88;" : ""); if(front) st.append(el); else (st.querySelector(".dr-sfx:not([style*='z-index'])") ? [...st.querySelectorAll(".dr-sfx:not([style*='z-index'])")].pop() : room).after(el); return el; };
+  const img = (src, x, y, w, front) => put("img", `left:${x / 9.6}%;top:${y / 3.2}%;width:${w / 9.6}%;transform:translate(-50%,-100%);`, front).src = src;   // 무대 960×320 기준 — 밑변 가운데가 (x, y)
+  if(s.facility === "snowyard"){
+    if(s.trainingId === "sman"){ img(F.manA, 114, 170, 69 * 22 / 32); img(F.manB, 903, 170, 48 * 18 / 22); }
+    else {
+      img(F.wallL, 240, 293, 320); img(F.wallR, 720, 293, 320);
+      { const sh = st.querySelector(".dr-shadows"); if(sh) [...st.querySelectorAll("img.dr-sfx")].reverse().forEach(e => sh.after(e)); }   // 눈벽은 바닥 그림자 위에 — 벽 뒤에 선 학생의 그림자가 벽 앞면에 비치지 않게
+      /* 눈벽 앞면 — 학생마다 자기 편 눈벽에서 몸 너비(±45)만 잘라 도트 위 · 이름표 아래에 둔다 (리뉴얼판과 같은 식: 벽 뒤에 숨은 것처럼 보인다 · 이름표는 묻히지 않는다) */
+      document.querySelectorAll("#drStudents .dr-student").forEach(b => {
+        const av = b.querySelector(".dr-avatar"), X = parseFloat(b.style.left) * 9.6, Y = parseFloat(b.style.top) * 3.2;
+        if(!av || !(X >= 0) || !(Y >= 0)) return;
+        const right = X > 480, side = 960 * .12, bx = X - side / 2, by = Y - side * .65;          // 학생 버튼(무대 폭의 12%)의 왼쪽 위
+        const w = 320, h = w * (right ? 54 : 53) / 147, left = (right ? 720 : 240) - w / 2, top = 293 - h;
+        const pc = v => (v / side * 100).toFixed(3) + "%", cut = v => Math.max(0, v / w * 100).toFixed(2) + "%";
+        const el = document.createElement("div"); el.className = "dr-sfx"; el.setAttribute("aria-hidden", "true");
+        el.style.cssText = PX + `left:${pc(left - bx)};top:${pc(top - by)};width:${pc(w)};height:${pc(h)};background:url("${right ? F.wallR : F.wallL}") 0 0 / 100% 100% no-repeat;` +
+          `clip-path:inset(0 ${cut(left + w - (X + 45))} 0 ${cut(X - 45 - left)});`;
+        av.after(el);
+      });
+    }
+  }
+  else if(s.facility === "fireside"){
+    const el = put("div", `left:50%;top:${125 / 3.2}%;width:${80 / 9.6}%;aspect-ratio:37 / 28;transform:translateX(-50%);background:url("${F.flame}") 0 0 / 400% 100% no-repeat;`);
+    if(!still) try{ el.animate([{backgroundPositionX:"0%"}, {backgroundPositionX:"133.333%"}], {duration:720, iterations:Infinity, easing:"steps(4,end)"}); }catch(e){}
+  }
+  else if(s.facility === "snowclimb"){
+    [["far", .25], ["ground", 1], ["front", 1.3]].forEach(([k, v], i) => {
+      const el = put("div", `left:0;top:0;width:200%;height:100%;background:url("${F[k]}") repeat-x;background-size:50% 100%;will-change:transform;`, i === 2);
+      if(!still) try{ el.animate([{transform:"translate3d(0,0,0)"}, {transform:"translate3d(-50%,0,0)"}], {duration:960 / (F.pace * v) * 1000, iterations:Infinity, easing:"linear"}); }catch(e){}
+    });
+    const B = F.bz;
+    if(!reportSfxImg){ reportSfxImg = new Image(); reportSfxImg.src = F.blizzard; }
+    const L = [[false, .85, 0], [true, .38, B.frames >> 1]].map(([front, op, shift]) => {      // 학생 뒤는 짙게 · 앞은 옅게 (반 바퀴 어긋난 컷)
+      const el = put("canvas", `left:0;top:0;width:100%;height:100%;transform:scaleX(-1);opacity:${op};`, front);
+      el.width = B.w; el.height = B.h;
+      return {el, shift, cx:el.getContext("2d"), f:-1};
+    });
+    const t0 = performance.now();
+    const draw = () => {
+      if(!L[0].el.isConnected){ clearInterval(reportSfxTimer); reportSfxTimer = 0; return; }
+      if(!reportSfxImg.complete || !reportSfxImg.naturalWidth) return;
+      L.forEach(o => {
+        const f = ((still ? 0 : Math.floor((performance.now() - t0) / 1000 * B.fps)) + o.shift) % B.frames;
+        if(o.f === f) return;
+        o.f = f; o.cx.clearRect(0, 0, B.w, B.h);
+        o.cx.drawImage(reportSfxImg, (f % B.cols) * B.w, Math.floor(f / B.cols) * B.h, B.w, B.h, 0, 0, B.w, B.h);
+      });
+    };
+    draw(); reportSfxTimer = setInterval(draw, still ? 400 : 1000 / B.fps);
+  }
+}
+/* PXMAP_FX_END */
 function reportRoomBox(s, L){
   const cover = !!s.job || s.facility==="hall" || s.facility==="beach";
   const z = L.zoom || 1, W = (cover ? 100 : 104.166667) * z, H = (cover ? 100 : 312.5) * z;
@@ -13383,6 +13520,8 @@ function reportScenesForPlayback(records){
     if(am){
       const snowyard=am.phase==="am" && !am.job && am.facility==="library" && ["ssnow","sman"].includes(am.trainingId);
       out.push(snowyard ? {...am,facility:"snowyard"} : am);
+      if(am.phase==="am" && !am.job && am.trainingId==="sfire" && REPORT_PX.fireside) out[out.length-1]={...am,facility:"fireside"};   /* 1203 PXMAP */
+      if(am.phase==="am" && !am.job && am.trainingId==="sclimb" && REPORT_PX.snowclimb) out[out.length-1]={...am,facility:"snowclimb"};   /* 1203 PXMAP */
     }
     if(pm)out.push(pm);
   });
@@ -13513,6 +13652,7 @@ function reportSceneBind(records, opt){
     const s=scenes[at], day=scenes.filter(x=>x.day===s.day), offset=(s.day*3)%Math.max(1,s.students.length);
     const layout=s.job ? (REPORT_JOB_LAYOUTS[s.job] || REPORT_JOB_LAYOUT) : REPORT_LAYOUTS[s.facility] || REPORT_LAYOUTS.gym;
     const visible=s.students.slice(offset).concat(s.students.slice(0,offset)).slice(0,layout.capacity || layout.slots.length);
+    PXLMAP.seat(s, visible, layout, placements);   /* 1206 PXLMAP — 이 장면의 자리 · 보는 쪽 (새 맵) */
     displayed=visible;queue=reportStatQueue(visible);lastSound=-1;silence();
     duration=Math.max(2400,leadMs+queue.length*stepMs+cardMs);
     const source=reportRoom(s);
@@ -13534,6 +13674,8 @@ function reportSceneBind(records, opt){
     $("#drStage").style.setProperty("--sprite-unit",`${layout.scale || 1050}px`);
     reportFxSet(s, layout);   // 1021 — 장면마다 테두리 · 그림자 (REPORT_TUNE.scene)
     $("#drFacility").textContent=facilityName;
+    if(s.facility==="fireside" && !s.job){ $("#drFacility").textContent=_T("난롯가"); $("#drRoom").alt=_T("난롯가"); }   /* 1203 PXMAP */
+    if(s.facility==="snowclimb" && !s.job){ $("#drFacility").textContent=_T("설산 등반 코스"); $("#drRoom").alt=_T("설산 등반 코스"); }   /* 1203 PXMAP */
     $("#drTimeLabel").textContent=s.phase==="pm"?_T("오후"):_T("오전");
     $("#drChain").textContent=s.bonus?_L`+${Math.round(s.bonus*100)}% 체인`:"";
     $("#drChain").hidden=!s.bonus;
@@ -13546,9 +13688,9 @@ function reportSceneBind(records, opt){
     const pos=idx.map(j=>layout.slots[j]);
     const faceL=j=> layout.face && layout.face[j] ? layout.face[j]==="L" : null; // 배치판에서 정한 보는 방향 (없으면 예전 규칙)
     $("#drStudents").innerHTML=visible.map((x,i)=>{
-      const studying=!s.job && s.facility==="hall" && !!REPORT_STUDY[x.job];
+      const studying=false;   /* 1206 PXLMAP — 수련관은 책상 그림 대신 무릎 공부 도트 */
       const resting=!s.job && (s.facility==="infirm" || (s.facility==="beach" && x.state==="rest"));
-      const running=reportRunOn(s,x), workMotion=running?"idle":reportWorkMotion(s,x,i);   /* 1203 REPRUN */
+      const running=reportRunOn(s,x), workMotion=running?reportRunMotion(s,x):reportWorkMotion(s,x,i);   /* 1203 REPRUN */
       const motion=workMotion || (resting?"down":x.state==="rest"?"idle":x.state==="failed"?"hit":["gym","hall","arena"].includes(x.trainingFacility || s.facility)?"attack":"idle");
       const cond=x.condition?.from ?? 100;
       return `<button class="dr-student ${studying?"studying":""} ${resting?"resting":""} ${running?"running":""} ${pos[i][1]<48?"low-bubble":""}" data-dr-student="${i}" style="left:${pos[i][0]}%;top:${pos[i][1]}%;z-index:${Math.round(pos[i][1])}" aria-label="${_L`${esc(x.name)} 성장 내역`}"><span class="dr-avatar">${studying?`<span class="dr-study-sprite${faceL(idx[i])?" flip":""}" data-study-job="${x.job}" style="background-image:url(${REPORT_STUDY[x.job]})"></span>`:sprHTML(x.job,motion,1,{p:x.palette,flip:running?false:faceL(idx[i])!=null?faceL(idx[i]):(s.job==="inn" || s.job==="tavern")?[false,true,false,true,false,true][i]:resting?i!==2:i%2===1,t0:resting?0:performance.now()})}</span><span class="dr-name">${esc(x.name)}</span><span class="dr-condition ${reportConditionColor(cond)}" role="meter" aria-label="${_L`컨디션`}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${cond}"><span class="dr-condition-fill" style="width:${clamp(cond,0,100)}%"></span><span class="dr-condition-number">${cond}</span></span><span class="dr-bubbles" hidden></span></button>`;
@@ -13558,6 +13700,8 @@ function reportSceneBind(records, opt){
     }
     reportRunStart(root, duration / speed);   /* 1203 REPRUN */
     root.querySelectorAll("[data-dr-student]").forEach(b=>b.onclick=()=>details(visible[+b.dataset.drStudent].id));
+    reportSeasonFx(s);   /* 1203 PXMAP */
+    PXLMAP.dress(s, visible);   /* 1206 PXLMAP */
     $("#drSceneCount").textContent=_L`${visible.length}명 표시${s.students.length>visible.length?` ${_L`· 시설 참여 ${s.students.length}명`}`:""}`;
     $("#drResultTitle").textContent=_L`${DAY_N[s.day]}요일 · ${s.phase==="pm"?(s.job?_L`의뢰 · ${jobDef(s.job).n}`:_T("개인 행동")):s.training}`;
     const fail=s.students.filter(x=>x.state==="failed").length;
@@ -17605,6 +17749,7 @@ function cslCookieGive(p){
     const mouth=cslCookieMouth();cslCookieDrawSprite(Math.round((p.x-mouth.x)*amount),Math.round((p.y-mouth.y)*amount));
     if(t>=2.24){
       cslCookieStop();CSLW.phase='cookie-thanks';cwq('.cw-st').textContent=_T('맛있어요. 감사합니다!');cwq('.cw-bt').textContent=_T('쿠키를 맛있게 먹었어요.');
+      GYMCSL.pose("joy");   /* 1206 GYMCSL — 쿠키를 다 먹었다: 기쁨 컷이 통통 뛰고 대기로 */
       const a=new Audio(CSL_COOKIE_AUDIO.thanks);CW_COOKIE.thanks=a;a.volume=Math.min(1,sfxGain()*.8);a.play().catch(()=>{});
       const doneToken=CW_COOKIE.token;setTimeout(()=>{if(cwLive(run)&&CSLW.cur===s&&doneToken===CW_COOKIE.token){cwq('.cw-st').innerHTML=s.q;CSLW.phase='choose';cslCookieRefresh();}},1500);return;
     }CW_COOKIE.frame=requestAnimationFrame(tick);
@@ -18080,6 +18225,7 @@ function cslwSprUrl(st){
   return (CSLW.spr[key] = {url: cv.toDataURL(), top});
 }
 async function cslwLook(st, run){
+  { const g = await GYMCSL.look(st); if(g) return g; }   /* 1206 GYMCSL — 운동복 도트 (못 읽으면 아래 예전 그림) */
   for(let t = 0; t < 30 && sprHas(st.job); t++){                // 도트 시트를 기다린다 (최대 3초)
     const u = cslwSprUrl(st); if(u) return {spr:u.url, top:u.top};
     await cwWait(100); if(!cwLive(run)) return {};
@@ -18087,11 +18233,13 @@ async function cslwLook(st, run){
   return faceHas(st.job) ? {face:FACE_IMG[st.job]} : {};
 }
 function cslwTune(job){                                          // 직업의 크기 · 자리 — 없거나 이상하면 기본값
+  return GYMCSL.TUNE;   /* 1206 GYMCSL — 직업별 크기 · 자리 보정표(CSL_SPR)를 쓰지 않는다 (상담 · 쿠키 · 스카우트 설득 모두 같은 값) */
   const t = (CSL_SPR && CSL_SPR[job]) || {}, n = (v, d, lo, hi)=> (typeof v === "number" && isFinite(v)) ? clamp(v, lo, hi) : d;
   return {s: n(t.s, CSL_SPR_DEF.s, .5, 1.6), x: n(t.x, CSL_SPR_DEF.x, -60, 60), y: n(t.y, CSL_SPR_DEF.y, -60, 60)};
 }
 function cslwSetLook(L, st){
   const sc = cwq(".cw-scene"); if(!sc) return;
+  if(GYMCSL.setLook(L, st)) return;   /* 1206 GYMCSL — 운동복은 모든 직업이 같은 크기 · 자리 */
   const face = !L.spr && !!L.face, spr = cwq(".cw-spr"), hit = cwq(".cw-hit"), dots = cwq(".cw-dots");
   const box = (el, l, t, w, h)=>{ el.style.left = l + "px"; el.style.top = t + "px"; el.style.width = Math.max(0, w) + "px"; el.style.height = Math.max(0, h) + "px"; };
   sc.classList.toggle("face", face);
@@ -22669,13 +22817,18 @@ function bthSync(){
   bthShow(H.muid ? H.mbt : H.fbt, uid);
 }
 document.addEventListener("pointerover", e => {
-  if(e.pointerType && e.pointerType !== "mouse") return;                     // 터치 · 펜은 예전처럼 (아이콘을 누르면 토스트)
+  return;   /* 1206 PXLBATTLE — 올려서는 띄우지 않는다 (눌러서) */
   const u = bthAt(e.target), m = u && u.closest(".modal[data-bt]");
   clearTimeout(H.t); H.t = 0;
   if(u && m.__bthv){ H.mbt = m.dataset.bt; H.muid = u.dataset.uid; bthSync(); return; }
   if(H.muid) H.t = setTimeout(() => { H.t = 0; H.muid = null; bthSync(); }, 120);   // 유닛을 벗어났다 — 잠깐 뒤에 (그림 · 이름표 · 아이콘 줄 사이 틈(2px)을 지날 때 깜빡이지 않게)
 }, true);
-document.addEventListener("pointerout", e => { if((!e.pointerType || e.pointerType === "mouse") && !e.relatedTarget && H.muid){ clearTimeout(H.t); H.t = 0; H.muid = null; bthSync(); } }, true);   // 창 밖으로
+document.addEventListener("click", e => {   /* 1206 PXLBATTLE — 눌러서 띄우기 */
+  const u = bthAt(e.target), m = u && u.closest(".modal[data-bt]");
+  if(u && m.__bthv){ const same = H.muid === u.dataset.uid && H.mbt === m.dataset.bt; clearTimeout(H.t); H.t = 0; H.mbt = m.dataset.bt; H.muid = same ? null : u.dataset.uid; bthSync(); }
+  else if(H.muid){ H.muid = null; bthSync(); }
+}, true);
+document.addEventListener("pointerout", e => { if(false && (!e.pointerType || e.pointerType === "mouse") && !e.relatedTarget && H.muid){ clearTimeout(H.t); H.t = 0; H.muid = null; bthSync(); } }, true);   // 창 밖으로
 document.addEventListener("focusin", e => {
   const u = bthAt(e.target), m = u && u.closest(".modal[data-bt]");
   if(!u || !m.__bthv || !(e.target.matches && e.target.matches(":focus-visible"))) return;   // 키보드 초점만 (마우스로 누른 초점은 붙잡지 않는다)
@@ -25030,7 +25183,7 @@ function leagueRR(n){
 const SEASON_STEP  = 5 * 60 * 1000;        // 라운드 하나가 열리는 간격
 const SEASON_EVERY = 3 * 60 * 60 * 1000;   // 시즌이 새로 열리는 주기
 /* 빌드 표식 — 지금 보고 있는 파일이 언제 만들어진 것인지. wrap.py 가 갈아끼운다. */
-const BUILD = "1203-1057";
+const BUILD = "1206-0331";
 const BUILD_TS = 0;   // 같은 순간의 밀리초 — 새 빌드인지 비교할 때 쓴다 (wrap_site.py 가 갈아끼운다)
 const SEASON_MIN   = 4;                    // 시즌이 열리기 위한 최소 팀 수
 /* 전투 규칙 판번호 —
@@ -30045,6 +30198,7 @@ function scwSetLook(L, st){
   SCW.head = {x:Math.round(280 + X), y:Math.round(head)};
 }
 async function scwLook(st, run){
+  { const g = await GYMCSL.battle(st); if(g) return g; }   /* 1206 GYMCSL — 스카우트 설득은 새 전투 대기 */
   for(let t = 0; t < 30 && sprHas(st.job); t++){                // 도트 시트를 기다린다 (최대 3초)
     const u = cslwSprUrl(st); if(u) return {spr:u.url, top:u.top};
     await cwWait(100); if(!scwLive(run)) return {};
@@ -38309,6 +38463,22 @@ function tqCloseup(stage){
 /* 예전 클로즈업 자리(stylishFormation · 판 %) → 문장 둘레 자리. 가운데를 기준으로 왼쪽 · 오른쪽 무리로 나눠
    가운데에 가까운 순서를 그대로 지키고, 화면에서 TQ_GAP 부터 TQ_STEP 간격으로 바깥으로 세운다 (많으면 TQ_OUT 안으로 좁힌다).
    가운데(50)에 놓인 유닛은 행동하는 쪽의 반대편. 세로는 모두 문장 가운데 + TQ_FEET */
+function pxlSideFormation(T, a, allies, enemies, side, uEl){   /* 1206 PXLBATTLE — 리뉴얼판 nsfSideFormation */
+  const Q = stT().q, s = side === 'A' ? -1 : 1, out = [];
+  const x0 = u => { const el = uEl(u); return el ? parseFloat(el.dataset.ox || el.style.left) || 50 : 50; };
+  const put = (uid, off, front) => out.push({uid, scale: Q.scale, x: T.mx + off / T.z, y: T.my + (Q.feet + (front ? 7 : 0)) / T.z});
+  const pack = (list, dir) => { const n = list.length, two = n >= 4, back = two ? Math.ceil(n / 2) : n;
+    const step = back > 1 ? Math.min(Q.step, (Q.out - Q.gap) / (back - 1)) : Q.step;
+    list.forEach((u, i) => { const front = two && i % 2 === 1, k = two ? Math.floor(i / 2) : i; put(u, dir * (Q.gap + step * k + (front ? step / 2 : 0)), front); }); };
+  if(enemies.length){
+    pack([a, ...allies.slice().sort((p, q) => Math.abs(x0(p) - 50) - Math.abs(x0(q) - 50))], s);
+    pack(enemies.slice().sort((p, q) => Math.abs(x0(p) - 50) - Math.abs(x0(q) - 50)), -s);
+  } else {
+    const row = [a, ...allies].sort((p, q) => x0(p) - x0(q)), n = row.length, step = n > 1 ? Math.min(15, 2 * Q.out / (n - 1)) : 0;
+    row.forEach((u, i) => put(u, (i - (n - 1) / 2) * step, false));
+  }
+  return out;
+}
 function tqFormation(T, list, actor){
   if(!T) return list;
   const ax = (list.find(p=> p.uid === actor) || list[0] || {x:0}).x;
@@ -38965,11 +39135,13 @@ function openBattle(res, opt, onDone){
     const last = (i>=res.frames.length-1);
     if(!u.alive) return ["down", (!camFell.has(uids[k]) && (deadAt[k]===i || (deadAt[k]>drawnPrev && deadAt[k]<=i))) ? SPR_T0 : 0];   // 스타일리시 연출은 몇 장씩 건너뛴다 · 시험에서 쓰러진 학생은 누운 채로
     if(last && res.winner === names[k].side) return ["win", 0];
-    if(camQuiet) return ["idle", 0];                                      // 연출이 끝난 뒤 — 공격 · 피격을 다시 틀지 않는다
+    const pxlIdle = u.hp <= u.maxHp * .3 ? "tired" : "idle";   /* 1206 PXLBATTLE — 체력 30% 이하: 지침 대기 */
+    if(camQuiet) return [pxlIdle, 0];                                      // 연출이 끝난 뒤 — 공격 · 피격을 다시 틀지 않는다
     if(f.actor === uids[k]) return ["attack", SPR_T0];
     const pv = i>0 ? res.frames[i-1].units[k] : null;
     if(pv && u.dt > pv.dt) return ["hit", SPR_T0];
-    return ["idle", 0];
+    if((f.pop || []).some(x => x.u === uids[k] && x.k === "miss")) return ["guard", SPR_T0];   /* 1206 PXLBATTLE — 회피: 방어 컷 */
+    return [pxlIdle, 0];
   };
   const unitOne = (f, n, k)=>{                                         // 1018 아홉째 — 유닛 하나 (통째로 그릴 때 · 바뀐 곳만 고칠 때 같은 HTML)
       const u = f.units[k];
@@ -39004,7 +39176,7 @@ function openBattle(res, opt, onDone){
         const fn = sprN(n.job, SPR_M[mo]) || 1;
         /* 1018 — 대기(idle)는 다른 화면과 같은 빠르기(SPR_MS · 장마다 180ms)에 배속만 곱한다 (사용자: '전투 내내 idle 애니메이션 속도가 가속화 된 상태야').
            예전에는 대기도 공격처럼 배속 한 칸(×1 0.4초)에 한 바퀴라 다른 화면 · 목업(한 바퀴 약 1초)보다 2.5배 빨랐다. 공격 · 피격 · 쓰러짐 · 승리는 그대로 배속 한 칸에 */
-        const ms = mo === "idle" ? Math.max(35, Math.round(SPR_MS[SPR_M.idle]*speed/280)) : Math.max(35, Math.round(speed/fn));
+        const ms = (mo === "idle" || mo === "tired" || mo === "win") ? Math.max(35, Math.round(SPR_MS[SPR_M[mo]]*speed/280)) : Math.max(35, Math.round(speed/fn));
         spr = `<div class="sprwrap">${sprHTML(n.job, mo, (JOBS[n.job]&&JOBS[n.job].big)||1, {flip:n.side==="B", t0:t0, p:sprPalOf({id:refs[k]}), ms})}</div>`;
       }
       const side=n.side, row=n.row==='front'?'front':'back';
@@ -39030,7 +39202,7 @@ function openBattle(res, opt, onDone){
       const say=talk&&age<1600&&u.alive?battleCallout(talk.call,talk.frame):null;
       const heroOn = u.alive && u.fx.some(x=> x.hero);                                     // 1015 — 영웅의 기상 상태
       const rd = !!(DROP && dropAt && k === DROP.k);                                      // 1018 — 유물을 떨어뜨리는 마지막 상대 (시체가 사라지고 유물이 뿅)
-      return `<div class="unit bf-unit team-${side} ${boss?'bf-boss':''} ${big?'bf-big':''} ${mobU?'bf-mob':''} ${u.alive?'':'dead'} ${act?'act':''} ${heroOn?'hr-buff':''}${rd?' rdrop':''}${ent ? ent.cls(uids[k]) : ''}"
+      return `<div class="unit bf-unit team-${side} ${boss?'bf-boss':''} ${big?'bf-big':''} ${mobU?'bf-mob':''} ${u.alive?'':'dead hr-faint'} ${act?'act':''} ${heroOn?'hr-buff':''}${rd?' rdrop':''}${ent ? ent.cls(uids[k]) : ''}"
         style="left:${x}%;top:${y}%;z-index:${rd ? 140 : Math.round(y)};--us:${bfJobScale(n.job)};--uz:${bfUiZoom(n.job)}${rd ? `;--rd-out:${Math.round(RD_OUT - (performance.now() - dropAt))}ms` : ""}${ent ? ent.css(uids[k]) : ""}" data-slot="${soloBoss?'boss':`${side}-${row}-${col}`}" data-uid="${uids[k]}"${isMon ? ` data-mon="${esc(n.job)}"` : ""} tabindex="0"
         aria-label="${_L`${esc(n.name)} 체력 ${hideHp? "???" : `${hpCur(u.hp)} / ${hpCur(u.maxHp)}`}, 행동 ${Math.round(u.atb*100)}%, 필살기 ${Math.round(u.ult)}%`}">
         ${popHtml}${fxc}${spr}${ultFX}${heroOn ? HR_SPARK : ""}${rd ? dropHtml() : ""}
@@ -39308,7 +39480,7 @@ function openBattle(res, opt, onDone){
     const F = res.frames, a = F[j].actor;
     let e = j; while(e+1 < F.length && !F[e+1].call && F[e+1].actor === a && F[e+1].cls !== "sec") e++;
     let c = e; while(c+1 < F.length && !F[c+1].call && F[c+1].cls !== "sec" && (F[c+1].ctr || F[c+1].actor === a)) c++;
-    for(let q = e+1; q <= c; q++) if(F[q].test || (F[q].pop||[]).some(x=> x.k === "crit")) return c;
+    for(let q = e+1; q <= c; q++) if(F[q].test || (F[q].pop||[]).some(x=> x.k === "crit" || x.k === "die") || (F[q].actor === a && !F[q].ctr)) return c;   /* 1206 PXLBATTLE */
     return e;
   };
   /* ══ 전투 대사 (1015) ══ 선공 · 막타 · 첫 치명타(입힘 · 맞고 버팀) — 스타일리시에서만 · 학생만 (몬스터 · 마왕은 성격이 없다).
@@ -39400,9 +39572,9 @@ function openBattle(res, opt, onDone){
     cam.classList.add("cam-anim"); stage.classList.add("cam-focus");
     const allies = tg.filter(u=>sideOf(u)===side), enemies = tg.filter(u=>sideOf(u)!==side);
     const place = (el, x, y, k)=>{ if(!el) return; el.dataset.ox = el.style.left; el.dataset.oy = el.style.top; el.classList.add("cam-in"); el.style.left = x + "%"; el.style.top = y + "%"; el.style.setProperty("--cs", k); };
-    tqFormation(TQ, stylishFormation(a, allies, enemies, side, F.fx && F.fx.skillId), a).forEach(p=>place(uEl(p.uid),p.x,p.y,p.scale));
+    (TQ ? pxlSideFormation(TQ, a, allies, enemies, side, uEl) : tqFormation(TQ, stylishFormation(a, allies, enemies, side, F.fx && F.fx.skillId), a)).forEach(p=>place(uEl(p.uid),p.x,p.y,p.scale));
     ae.classList.add("cam-actor");
-    setMot(ae, "attack", 0); tg.forEach(u=> setMot(uEl(u), "idle", 0));
+    const pxlRest = u=>{ const x = F.units[uids.indexOf(u)]; return x && x.alive && x.hp <= x.maxHp * .3 ? "tired" : "idle"; };   /* 1206 PXLBATTLE */ setMot(ae, "attack", 0); tg.forEach(u=> setMot(uEl(u), pxlRest(u), 0));
     stage.style.setProperty("--cam", `${CP}scale(${CS})`);
     if(!await camW(tok, 450)) return false;
     /* 스킬명 외침 · 공격 2 · 3장 */
@@ -39412,7 +39584,7 @@ function openBattle(res, opt, onDone){
     setMot(ae, "attack", 2);
     /* 맞는 순간 */
     for(let q=j; q<=e; q++) sfxFrame(res.frames[q], camSf(), ()=>camRun===tok && stage.classList.contains("cam-focus"));
-    tg.forEach(u=> setMot(uEl(u), hit.has(u) ? "hit" : "idle", 0));
+    tg.forEach(u=> setMot(uEl(u), hit.has(u) ? "hit" : pops.some(x=> x.u === u && x.k === "miss") ? "guard" : pxlRest(u), 0));   /* 1206 PXLBATTLE */
     if(window.HITFX) hit.forEach(u=> HITFX.hit(uEl(u), {from: u !== a ? ae : null, crit: pops.some(x=> x.u === u && x.k === "crit"), sf: camSf(), seed: j * 131 + uids.indexOf(u)}));   // 1027 열여덟째 — 맞는 순간 흰 반짝임 · 흰 도트 파티클 (HITFX · 반격을 맞은 쪽도)
     setTimeout(()=>{ if(camRun === tok) tg.forEach(u=>{ if(hit.has(u)) setMot(uEl(u), "hit", 1); }); }, 110 / camSf());   // 맞은 쪽 — 피격 1 · 2장 뒤 멈춤
     const skillId = F.fx && F.fx.skillId;
@@ -39422,6 +39594,16 @@ function openBattle(res, opt, onDone){
     Object.keys(byU).forEach(u=> camPop(uEl(u), byU[u]));
     if(window.TCOM) TCOM.hit(btId, j, e);   // 1024 — 대회 중계 (TCOM) — 스타일리시는 맞는 순간에 실황
     camBars(LF);
+    const pxlDie = [...new Set(pops.filter(x=> x.k === "die").map(x=> x.u))].filter(u=> uids.includes(u) && uEl(u) && uEl(u).querySelector("canvas.spr"));   /* 1206 PXLBATTLE — 시험 없이 쓰러지는 학생 */
+    if(pxlDie.length){
+      let ok = await camW(tok, window.SKPFX ? SKPFX.hold(420) : 420);   // 피격 컷 · 숫자를 먼저 본다 — 여러 번 때리는 기술은 타격이 다 끝난 뒤 (이펙트가 타격마다 피격 컷을 다시 건다)
+      if(ok){ sfxPlay("test_faint"); pxlDie.forEach(u=> uEl(u).classList.add("hr-faint")); }   // 쓰러짐 소리 · 회색 (정신력 시험의 기절과 같게)
+      for(let f = 0; ok && f <= 3; f++){ pxlDie.forEach(u=>{ camFell.add(u); setMot(uEl(u), "down", f); }); ok = await camW(tok, f ? 130 : 260); }   // 0 장 = 지침(5번) · 그 뒤 쓰러짐(6번)
+      /* 연타 기술의 늦은 타격이 누운 학생에게 피격 컷을 다시 걸지 못하게 — 이 차례 동안 쓰러짐 컷으로 붙든다 */
+      pxlDie.forEach(u=>{ const c = uEl(u).querySelector("canvas.spr"), D = String(SPR_M.down); const mo = new MutationObserver(()=>{ if(c.dataset.m !== D){ c.dataset.m = D; c.dataset.f = 3; } }); mo.observe(c, {attributes: true, attributeFilter: ["data-m"]}); setTimeout(()=> mo.disconnect(), 4000); });
+      if(!ok){ stopSkillFx(); return false; }
+      pxlDie.forEach(u=> uEl(u).classList.add("dead"));
+    }
     if(tests.length){
       /* 정신력 시험 — 1.5초 흐름 대신 맞는 순간을 조금 보여 준 뒤 맞은 학생에게 천천히 다가간다 (camTest) */
       const held = await camW(tok, window.SKPFX ? SKPFX.hold(520) : 520);   // 1103 열한째 — pixelfx 기술 (SKPFX)
@@ -39432,7 +39614,7 @@ function openBattle(res, opt, onDone){
     const dir = attack ? L : -L;
     stage.style.setProperty("--cam-t", T(1.5)); stage.style.setProperty("--cam-e", "linear");
     stage.style.setProperty("--cam", `${CP}scale(${CS}) translateX(${Math.round(dir*stT().drift/100*sw*1.2/CS)}px)${attack && PREF.camTilt !== false ? ` rotate(${dir*stT().tilt}deg)` : ""}`);   /* 1027 열일곱째 — 설정 '공격 화면 기울임' 을 끄면 흐르기만 */   // 1024 — STYLISH_TUNE.drift · tilt (STLAB)   // 흐르는 폭은 화면에서 예전과 같게
-    const held = await camW(tok, window.SKPFX ? SKPFX.hold(1500) : 1500);   // 1103 열한째 — pixelfx 기술은 이펙트가 다 돌 만큼 (SKPFX)
+    const pxlHold = pxlDie.length ? 700 : 1500; const held = await camW(tok, window.SKPFX ? SKPFX.hold(pxlHold) : pxlHold);   /* 1206 PXLBATTLE — 쓰러짐을 본 뒤에는 짧게 */   // 1103 열한째 — pixelfx 기술은 이펙트가 다 돌 만큼 (SKPFX)
     stopSkillFx();
     if(!held) return false;
     }
@@ -39446,7 +39628,7 @@ function openBattle(res, opt, onDone){
     setMot(ae, "attack", 3);
     faintT.forEach(u=>{ camFell.add(u); const el = uEl(u); if(el){ setMot(el, "down", 3); el.classList.add("dead", "hr-faint"); } });   // 1015 — 정신력 시험에서 기절한 학생은 누운 채 (차례 뒤 다시 그려도 다시 쓰러지지 않게)
     for(let f = 2; f <= 3; f++){
-      tg.forEach(u=>{ if(hit.has(u) && !faintT.has(u)) setMot(uEl(u), "hit", f); });
+      tg.forEach(u=>{ if(hit.has(u) && !faintT.has(u) && !pxlDie.includes(u)) setMot(uEl(u), "hit", f); });
       if(!await camW(tok, f < 3 ? 160 : 340)) return false;
     }
     const blEv = BLP.crit.get(j);
@@ -39572,7 +39754,7 @@ function openBattle(res, opt, onDone){
         + (b.basic ? `<span class="cp-tag">${esc(PK_BASIC)}</span>` : "");
       row.appendChild(el); return el;
     });
-    cam.appendChild(row);
+    cam.appendChild(row); setMot(ae, "attack", 0);   /* 1206 PXLBATTLE — 기술을 고르는 동안: 공격 준비 1번 컷 */
     /* 자리 — 도트의 머리 맨 위 10px 위 (카메라가 제자리일 때 잰다) · 판 밖으로 나가면 안쪽으로 민다 */
     const k = (stage.getBoundingClientRect().width / stage.offsetWidth) || 1, cr = cam.getBoundingClientRect(), cv = ae.querySelector("canvas.spr");
     let hx, hy;
@@ -41625,6 +41807,493 @@ window.SCHINT = {after: shAfter, state: H, tip: SH_TIP, set: shSet, now: shState
   window.CMK = {ic, dayIc, key, draw, tick, demo, IC:CMK_IC, FX, opt:OPT};
 })();
 /* CMARK_END */
+/* PXLMAP_START — 1206 경과 보고 새 맵 16종 + 경과 보고용 학생 도트 (apply_pxlmap.py · 그림은 tools/gen/art/pxlmap_art.py · 목업 mockups/pixellab-game)
+   자리 · 소품 · NPC · 손님 · 그리는 순서 · 그림자는 맵 인계(mockups/map-art-v2/classic-report-scenes.js · viewer.js)의 값 그대로다
+   (무대 960×320 · 왼쪽 위 원점 · 학생은 발바닥/앉은 자리). 배경 · 띠 · 창밖 · 소품은 도트 1.5배 정리본, 시설 NPC · 손님은 인계본 그대로.
+   학생 도트(체육복 동작 · 무릎 공부 · 계절 줄 · 달리기 · 보고용 대기/공격/피격/쓰러짐)는 직업마다 한 장 — 경과 보고가 처음 쓸 때까지 뒤에서 따로 읽는다.
+   연출만이다 — 게임 난수 · 수치 · 글은 바뀌지 않는다 (번역 단위 없음). 전투 화면의 도트는 건드리지 않는다. */
+const PXLMAP = (() => {
+  const A = {"unit":1071.43,"lift":3,"dot":1.5,"v":{"gym":"795e1d97","hall":"87360cb0","library":"9b0c9092","library-window-autumn":"afd090d5","library-window-summer":"9d679b0f","library-window-winter":"c4d3c743","arena":"add6448c","chapel":"0c398755","infirm":"089090fe","infirm-window-autumn":"d957f87a","infirm-window-summer":"1734953f","infirm-window-winter":"e19ba9be","farm":"64e780df","church":"90fe9c47","hunt":"e91dd69c","salon":"cac80ece","inn":"8ef2d70f","tavern":"e0e725cc","fireside":"ea68e1a3","snowyard":"047bce3f","beach":"69548f81","beach-belt-far":"6928a418","beach-belt-front":"e9a00bf8","beach-belt-ground":"ffe95c0b","snowclimb":"e7b234c6","snowclimb-belt-far":"f95f908a","snowclimb-belt-front":"a7486603","snowclimb-belt-ground":"f319e056","prop/beach-grass":"5d703709","prop/beach-wood":"adecb86d","prop/bed-front":"cabceb7f","prop/bed":"079638a9","prop/counter-front":"46298adb","prop/cushion":"cb48e74e","prop/drinking":"fa567c67","prop/dummy":"279e73a9","prop/finished":"600994a6","prop/flame-strip":"87b1cd8f","prop/guest-station":"96d451f9","prop/half":"b6ad057e","prop/hymnal":"6f2fdc07","prop/owner-bench":"0ba1f238","prop/reception-counter":"0440db80","prop/served":"28640572","prop/service-stand":"949a55a5","prop/snow-rock":"b2448c11","prop/snow-wall":"2794d7cb","prop/snowman-scarf":"350cf44f","prop/snowman-small":"4b69c158","prop/table-front":"0bbade6e","prop/table":"5fc0237d","prop/tap-stand":"59ca4a67","prop/work-tray":"feaf72c5","npc/adventurer":"85d852b9","npc/apothecary":"12cedf55","npc/barkeep":"757a70a0","npc/brewer":"c1a776f3","npc/cat":"3c5466df","npc/dwarf":"6243489c","npc/fox":"7e966ab4","npc/guest-station":"2e63fd0a","npc/hunter":"f2081a4b","npc/innkeeper":"760fe987","npc/merchant":"aedc2db8","npc/minstrel":"b6ef7f1b","npc/nun":"1f659007","npc/owner-bench":"df81d632","npc/salon":"e0639ed3","npc/teacher":"1d91b9a7","spr/paladin":"607bdf21","spr/sword":"1e15e34c","spr/spellsword":"aa70b04b","spr/monk":"76cc5a80","spr/archer":"79ba1b08","spr/rogue":"8fa779d9","spr/ninja":"957333c7","spr/gunner":"7a87d6a8","spr/wizard":"8fcda0d1","spr/enchanter":"939cf1fe","spr/timemage":"86582d2b","spr/forcemage":"ec1dc818","spr/priest":"b54b273e","spr/druid":"81476b26","spr/bard":"5eb0c00d","spr/darkpriest":"8993ddc6"},"size":{"prop/beach-grass":[97,64],"prop/beach-wood":[77,64],"prop/bed-front":[154,67],"prop/bed":[154,67],"prop/counter-front":[132,83],"prop/cushion":[71,24],"prop/drinking":[23,16],"prop/dummy":[51,69],"prop/finished":[21,13],"prop/flame-strip":[208,39],"prop/guest-station":[106,130],"prop/half":[25,14],"prop/hymnal":[43,61],"prop/owner-bench":[46,64],"prop/reception-counter":[145,85],"prop/served":[24,15],"prop/service-stand":[57,52],"prop/snow-rock":[115,65],"prop/snow-wall":[268,76],"prop/snowman-scarf":[52,54],"prop/snowman-small":[48,43],"prop/table-front":[80,38],"prop/table":[80,38],"prop/tap-stand":[52,57],"prop/work-tray":[55,52],"npc/adventurer":[59,99],"npc/apothecary":[61,99],"npc/barkeep":[448,96],"npc/brewer":[61,99],"npc/cat":[66,104],"npc/dwarf":[59,99],"npc/fox":[68,104],"npc/guest-station":[99,105],"npc/hunter":[448,96],"npc/innkeeper":[448,96],"npc/merchant":[58,99],"npc/minstrel":[58,99],"npc/nun":[448,96],"npc/owner-bench":[54,76],"npc/salon":[448,96],"npc/teacher":[448,96]},"count":{"paladin":{"weed":4,"scrub":6,"dust":10,"carry":1,"meditate":4,"read":4,"fireside":4,"lapstudy1":4,"lapstudy2":4,"lapstudy3":4,"lapstudy4":4,"repidle":4,"repattack":6,"rephit":3,"repdown":5,"reprun":1,"snowthrow":4,"snowroll":4,"melonstrike":4,"snowclimb":4,"summerwin":4,"swimidle":4,"summerrest":4,"repwin":4,"tired":4,"guard":3},"sword":{"weed":5,"scrub":4,"dust":10,"carry":1,"meditate":4,"read":4,"fireside":4,"lapstudy1":4,"lapstudy2":4,"lapstudy3":4,"lapstudy4":4,"repidle":4,"repattack":6,"rephit":3,"repdown":5,"reprun":1,"snowthrow":4,"snowroll":4,"melonstrike":4,"snowclimb":4,"summerwin":4,"swimidle":4,"summerrest":4,"repwin":4,"tired":4,"guard":3},"spellsword":{"weed":5,"scrub":6,"dust":10,"carry":1,"meditate":4,"read":4,"fireside":4,"lapstudy1":4,"lapstudy2":4,"lapstudy3":4,"lapstudy4":4,"repidle":4,"repattack":6,"rephit":3,"repdown":5,"reprun":1,"snowthrow":4,"snowroll":4,"melonstrike":4,"snowclimb":4,"summerwin":4,"swimidle":4,"summerrest":4,"repwin":4,"tired":4,"guard":3},"monk":{"weed":5,"scrub":6,"dust":8,"carry":1,"meditate":4,"read":4,"fireside":4,"lapstudy1":4,"lapstudy2":4,"lapstudy3":4,"lapstudy4":4,"repidle":4,"repattack":6,"rephit":3,"repdown":5,"reprun":1,"snowthrow":4,"snowroll":4,"melonstrike":4,"snowclimb":4,"summerwin":4,"swimidle":4,"summerrest":4,"repwin":4,"tired":4,"guard":3},"archer":{"weed":4,"scrub":8,"dust":10,"carry":1,"meditate":4,"read":4,"fireside":4,"lapstudy1":4,"lapstudy2":4,"lapstudy3":4,"lapstudy4":4,"repidle":4,"repattack":6,"rephit":3,"repdown":5,"reprun":1,"snowthrow":4,"snowroll":4,"melonstrike":4,"snowclimb":4,"summerwin":4,"swimidle":4,"summerrest":4,"repwin":4,"tired":4,"guard":3},"rogue":{"weed":4,"scrub":4,"dust":8,"carry":1,"meditate":4,"read":4,"fireside":4,"lapstudy1":4,"lapstudy2":4,"lapstudy3":4,"lapstudy4":4,"repidle":4,"repattack":6,"rephit":3,"repdown":5,"reprun":1,"snowthrow":4,"snowroll":4,"melonstrike":4,"snowclimb":4,"summerwin":4,"swimidle":4,"summerrest":4,"repwin":4,"tired":4,"guard":3},"ninja":{"weed":5,"scrub":6,"dust":10,"carry":1,"meditate":4,"read":4,"fireside":4,"lapstudy1":4,"lapstudy2":4,"lapstudy3":4,"lapstudy4":4,"repidle":4,"repattack":6,"rephit":3,"repdown":5,"reprun":1,"snowthrow":4,"snowroll":4,"melonstrike":4,"snowclimb":4,"summerwin":4,"swimidle":4,"summerrest":4,"repwin":4,"tired":4,"guard":3},"gunner":{"weed":5,"scrub":6,"dust":10,"carry":1,"meditate":4,"read":4,"fireside":4,"lapstudy1":4,"lapstudy2":4,"lapstudy3":4,"lapstudy4":4,"repidle":4,"repattack":6,"rephit":3,"repdown":5,"reprun":1,"snowthrow":4,"snowroll":4,"melonstrike":4,"snowclimb":4,"summerwin":4,"swimidle":4,"summerrest":4,"repwin":4,"tired":4,"guard":3},"wizard":{"weed":5,"scrub":6,"dust":8,"carry":1,"meditate":4,"read":4,"fireside":4,"lapstudy1":4,"lapstudy2":4,"lapstudy3":4,"lapstudy4":4,"repidle":4,"repattack":6,"rephit":3,"repdown":5,"reprun":1,"snowthrow":4,"snowroll":4,"melonstrike":4,"snowclimb":4,"summerwin":4,"swimidle":4,"summerrest":4,"repwin":4,"tired":4,"guard":3},"enchanter":{"weed":4,"scrub":6,"dust":10,"carry":1,"meditate":4,"read":4,"fireside":4,"lapstudy1":4,"lapstudy2":4,"lapstudy3":4,"lapstudy4":4,"repidle":4,"repattack":6,"rephit":3,"repdown":5,"reprun":1,"snowthrow":4,"snowroll":4,"melonstrike":4,"snowclimb":4,"summerwin":4,"swimidle":4,"summerrest":4,"repwin":4,"tired":4,"guard":3},"timemage":{"weed":5,"scrub":8,"dust":10,"carry":1,"meditate":4,"read":4,"fireside":4,"lapstudy1":4,"lapstudy2":4,"lapstudy3":4,"lapstudy4":4,"repidle":4,"repattack":6,"rephit":3,"repdown":5,"reprun":1,"snowthrow":4,"snowroll":4,"melonstrike":4,"snowclimb":4,"summerwin":4,"swimidle":4,"summerrest":4,"repwin":4,"tired":4,"guard":3},"forcemage":{"weed":5,"scrub":6,"dust":8,"carry":1,"meditate":4,"read":4,"fireside":4,"lapstudy1":4,"lapstudy2":4,"lapstudy3":4,"lapstudy4":4,"repidle":4,"repattack":6,"rephit":3,"repdown":5,"reprun":1,"snowthrow":4,"snowroll":4,"melonstrike":4,"snowclimb":4,"summerwin":4,"swimidle":4,"summerrest":4,"repwin":4,"tired":4,"guard":3},"priest":{"weed":5,"scrub":8,"dust":10,"carry":1,"meditate":4,"read":4,"fireside":4,"lapstudy1":4,"lapstudy2":4,"lapstudy3":4,"lapstudy4":4,"repidle":4,"repattack":6,"rephit":3,"repdown":5,"reprun":1,"snowthrow":4,"snowroll":4,"melonstrike":4,"snowclimb":4,"summerwin":4,"swimidle":4,"summerrest":4,"repwin":4,"tired":4,"guard":3},"druid":{"weed":5,"scrub":2,"dust":10,"carry":1,"meditate":4,"read":4,"fireside":4,"lapstudy1":4,"lapstudy2":4,"lapstudy3":4,"lapstudy4":4,"repidle":4,"repattack":6,"rephit":3,"repdown":5,"reprun":1,"snowthrow":4,"snowroll":4,"melonstrike":4,"snowclimb":4,"summerwin":4,"swimidle":4,"summerrest":4,"repwin":4,"tired":4,"guard":3},"bard":{"weed":5,"scrub":8,"dust":10,"carry":1,"meditate":4,"read":4,"fireside":4,"lapstudy1":4,"lapstudy2":4,"lapstudy3":4,"lapstudy4":4,"repidle":4,"repattack":6,"rephit":3,"repdown":5,"reprun":1,"snowthrow":4,"snowroll":4,"melonstrike":4,"snowclimb":4,"summerwin":4,"swimidle":4,"summerrest":4,"repwin":4,"tired":4,"guard":3},"darkpriest":{"weed":5,"scrub":6,"dust":8,"carry":1,"meditate":4,"read":4,"fireside":4,"lapstudy1":4,"lapstudy2":4,"lapstudy3":4,"lapstudy4":4,"repidle":4,"repattack":6,"rephit":3,"repdown":5,"reprun":1,"snowthrow":4,"snowroll":4,"melonstrike":4,"snowclimb":4,"summerwin":4,"swimidle":4,"summerrest":4,"repwin":4,"tired":4,"guard":3}},"rows":{"weed":0,"scrub":1,"dust":2,"carry":3,"meditate":4,"read":5,"fireside":6,"lapstudy1":7,"lapstudy2":8,"lapstudy3":9,"lapstudy4":10,"repidle":11,"repattack":12,"rephit":13,"repdown":14,"reprun":15,"snowthrow":16,"snowroll":17,"melonstrike":18,"snowclimb":19,"summerwin":20,"swimidle":21,"summerrest":22,"repwin":23,"tired":24,"guard":25},"order":["monk","spellsword","darkpriest","wizard","priest","archer","druid","paladin","enchanter","bard","rogue","ninja","forcemage","gunner","sword","timemage"]};                                       // 그림 해시 · 크기 · 줄 번호 · 장 수 (pxlmap_art.json)
+  const V = A.v, U = A.unit, K = 960 / U, PX = 1 / 9.6;    // K — 도트 원본 1px 이 무대(폭 960)에서 차지하는 px (0.896) · PX — 무대 1px 을 cqw 로
+  const url = k => "assets/report_map/" + k + ".webp?v=" + V[k];
+  const FOOT = 41;                                         // 캔버스 가운데(128)에서 발바닥 줄(원본 172 − 올려 읽는 3 = 169)까지
+  const SIZE = A.size, ORDER = A.order;                    // 소품 · NPC 원본 크기 [폭, 높이] · 그림자 표의 직업 순서
+  const CONTACT = {
+  carry: [[[3,-2,9]],[[0,-3,8]],[[0,-1,14]],[[3,-3,10]],[[2,-3,8]],[[1,-3,8]],[[2,-3,10]],[[3,-3,9]],[[2,-3,7]],[[3,-2,9]],[[2,-2,10]],[[4,-1,8]],[[3,-3,9]],[[2,-2,7]],[[3,-2,9]],[[6,0,10]]],
+  idle: [[[1,-2,15]],[[12,-1,24]],[[0,-2,27]],[[5,-3,18]],[[6,-3,20]],[[2,-2,15]],[[2,-2,16]],[[2,-2,16]],[[2,-3,14]],[[2,-2,16]],[[2,-2,16]],[[2,-2,16]],[[4,-2,18]],[[2,-2,17]],[[2,-2,16]],[[2,-2,16]]],
+  lapstudy: [[[18,-3,16],[18,-3,16],[18,-3,16],[18,-3,16]],[[17,-2,12],[17,-2,12],[17,-2,12],[17,-2,12]],[[15,-3,13],[15,-3,13],[15,-3,13],[15,-3,13]],[[12,-2,17],[12,-2,17],[12,-2,17],[12,-2,17]],[[13,-3,16],[13,-3,16],[13,-3,16],[13,-3,16]],[[12,-3,16],[12,-3,16],[12,-3,16],[12,-3,16]],[[21,-2,12],[21,-2,12],[21,-2,12],[21,-2,12]],[[14,-2,15],[14,-2,15],[14,-2,15],[14,-2,15]],[[31,-2,12],[31,-2,12],[31,-2,12],[31,-2,12]],[[20,-2,9],[20,-2,9],[20,-2,9],[20,-2,9]],[[18,-2,14],[18,-2,14],[18,-2,14],[18,-2,14]],[[18,-2,14],[18,-2,14],[18,-2,14],[18,-2,14]],[[16,-2,11],[16,-2,11],[16,-2,11],[16,-2,11]],[[3,-2,20],[3,-2,20],[3,-2,20],[3,-2,20]],[[11,-3,13],[11,-3,13],[11,-3,13],[11,-3,13]],[[24,-2,11],[24,-2,11],[24,-2,11],[24,-2,11]]],
+  weed: [[[10,-1,22],[12,-1,24],[14,-1,26],[11,-1,23],[2,-1,15]],[[8,-2,24],[5,-2,27],[6,-2,27],[2,-2,24],[1,-2,22]],[[14,-1,27],[14,-1,27],[5,-1,27],[8,-1,27],[10,-1,23]],[[11,0,23],[11,0,23],[5,0,27],[2,-2,27],[-5,-2,21]],[[8,-2,24],[1,-2,27],[0,-2,27],[2,-2,27],[7,-2,21]],[[6,-2,27],[3,-2,27],[0,-2,24],[-2,-2,20]],[[10,-2,22],[10,-2,22],[10,-2,22],[9,-2,22],[2,-2,15]],[[8,-1,22],[8,-1,22],[10,0,23],[10,0,23]],[[7,-2,26],[4,-2,27],[4,-2,27],[1,-2,15]],[[10,-1,22],[10,-1,22],[10,-1,22],[10,-1,22],[2,-1,15]],[[11,-1,25],[13,-1,26],[12,-1,26],[10,-1,24]],[[10,-1,22],[10,-1,22],[10,-1,22],[10,-1,22],[2,-1,16]],[[10,-2,22],[10,-2,22],[10,-2,22],[10,-2,22],[2,-2,15]],[[7,-1,26],[-1,-1,27],[-2,-1,27],[1,-1,15],[2,-1,14]],[[10,-1,23],[10,-1,23],[10,0,23],[10,0,23],[7,-1,21]],[[12,0,21],[12,0,22],[12,0,22],[11,0,21],[5,0,15]]],
+  scrub: [[[-1,-2,19],[6,-2,24],[2,-2,21],[-1,-2,18],[2,-2,21],[6,-2,24]],[[-5,-2,27],[-7,-1,27],[-8,-2,27],[-2,-2,27],[-8,-2,27],[-7,-1,27]],[[2,-1,27],[1,-1,27],[1,-1,27],[0,-1,27],[1,-1,27],[1,-1,27]],[[-3,-2,27],[-8,-1,27],[-6,-2,27],[-1,-2,27],[-6,-2,27],[-8,-1,27]],[[3,-2,27],[0,-2,27],[-2,-2,27],[-2,-2,27],[1,-2,27],[-2,-2,27],[-2,-2,27],[0,-2,27]],[[4,-2,27],[1,-2,27],[2,-2,27],[2,-2,27],[3,-2,27],[2,-2,27],[2,-2,27],[1,-2,27]],[[2,-2,22],[6,-1,24]],[[2,-1,20],[2,-1,20],[6,-1,24],[4,-2,24],[6,-1,24],[2,-1,20]],[[-1,-2,27],[0,-2,27],[-1,-1,25],[-1,-2,27],[-1,-1,25],[0,-2,27]],[[6,-1,19],[2,-3,23],[1,-1,16],[-2,-3,20],[8,-1,22],[-2,-3,20],[1,-1,16],[2,-3,23]],[[1,-2,20],[2,-2,21],[6,-2,24],[2,-2,21]],[[2,-1,20],[4,-1,22],[6,-1,24],[5,-1,23],[6,-1,24],[4,-1,22]],[[6,-2,24],[-1,-1,18],[1,-3,21],[8,-3,27],[1,-3,21],[-1,-1,18]],[[-10,-1,27],[-10,-1,27],[-10,-1,27],[-9,-2,27],[-10,-1,27],[-10,-1,27]],[[2,-2,23],[2,-3,24],[-2,-2,19],[2,-3,24]],[[18,2,22],[10,0,25],[6,0,22],[6,0,22],[9,1,25],[6,0,22],[6,0,22],[10,0,25]]],
+  dust: [[[2,-1,15],[2,-1,15],[2,-1,15],[2,-1,15],[2,-1,15],[2,-1,15],[2,-1,15],[2,-1,15]],[[2,-2,15],[2,-2,15],[2,-2,15],[2,-2,15],[2,-2,15],[2,-2,15],[2,-2,15],[2,-2,15],[2,-2,15],[2,-2,15]],[[1,-1,14],[1,-1,14],[1,-1,14],[1,-1,14],[1,-1,14],[1,-1,14],[1,-1,14],[1,-1,14]],[[2,-2,15],[2,-2,15],[2,-2,15],[2,-2,15],[2,-2,15],[2,-2,15],[2,-2,15],[2,-2,15]],[[1,-2,14],[1,-2,14],[1,-2,14],[1,-2,14],[1,-2,14],[1,-2,14],[1,-2,14],[1,-2,14],[1,-2,14],[1,-2,14]],[[2,-2,15],[2,-2,15],[2,-2,15],[2,-2,15],[2,-2,15],[2,-2,15],[2,-2,15],[2,-2,15],[2,-2,15],[2,-2,15]],[[2,-2,15],[2,-2,15],[2,-2,15],[2,-2,15],[2,-2,15],[2,-2,15],[2,-2,15],[2,-2,15],[2,-2,15],[2,-2,15]],[[2,-1,15],[2,-1,15],[2,-1,15],[2,-1,15],[2,-1,15],[2,-1,15],[2,-1,15],[2,-1,15],[2,-1,15],[2,-1,15]],[[1,-2,15],[1,-2,15],[1,-2,15],[1,-2,15],[1,-2,15],[1,-2,15],[1,-2,15],[1,-2,15],[1,-2,15],[1,-2,15]],[[2,-1,15],[2,-1,15],[2,-1,15],[2,-1,15],[2,-1,15],[2,-1,15],[2,-1,15],[2,-1,15],[2,-1,15],[2,-1,15]],[[2,-1,16],[2,-1,16],[2,-1,16],[2,-1,16],[2,-1,16],[2,-1,16],[2,-1,16],[2,-1,16]],[[2,-1,16],[2,-1,16],[2,-1,16],[2,-1,16],[2,-1,16],[2,-1,16],[2,-1,16],[2,-1,16],[2,-1,16],[2,-1,16]],[[2,-2,15],[2,-2,15],[2,-2,15],[2,-2,15],[2,-2,15],[2,-2,15],[2,-2,15],[2,-2,15]],[[2,-1,14],[2,-1,14],[2,-1,14],[2,-1,14],[2,-1,14],[2,-1,14],[2,-1,14],[2,-1,14],[2,-1,14],[2,-1,14]],[[2,-1,16],[2,-1,16],[2,-1,16],[2,-1,16],[2,-1,16],[2,-1,16],[2,-1,16],[2,-1,16],[2,-1,16],[2,-1,16]],[[6,0,16],[6,0,16],[6,0,16],[6,0,16],[6,0,16],[6,0,16],[6,0,16],[6,0,16],[6,0,16],[6,0,16]]],
+  read: [[[3,-1,15],[3,-1,15],[3,-1,15],[3,-1,15]],[[2,-2,15],[2,-2,15],[2,-2,15],[2,-2,15]],[[1,-1,14],[1,-1,14],[1,-1,14],[1,-1,14]],[[2,-2,15],[2,-2,15],[2,-2,15],[2,-2,15]],[[1,-2,14],[1,-2,14],[1,-2,14],[1,-2,14]],[[7,-2,15],[7,-2,15],[7,-2,15],[7,-2,15]],[[2,-2,15],[2,-2,15],[2,-2,15],[2,-2,15]],[[2,-1,15],[2,-1,15],[2,-1,15],[2,-1,15]],[[1,-2,15],[1,-2,15],[1,-2,15],[1,-2,15]],[[2,-1,15],[2,-1,15],[2,-1,15],[2,-1,15]],[[2,-1,16],[2,-1,16],[2,-1,16],[2,-1,16]],[[2,-1,16],[2,-1,16],[2,-1,16],[2,-1,16]],[[2,-2,15],[2,-2,15],[2,-2,15],[2,-2,15]],[[2,-1,14],[2,-1,14],[2,-1,14],[2,-1,14]],[[2,-1,16],[2,-1,16],[2,-1,16],[2,-1,16]],[[6,0,16],[6,0,16],[6,0,16],[6,0,16]]],
+  run: [[[2,-1,15]],[[2,-2,15]],[[1,-1,14]],[[2,-2,15]],[[1,-2,14]],[[2,-2,15]],[[2,-2,15]],[[2,-1,15]],[[1,-2,15]],[[2,-1,15]],[[2,-1,16]],[[2,-1,16]],[[2,-2,15]],[[2,-1,14]],[[2,-1,16]],[[6,0,16]]],
+  snowthrow: [[[12,-3,27],[9,-3,22],[5,-3,26],[0,-3,27]],[[6,-3,27],[4,-3,20],[-3,-3,27],[-6,-3,24]],[[8,-3,24],[1,-3,18],[5,-3,26],[-2,-3,27]],[[7,-3,23],[3,-3,19],[1,-3,22],[-6,-3,20]],[[-1,-3,27],[1,-3,20],[0,-3,24],[-13,-3,25]],[[1,-3,27],[2,-3,20],[0,-3,24],[-8,-3,27]],[[-6,-3,23],[1,-3,22],[0,-3,22],[-1,-3,27]],[[-2,-3,23],[-3,-3,21],[1,-3,25],[-6,-3,27]],[[-6,-3,22],[0,-3,18],[1,-4,23],[-8,-3,27]],[[13,-3,27],[13,-3,19],[12,-3,26],[-4,-3,27]],[[5,-3,24],[3,-3,23],[6,-3,24],[-1,-3,27]],[[6,-3,27],[6,-3,23],[4,-3,27],[2,-3,27]],[[0,-3,27],[2,-3,26],[5,-2,27],[-5,-3,27]],[[-3,-3,27],[3,-3,25],[4,-3,27],[-2,-3,27]],[[17,-1,23],[3,-4,19],[4,-3,24],[-10,-4,27]],[[5,-3,27],[3,-3,20],[7,-3,20],[-4,-3,26]]],
+  snowroll: [[[-7,-3,20],[-7,-3,20],[-7,-4,20],[-7,-4,20]],[[-3,-3,20],[-3,-3,20],[-4,-3,20],[-3,-3,20]],[[-12,-3,23],[-12,-3,22],[-12,-3,24],[-14,-3,20]],[[-10,-5,20],[-7,-5,14],[-8,-5,19],[-8,-5,16]],[[-16,-3,21],[-16,-3,20],[-16,-4,21],[-16,-4,20]],[[-14,-2,22],[-14,-3,22],[-14,-2,22],[-14,-2,22]],[[-13,-3,23],[-12,-3,22],[-13,-3,23],[-10,-3,19]],[[-7,-4,20],[-7,-4,19],[-7,-4,20],[-7,-4,18]],[[-14,-5,22],[-6,-5,14],[-8,-5,16],[-3,-5,11]],[[-4,-3,24],[-3,-3,21],[-4,-3,24],[0,-3,20]],[[-4,-1,22],[-4,-3,22],[-4,-1,22],[-4,-3,22]],[[-4,-4,22],[-4,-3,22],[-4,-4,22],[-2,-4,20]],[[-8,-3,22],[-8,-3,22],[-8,-3,23],[-9,-4,21]],[[-13,-3,21],[-12,-3,18],[-13,-3,21],[-13,-3,20]],[[5,-3,19],[11,-1,13],[6,-3,18],[4,-2,20]],[[-9,-3,25],[-10,-3,24],[-9,-3,25],[-10,-3,24]]],
+  melonstrike: [[[4,-3,15],[5,-3,14],[1,-3,17],[4,-3,14]],[[5,-3,16],[6,-3,16],[-1,-3,15],[2,-3,13]],[[-3,-3,11],[-2,-3,10],[-7,-3,15],[-4,-4,12]],[[0,-3,15],[2,-3,12],[-1,-3,15],[1,-8,17]],[[2,-3,17],[1,-3,17],[-3,-3,18],[1,-3,18]],[[-1,-3,17],[1,-3,16],[-10,-6,18],[-7,-4,15]],[[-5,-4,15],[-6,-4,15],[-8,-4,16],[-7,-4,17]],[[0,-3,16],[0,-3,15],[-8,-3,16],[-1,-4,15]],[[-1,-4,16],[2,-3,13],[-2,-3,16],[-2,-5,16]],[[0,-3,17],[1,-3,16],[-5,-6,20],[-2,-6,18]],[[3,-3,15],[4,-3,7],[0,-3,19],[4,-6,15]],[[-1,-3,15],[1,-3,15],[-3,-4,15],[2,-3,14]],[[0,-3,16],[4,-3,12],[-1,-3,16],[0,-3,14]],[[-5,-3,20],[-4,-3,19],[-6,-3,21],[-4,-3,18]],[[3,-5,15],[4,-5,14],[0,-5,16],[-2,-4,19]],[[-2,-4,16],[-2,-3,8],[-8,-6,20],[-2,-7,16]]],
+  snowclimb: [[[-1,-2,27],[0,-3,26],[0,-3,26],[-1,-3,27]],[[-2,-3,24],[-2,-3,26],[0,-3,23],[-2,-3,24]],[[-8,-3,27],[-8,-3,27],[-8,-3,27],[-8,-3,27]],[[-6,-3,20],[1,-3,27],[-9,-3,22],[0,-3,26]],[[-6,-3,26],[-6,-3,25],[-6,-3,24],[-6,-3,24]],[[-7,-2,25],[-6,-2,24],[-6,-2,24],[-7,-2,25]],[[-4,-3,25],[-4,-2,24],[-4,-3,24],[-4,-2,24]],[[-2,-3,23],[-2,-3,22],[-2,-3,24],[-2,-3,23]],[[-16,-3,26],[-10,-3,27],[-12,-3,27],[-8,-3,26]],[[0,-3,27],[2,-3,26],[3,-3,26],[2,-3,26]],[[0,-1,24],[-1,-1,25],[0,-2,25],[-1,-3,26]],[[-15,-3,13],[-1,-3,25],[-16,-3,12],[-1,-3,26]],[[-4,-3,26],[-4,-4,26],[-4,-3,27],[-4,-3,26]],[[-2,-3,26],[-2,-3,26],[-2,-3,26],[-2,-3,26]],[[5,0,27],[4,0,27],[6,0,26],[5,0,26]],[[0,-2,27],[-1,-3,27],[-1,-3,27],[-1,-2,27]]],
+  summerwin: [[[9,-3,15],[8,-3,12],[9,-3,12],[10,-4,15]],[[8,-3,12],[9,-3,11],[10,-3,11],[8,-3,12]],[[6,-4,11],[5,-3,8],[6,-3,8],[8,-3,11]],[[6,-3,15],[6,-3,15],[6,-3,15],[6,-3,16]],[[0,-3,14],[4,-3,12],[4,-3,13],[4,-3,14]],[[3,-3,15],[4,-3,12],[5,-3,13],[4,-3,14]],[[2,-3,15],[2,-3,14],[1,-3,13],[2,-3,15]],[[3,-3,15],[4,-3,11],[5,-3,11],[2,-3,16]],[[2,-3,14],[4,-4,12],[4,-4,12],[2,-3,14]],[[10,-3,15],[8,-3,11],[8,-3,11],[12,-3,16]],[[8,-3,15],[11,-3,13],[10,-3,13],[10,-3,15]],[[8,-3,12],[8,-4,12],[8,-3,12],[8,-3,12]],[[6,-3,16],[6,-4,14],[9,-3,14],[6,-3,16]],[[0,-3,20],[0,-3,20],[0,-3,14],[0,-3,20]],[[2,-3,13],[0,-3,13],[1,-3,13],[0,-3,14]],[[8,-3,13],[7,-3,12],[10,-3,13],[8,-3,14]]],
+  swimidle: [[[14,-3,19],[12,-3,18],[13,-3,19],[13,-3,19]],[[12,-3,14],[10,-3,14],[14,-3,14],[13,-3,14]],[[-2,-3,19],[-2,-3,19],[-4,-3,21],[3,-3,13]],[[5,-3,13],[5,-3,14],[5,-3,13],[6,-3,14]],[[3,-3,15],[6,-3,15],[6,-3,15],[4,-3,15]],[[8,-3,12],[7,-3,14],[7,-3,15],[6,-3,14]],[[5,-3,15],[4,-3,16],[4,-3,16],[4,-3,16]],[[3,-3,16],[1,-3,15],[2,-3,16],[3,-3,15]],[[5,-3,15],[6,-3,14],[6,-3,15],[7,-3,15]],[[14,-3,16],[14,-3,15],[14,-3,15],[15,-3,15]],[[6,-3,14],[8,-3,14],[8,-3,14],[7,-3,14]],[[11,-3,13],[10,-3,12],[12,-3,12],[10,-3,12]],[[8,-3,18],[9,-3,18],[8,-3,18],[8,-3,18]],[[6,-3,20],[7,-3,19],[7,-3,19],[7,-3,19]],[[5,-3,16],[10,-3,14],[8,-3,14],[8,-3,14]],[[7,-3,15],[6,-3,14],[7,-3,15],[8,-3,15]]],
+  summerrest: [[[26,-1,14],[25,-1,15],[26,-1,14],[26,-1,15]],[[18,-1,23],[29,0,9],[31,0,9],[30,0,9]],[[-3,-2,27],[0,-2,27],[8,-1,23],[7,-2,23]],[[19,-3,11],[10,-3,20],[10,-3,20],[18,-3,13]],[[11,-2,27],[12,-2,27],[12,-2,27],[11,-2,27]],[[1,-3,23],[5,-3,22],[2,-3,23],[2,-3,23]],[[22,-3,12],[24,-2,13],[25,-1,12],[23,-2,12]],[[20,-3,16],[21,-3,17],[23,-2,16],[22,-3,16]],[[16,-3,14],[18,-3,12],[16,-3,14],[15,-3,13]],[[24,-1,20],[25,-1,20],[27,-1,19],[26,-1,20]],[[13,-3,26],[12,-3,26],[13,-3,26],[12,-3,26]],[[28,0,10],[24,0,14],[28,0,10],[22,-1,15]],[[16,-3,27],[22,-2,27],[20,-2,27],[16,-3,27]],[[17,-1,27],[17,-1,27],[16,-2,27],[17,-1,27]],[[12,-3,7],[12,-3,6],[13,-3,6],[16,-3,10]],[[13,-2,23],[12,-2,26],[12,-2,25],[12,-2,25]]],
+  attack: [[[-7,-2,26],[-6,-2,27]],[[-1,-2,20],[18,-2,27]],[[4,-2,27],[-5,-2,27]],[[4,-2,27],[-11,-2,27]],[[-2,-2,25],[-10,-2,27]],[[6,-2,18],[6,-2,18]],[[0,-3,16],[4,-2,20]],[[1,-3,22],[0,-3,27]],[[2,-2,14],[2,-2,22]],[[3,-2,15],[-6,-2,20]],[[1,-2,23],[-3,-2,27]],[[0,-2,23],[6,-2,27]],[[4,-2,20],[5,-2,19]],[[2,-2,19],[4,-2,17]],[[0,-2,18],[-3,-2,23]],[[2,-2,16],[-3,-2,20]]],
+  hit: [[[13,-2,22]],[[20,-2,27]],[[4,-2,27]],[[6,-2,6]],[[10,-2,16]],[[-16,-2,6]],[[7,-2,19]],[[9,-2,24]],[[8,-2,19]],[[6,-3,18]],[[-4,-2,20]],[[12,-2,18]],[[-1,-2,21]],[[4,-2,19]],[[0,-2,16]],[[0,-2,16]]],
+  guard: [[[-2,-2,23]],[[2,-2,22]],[[-3,-2,27]],[[-7,-2,24]],[[-1,-2,27]],[[0,-2,24]],[[2,-2,24]],[[-7,-3,27]],[[-5,-2,18]],[[1,-2,19]],[[-12,-2,27]],[[-1,-2,25]],[[4,-2,26]],[[-8,-2,7]],[[1,-2,22]],[[0,-2,18]]],
+  down: [[[-7,-2,15],[35,-2,27]],[[12,-1,24],[36,2,24]],[[2,-2,27],[0,-2,27]],[[-4,-2,26],[10,-3,27]],[[3,-3,22],[15,-1,27]],[[-12,-2,15],[0,-2,27]],[[-6,-2,15],[-7,-2,27]],[[-8,-2,22],[9,-2,27]],[[-4,-2,13],[13,1,18]],[[-4,-2,14],[8,-1,27]],[[1,-3,16],[19,-3,16]],[[2,-3,16],[-7,-3,27]],[[8,-3,22],[31,0,19]],[[2,-2,15],[-7,-3,27]],[[3,-2,18],[18,-3,18]],[[2,-2,16],[-2,-3,27]]],
+  win: [[[1,-2,15],[6,-2,18]],[[12,-1,24],[11,-2,23]],[[0,-2,27],[3,-3,27]],[[5,-3,18],[2,-2,17]],[[6,-3,20],[4,-3,19]],[[2,-2,15],[3,-2,15]],[[2,-2,16],[2,-2,16]],[[2,-2,16],[2,-2,17]],[[2,-3,14],[2,-3,14]],[[2,-2,16],[2,-2,16]],[[2,-2,16],[2,-2,17]],[[2,-2,16],[2,-2,16]],[[4,-2,18],[4,-2,17]],[[2,-2,17],[4,-2,16]],[[2,-2,16],[2,-2,17]],[[2,-2,16],[2,-2,16]]],
+};
+  const SEATED = {
+    meditate: [[[5,-5,20],[5,-5,20],[5,-5,20],[5,-5,20]],[[0,-5,26],[0,-5,26],[0,-5,26],[0,-5,26]],[[-5,-5,30],[-5,-5,30],[-5,-5,30],[-5,-5,30]],[[2,-5,20],[2,-5,20],[2,-5,20],[2,-5,20]],[[-3,-5,27],[-3,-5,27],[-3,-5,27],[-3,-5,27]],[[8,-5,20],[8,-5,20],[8,-5,20],[8,-5,20]],[[-10,-5,34],[-10,-5,34],[-10,-5,34],[-10,-5,34]],[[4,-5,21],[4,-5,21],[4,-5,21],[4,-5,21]],[[-2,-5,35],[-2,-5,35],[-2,-5,35],[-2,-5,35]],[[6,-5,19],[6,-5,19],[6,-5,19],[6,-5,19]],[[10,-5,20],[10,-5,20],[10,-5,20],[10,-5,20]],[[16,-5,21],[16,-5,21],[16,-5,21],[16,-5,21]],[[6,-5,21],[6,-5,21],[6,-5,21],[6,-5,21]],[[-2,-5,29],[-2,-5,29],[-2,-5,29],[-2,-5,29]],[[6,-5,21],[6,-5,21],[6,-5,21],[6,-5,21]],[[12,-5,19],[12,-5,19],[12,-5,19],[12,-5,19]]],
+    fireside: [[[8,-6,23],[8,-6,23],[8,-6,23],[8,-6,23]],[[1,-7,26],[1,-7,26],[1,-7,26],[1,-7,26]],[[1,-6,27],[1,-6,27],[1,-6,27],[1,-6,27]],[[6,-5,22],[6,-5,22],[6,-5,22],[6,-5,22]],[[0,-6,27],[0,-6,27],[0,-6,27],[0,-6,27]],[[2,-1,27],[2,-1,27],[2,-1,27],[2,-1,27]],[[0,-3,41],[0,-3,41],[0,-3,41],[0,-3,41]],[[8,-5,21],[8,-5,21],[8,-5,21],[8,-5,21]],[[6,-5,23],[6,-5,23],[6,-5,23],[6,-5,23]],[[10,-5,21],[10,-5,21],[10,-5,21],[10,-5,21]],[[10,-4,23],[10,-4,23],[10,-4,23],[10,-4,23]],[[8,-5,21],[8,-5,21],[8,-5,21],[8,-5,21]],[[7,-6,19],[7,-6,19],[7,-6,19],[7,-6,19]],[[0,-7,33],[0,-7,33],[0,-7,33],[0,-7,33]],[[8,-4,19],[8,-4,19],[8,-4,19],[8,-4,19]],[[14,-6,19],[14,-6,19],[14,-6,19],[14,-6,19]]]
+  };
+  const ROOMS = {
+    gym:      {points: [[97,258],[282,240],[470,270],[657,244],[851,258]], face: "RRRLL"},
+    hall:     {points: [[92,259],[242,249],[397,269],[553,249],[716,258]], face: "RRRRR"},   // 둘째 · 넷째는 인계 값(239 · 244)보다 아래 — 엉덩이가 매트(윗선 y≈237)에 닿게 (사용자 1206)
+    arena:    {points: [[100,260],[239,260],[393,243],[532,243],[686,264]], face: "RLRLR"},
+    library:  {points: [[92,259],[262,242],[443,269],[633,243],[812,260]], face: "RRRLL"},
+    chapel:   {points: [[82,261],[221,244],[360,267],[589,267],[728,244],[867,261]], face: "RRRLLL"},
+    infirm:   {points: [[171,242],[470,243],[767,244]], face: "RRR"},
+    farm:     {points: [[134,270],[305,246],[473,271],[660,245],[829,268]], face: "RLRLR"},
+    church:   {points: [[99,262],[266,242],[445,268],[616,245],[785,266]], face: "RLRLR"},
+    hunt:     {points: [[152,260],[328,241],[489,270],[667,244],[830,260]], face: "RRRLL"},
+    salon:    {points: [[90,286],[258,266],[445,292],[580,268],[849,290]], face: "RLRLR"},
+    inn:      {points: [[86,289],[239,271],[398,291],[549,269],[704,292],[862,272]], face: "RLRLRL"},
+    tavern:   {points: [[86,289],[239,271],[398,291],[549,269],[704,292],[862,272]], face: "RLRLRL"},
+    fireside: {points: [[312,244],[622,244],[150,269],[805,269],[417,278]], face: "RLRLR"},
+    snowyard: {points: [[95,260],[291,244],[457,265],[655,242],[823,264]], face: "RLRLR"},
+    beach:    {points: [[102,259],[285,244],[474,270],[657,244],[846,259]], face: "RRRLL"},
+    snowclimb:{points: [[788,265],[636,277],[482,258],[323,280],[165,266]], face: "RRRRR"}
+  };
+  const WORK = new Set(["farm", "church", "hunt", "salon", "inn", "tavern"]);
+  const MELON = [[480,260],[285,239],[675,239],[113,270],[847,270]];      // 수박 쪼개기 — 치는 학생 · 둘러선 학생
+  const FIGHT = [[229,251],[737,251],[326,240],[641,240],[140,265]];      // 눈싸움 — 왼편 · 오른편 번갈아
+  const DUSTER = {rogue: [37,-72], wizard: [26,-62], paladin: [40,-62], spellsword: [25,-55], darkpriest: [26,-55], archer: [43,-55], bard: [29,-71],
+    druid: [26,-63], enchanter: [30,-63], forcemage: [42,-53], gunner: [44,-58], monk: [30,-63], ninja: [41,-59], priest: [29,-54], sword: [34,-54], timemage: [32,-68]};
+  const KEEPER = [1600, 1800, 1910, 2210];                 // 주인 NPC 4장 — 눈 뜸 · 내리깔기 · 깜빡 · 다시 뜸
+  const ROLL = {frames: 8, travel: 28};                    // 눈덩이 — 여덟 박자 동안 28px 밀고 멈춘다
+  const WALK = {pace: 60, reach: 40, front: 26};           // 나르기 — 걷는 빠르기(무대 px/초) · 멈추는 곳: 탁자 가운데에서 옆으로 · 앞으로
+  const BEACH_PACE = 125;                                  // 해변 달리기 — 모래가 흐르는 빠르기 (무대 960 기준 px/초)
+  /* 크기 조정 표 (사용자 1206) — 경과 보고의 학생 크기는 이 표 하나로만 바꾼다: 장소(수련관 0.9) × 직업(암흑사제 0.95). 그 밖은 모두 1.
+     발바닥(앉은 자리)은 그대로 두고 줄인다 */
+  const SIZE_TABLE = {place: {hall: .9}, job: {darkpriest: .95}};
+  const sizeOf = (id, job) => (SIZE_TABLE.place[id] || 1) * (SIZE_TABLE.job[job] || 1);
+  const HIP = [-3, -7, 13];                                // 무릎 공부 — 엉덩이 닿는 곳 (기준점 (128,172) 에서 · 반폭)
+  const slotTop = (y, k) => (y - 960 * (FOOT * (k || 1) / U - .018)) / 3.2;   // 발바닥 y → 학생 단추의 top % (단추 가운데가 자리보다 1.8cqw 위)
+  let still = false; try{ still = matchMedia("(prefers-reduced-motion:reduce)").matches; }catch(e){}
+
+  for(const id in ROOMS){
+    const R = ROOMS[id];
+    REPORT_PX[id] = url(id);
+    (WORK.has(id) ? REPORT_JOB_LAYOUTS : REPORT_LAYOUTS)[id] = {crop: 0, scale: U, capacity: R.points.length, face: R.face,
+      slots: R.points.map(([x, y]) => [+(x / 9.6).toFixed(3), +slotTop(y).toFixed(3)])};
+  }
+  // 설산 등반 — 원경 · 지면 · 근경 띠 (0.25 : 1 : 1.3 은 reportSeasonFx 가 그대로 돌린다)
+  ["far", "ground", "front"].forEach(k => REPORT_SFX[k] = url("snowclimb-belt-" + k));
+  // 무대를 가로질러 달리는 것은 기본 체력 단련뿐 — 해변 달리기 · 설산 등반은 제자리에서 뛰고 걷고 배경 띠가 흐른다
+  REPORT_RUN.ids = ["basic"];
+
+  /* ── 학생 도트 — 모션 표에 새 줄을 잇고, 직업마다 한 장을 뒤에서 읽는다 ── */
+  const ROW = A.rows, COUNT = A.count, LIFT = A.lift, IMG = {}, ST = {}, TRY = {};
+  [["fireside", 450, 1], ["melonstrike", 220, 0], ["snowclimb", 220, 1], ["summerwin", 240, 1], ["swimidle", 260, 1], ["summerrest", 320, 1],
+   ["lapstudy1", 500, 1], ["lapstudy2", 500, 1], ["lapstudy3", 500, 1], ["lapstudy4", 500, 1],
+   ["repidle", 220, 1], ["repattack", 100, 0], ["rephit", 100, 0], ["repdown", 180, 0], ["reprun", 120, 1],
+   ["repwin", 150, 1], ["tired", 220, 1], ["guard", 180, 0]      // 전투 이식(1206 PXLBATTLE) — 승리 · 지침 대기 · 방어 컷
+  ].forEach(([k, ms, loop]) => { if(SPR_M[k] == null){ SPR_M[k] = SPR_MS.length; SPR_MS.push(ms); SPR_LOOP.push(loop); } });
+  SPR_MS[SPR_M.fireside] = 450;                            // 난롯가 들썩임 — 한 장 450ms
+  SPR_USE[SPR_M.repdown] = [0, 1, 2];                      // 쓰러짐은 예전 줄과 같게 1~3번째 장 (멈춰 있을 때는 3번째)
+  for(const job in COUNT){
+    const J = SPR_JOB[job], M = SPR_META[job];
+    if(!J || !M) continue;
+    const img = IMG[job] = new Image();
+    for(const k in ROW){
+      const m = SPR_M[k], n = COUNT[job][k];
+      if(m == null || !n) continue;
+      while(J.length <= m) J.push(0);
+      while(M.length <= m) M.push([]);
+      J[m] = n;
+      M[m] = Array.from({length: n}, (_, c) => ({rect: [c * 256, ROW[k] * 256 + LIFT, 256, 256], duration: SPR_MS[m], img}));
+    }
+  }
+  function load(job, done){
+    ST[job] = 1; TRY[job] = (TRY[job] || 0) + 1;
+    const s = document.createElement("script"), key = "spr_rep/" + job + ".webp";
+    s.src = "assets/spr_rep/" + job + ".webp.js?v=" + V["spr/" + job];
+    s.onload = () => { const d = window.HS_A && window.HS_A[key]; if(d){ IMG[job].src = d; ST[job] = 2; } else ST[job] = 0; done && done(); };
+    s.onerror = () => { ST[job] = 0; done && done(); };
+    document.head.appendChild(s);
+  }
+  const need = job => { if(IMG[job] && !ST[job] && (TRY[job] || 0) < 4) load(job); };
+  function warm(){                                         // 켠 뒤 한가할 때 한 장씩 — 첫 경과 보고에서 빈 칸이 보이지 않게
+    const job = Object.keys(IMG).find(j => !ST[j] && !TRY[j]);
+    if(job) load(job, () => setTimeout(warm, 60));
+  }
+  setTimeout(warm, 2500);
+
+  let NAME = null;
+  const names = () => NAME || (NAME = Object.keys(SPR_M).reduce((a, k) => (a[SPR_M[k]] = k, a), []));
+  const placed = new WeakMap();
+  let timer = 0;
+
+  /* 자리 — sideSeatIndices() 와 같은 식. 수박 쪼개기 · 눈싸움 · 수련관은 따로 정한 자리 */
+  function seatIdx(id, n, len){
+    const last = len - 1;
+    if(id === "arena" || id === "fireside") return Array.from({length: n}, (_, i) => i);
+    if(n === 1) return [Math.round(last / 2)];
+    return Array.from({length: n}, (_, i) => Math.round(i * last / (n - 1)));
+  }
+  function place(s, visible){
+    const n = visible.length;
+    let P = placed.get(s); if(P && P.n === n) return P;
+    const id = ROOMS[s.job || s.facility] ? (s.job || s.facility) : "gym", R = ROOMS[id], am = s.phase === "am" && !s.job;
+    let seats = null, pts, flip, striker = -1;
+    if(id === "beach" && am && s.trainingId === "smelon"){
+      const able = visible.map((x, i) => i).filter(i => visible[i].state !== "rest" && visible[i].state !== "failed");
+      if(able.length) striker = able[crypto.getRandomValues(new Uint32Array(1))[0] % able.length];   // 보이기만 하는 무작위 — 게임 난수는 쓰지 않는다
+      let k = striker < 0 ? 0 : 1;
+      pts = visible.map((x, i) => MELON[i === striker ? 0 : k++]); flip = pts.map(p => p[0] > 480);
+    } else if(id === "snowyard" && am && s.trainingId === "ssnow"){
+      pts = visible.map((x, i) => FIGHT[i]); flip = pts.map(p => p[0] > 480);
+    } else {
+      seats = id === "hall" ? (n === 1 ? [2] : n === 3 ? [0, 2, 4] : [0, 1, 2, 3, 4].slice(0, n)) : seatIdx(id, n, R.points.length);
+      pts = seats.map(j => R.points[j]); flip = seats.map(j => R.face[j] === "L");
+    }
+    const sc = visible.map(v => sizeOf(id, v.job));
+    P = {id, n, am, tid: am ? s.trainingId : "", pts, flip, striker, sc,
+      pos: pts.map(([x, y], i) => [+(x / 9.6).toFixed(3), +slotTop(y, sc[i]).toFixed(3)])};
+    placed.set(s, P); return P;
+  }
+  /* 장면을 그리기 전 — 이 장면의 자리 · 보는 쪽을 배치 표에 적어 둔다 (그리는 쪽은 예전 그대로 slots · face 를 읽는다) */
+  function seat(s, visible, layout, placements){
+    const P = place(s, visible);
+    layout.slots = P.pos; layout.face = P.flip.map(f => f ? "L" : "R").join(""); layout.scale = U;
+    placements.set(s, P.pos.map((_, i) => i));
+    visible.forEach(v => need(v.job));
+  }
+
+  /* 동작 — 해변(수영복 대기 · 해변 휴식 · 수박 쪼개기) · 수련관 무릎 공부. 그 밖은 undefined = 게임이 고르던 대로 */
+  function motion(scene, x, i){
+    const ok = k => sprN(x.job, SPR_M[k]) ? k : undefined;
+    if(scene.job) return undefined;
+    if(scene.facility === "hall" && x.state !== "rest" && x.state !== "failed") return ok("lapstudy" + (1 + (i * 7 + (scene.day || 0) * 3 + x.job.length) % 4));
+    if(scene.facility !== "beach") return undefined;
+    if(x.state === "rest") return ok("summerrest");
+    if(x.state === "failed") return undefined;
+    const P = placed.get(scene);
+    return ok(P && P.striker === i ? "melonstrike" : "swimidle");
+  }
+
+  /* 소품 · NPC · 손님 — sideReportProps() 그대로 */
+  function props(s, P, visible, mot){
+    const L = [], id = P.id, n = visible.length, R = ROOMS[id];
+    const npc = (name, x, y, o) => L.push(Object.assign({src: "npc/" + name, x, y, depth: y, height: 96, ground: 94 / 96, cells: 4}, o));
+    const patron = (name, x, y, flip) => L.push({src: "npc/" + name, x, y, depth: y, flip, height: name === "fox" || name === "cat" ? 104 : 99});
+    const prop = (name, o) => L.push(Object.assign({src: "prop/" + name}, o));
+    if(id === "hall") npc("teacher", 880, 246, {period: 350, depth: 0});                       // 원장님 — 학생보다 먼저 그린다
+    else if(id === "snowyard" && P.tid === "ssnow") [254, 713].forEach((x, i) => prop("snow-wall", {x, y: 303, width: 268, flip: !!i, depth: 304}));
+    else if(id === "snowyard" && P.tid === "sman"){ prop("snowman-scarf", {x: 52, y: 226, height: 55, depth: 226}); prop("snowman-small", {x: 908, y: 227, height: 47, depth: 227}); }
+    else if(id === "arena"){ const seat = R.points[n] || [832, 264]; prop("dummy", {x: seat[0], y: seat[1], height: 81, depth: seat[1] - .1}); }
+    else if(id === "chapel") R.points.forEach(([x, y]) => prop("cushion", {x, y: y - 1, width: 77, ground: .38, depth: y - .1}));
+    else if(id === "infirm") R.points.forEach(([x, y]) => { const bed = {x, y, width: 154, ax: .48, ground: .33};
+      prop("bed", Object.assign({depth: y - .15}, bed)); prop("bed-front", Object.assign({depth: y + .1}, bed)); });
+    else if(id === "fireside") prop("flame-strip", {cells: 4, period: 180, x: 480, top: 160, width: 54, depth: 0});
+    else if(id === "farm") L.push({src: "npc/owner-bench", x: 78, y: 184, height: 76, depth: 184});
+    else if(id === "hunt") npc("hunter", 95, 178);
+    else if(id === "church"){ prop("hymnal", {x: 480, y: 219, height: 66, depth: 219}); npc("nun", 875, 224, {flip: true}); }
+    else if(id === "salon"){
+      visible.forEach((v, i) => { if(mot[i] !== "dust" || !DUSTER[v.job]) return;             // 먼지 터는 학생의 손 닿는 곳에 작업대
+        const [x, y] = P.pts[i], flip = P.flip[i], [reach, rise] = DUSTER[v.job];
+        prop("work-tray", {x, y, height: 59, ax: .48, ground: .21, depth: y - .2, offX: (flip ? -1 : 1) * reach, offY: rise, flip}); });
+      L.push({src: "npc/guest-station", x: 726, y: 219, height: 105, depth: 209});
+      npc("salon", 665, 207, {period: 200});
+    }
+    else if(id === "inn" || id === "tavern"){
+      const inn = id === "inn", c = inn ? 228 : 733;
+      if(inn){ npc("innkeeper", c, 172, {depth: 0}); prop("reception-counter", {x: c, top: 115, height: 77, depth: 192}); }
+      else { prop("service-stand", {x: c - 78, y: 209, height: 60, depth: 195}); npc("barkeep", c, 211, {depth: 196});
+        prop("counter-front", {x: c, top: 156, height: 76, depth: 201}); prop("tap-stand", {x: c + 91, y: 225, height: 64, depth: 225}); }
+      const tables = inn ? [[435,239],[580,236],[730,237],[875,240]] : [[200,226],[468,226]];
+      const guests = inn ? ["adventurer", "fox", "merchant", "cat"] : ["brewer", "minstrel"];
+      const meals = inn ? ["served", "drinking", "half", "finished"] : ["drinking", "half"];
+      tables.forEach(([x, y], i) => {
+        const faceLeft = i % 2 === 1, facing = faceLeft ? -1 : 1, tableX = inn ? x + facing * 29 : x, off = inn ? 47 : 76;
+        prop("table", {x: tableX, y, width: 80, depth: y - 14}); prop("table-front", {x: tableX, y, width: 80, depth: y});
+        prop(meals[i], {x: tableX, y: y - 34, height: 15, depth: y - 13});
+        patron(guests[i], x - facing * off, y - 7, faceLeft);
+        if(!inn) patron(i ? "fox" : "merchant", x + facing * off, y - 7, !faceLeft);
+      });
+    }
+    return L;
+  }
+  /* drawProp() 과 같은 셈 — 무대 px 상자 */
+  function box(p){
+    const z = SIZE[p.src], cells = p.cells || 1, sw = z[0] / cells, sh = z[1];
+    const w = p.width != null ? p.width : p.height * sw / sh, h = w * sh / sw, ax = p.ax != null ? p.ax : .5;
+    const top = (p.top != null ? p.top : p.y - h * (p.ground != null ? p.ground : 1)) + (p.offY || 0), x = p.x + (p.offX || 0);
+    return {left: p.flip ? x - w * (1 - ax) : x - w * ax, top, w, h};
+  }
+  function element(p, g, z){
+    const e = document.createElement("i"); e.className = "pxl-prop"; e.setAttribute("aria-hidden", "true");
+    e.style.cssText = `left:${(g.left * PX).toFixed(4)}cqw;top:${(g.top * PX).toFixed(4)}cqw;width:${(g.w * PX).toFixed(4)}cqw;height:${(g.h * PX).toFixed(4)}cqw;`
+      + `background-image:url("${url(p.src)}");` + (p.src.startsWith("prop/") ? "image-rendering:pixelated;" : "") + `background-size:${(p.cells || 1) * 100}% 100%;z-index:${z};` + (p.flip ? "transform:scaleX(-1);" : "");
+    if(p.cells){ e.dataset.cells = p.cells; if(p.period) e.dataset.period = p.period; }
+    return e;
+  }
+  const depthZ = d => 2 * Math.round(d * 20) + 1;      // 같은 깊이면 소품이 학생 위 (viewer 의 정렬과 같다)
+  function belt(st, room, src, rate, front){
+    const el = document.createElement("div"); el.className = "dr-sfx"; el.setAttribute("aria-hidden", "true");
+    el.style.cssText = `position:absolute;pointer-events:none;image-rendering:pixelated;left:0;top:0;width:200%;height:100%;background:url("${src}") repeat-x;background-size:50% 100%;will-change:transform;` + (front ? "z-index:88;" : "");
+    if(front) st.append(el); else ([...st.querySelectorAll(".dr-sfx:not([style*='z-index'])")].pop() || room).after(el);
+    if(!still) try{ el.animate([{transform: "translate3d(0,0,0)"}, {transform: "translate3d(-50%,0,0)"}], {duration: 960 / (BEACH_PACE * rate) * 1000, iterations: Infinity, easing: "linear"}); }catch(e){}
+  }
+  const ALIAS = {idle: "repidle", attack: "repattack", hit: "rephit", down: "repdown"};       // 경과 보고에서는 새 도트의 줄로 (전투 화면은 예전 그림 그대로)
+  function swap(c, job, to){
+    const m = SPR_M[to];
+    if(c && m != null && sprN(job, m)){ c.dataset.m = m; c.dataset.n = sprN(job, m); c.dataset.ms = SPR_MS[m]; }
+  }
+
+  /* 학생을 그린 뒤 — 소품 · NPC 를 깊이 순서로 깔고 학생마다 발밑 그림자를 붙인다.
+     학생 단추는 겹침 묶음을 만들지 않게 해 두었다(CSS) — 도트 · 그림자 · 소품이 한 층에서 깊이(발바닥 y)로 겨루고,
+     이름표 · 컨디션 · 성장 말풍선은 언제나 맨 위다 (병상 앞면 · 눈벽이 몸은 가려도 이름표는 묻히지 않는다). */
+  function dress(s, visible){
+    const st = document.getElementById("drStage"), host = document.getElementById("drStudents"), room = document.getElementById("drRoom");
+    const P = placed.get(s);
+    if(!st || !host || !P) return;
+    clearTimeout(timer); timer = 0; st.__turn = -1;
+    st._rfx = null;                                        // 예전 그림자(도트 실루엣을 눕힌 것)는 그리지 않는다 — 발밑 그림자는 접지 표로 (tick)
+    { const cv = st.querySelector(".dr-shadows"); if(cv && cv.width){ cv.width = cv.width; st._rsig = null; } }
+    if(P.id === "snowyard" || P.id === "fireside") st.querySelectorAll(".dr-sfx").forEach(e => e.remove());   // 예전 눈벽 · 눈사람 · 불꽃은 뺀다 (맵 인계본 소품으로 바꿨다)
+    const N = names(), B = [...host.querySelectorAll(".dr-student[data-dr-student]")];
+    const cvs = B.map(b => b.querySelector("canvas.spr")), mot = cvs.map(c => c ? N[+c.dataset.m] : "");
+    const L = props(s, P, visible, mot), G = L.map(box), now = performance.now();
+    // 계절 창밖 (도서관 · 양호실)
+    const season = {summer: "summer", fall: "autumn", autumn: "autumn", winter: "winter"}[s.season];
+    if(!s.job && (P.id === "library" || P.id === "infirm") && season){
+      const w = document.createElement("i"); w.className = "pxl-prop"; w.setAttribute("aria-hidden", "true");
+      w.style.cssText = `left:0;top:0;width:100%;height:100%;background-image:url("${url(P.id + "-window-" + season)}");image-rendering:pixelated;background-size:100% 100%;z-index:0;`;
+      host.appendChild(w);
+    }
+    L.forEach((p, k) => host.appendChild(element(p, G[k], depthZ(p.depth))));
+    B.forEach((b, i) => {
+      const y = P.pts[i][1], av = b.querySelector(".dr-avatar"); if(!av) return;
+      const z = 2 * Math.round(y * 20);
+      b.style.zIndex = "auto"; av.style.zIndex = z;
+      if(P.sc[i] !== 1) av.style.setProperty("--sprite-unit", (U / P.sc[i]).toFixed(2) + "px");
+      const sh = document.createElement("i"); sh.className = "pxl-shadow"; sh.setAttribute("aria-hidden", "true"); sh.style.zIndex = z - 1; sh.__z = z - 1; sh.__s = P.sc[i]; b.insertBefore(sh, av);
+      if(cvs[i]) swap(cvs[i], visible[i].job, b.classList.contains("running") && mot[i] === "idle" ? "reprun" : ALIAS[mot[i]]);
+    });
+    // 해변 달리기 — 제자리에서 가볍게 뛰고 원경 · 모래 · 근경이 0.25 : 1 : 1.3 으로 흐른다
+    if(P.id === "beach" && P.tid === "sbeach"){
+      [["far", .25], ["ground", 1], ["front", 1.3]].forEach(([k, v], i) => belt(st, room, url("beach-belt-" + k), v, i === 2));
+      if(!still) B.forEach((b, i) => { if(mot[i] === "swimidle"){ b.classList.add("pxl-jog"); b.style.setProperty("--pxl-late", (-i * .31 * 230).toFixed(0) + "ms"); } });
+    }
+    // 눈덩이 — 여덟 박자 동안 눈사람 쪽으로 밀고 여덟째 장에서 멈춘다
+    if(P.id === "snowyard" && P.tid === "sman" && !still){
+      const ms = +(cvs.find(c => c && N[+c.dataset.m] === "snowroll") || {dataset: {}}).dataset.ms || 220, end = (ROLL.frames - 1) * ms;
+      B.forEach((b, i) => { if(mot[i] !== "snowroll") return;
+        cvs[i].dataset.t0 = now;
+        try{ b.animate([{left: P.pos[i][0] + "%"}, {left: (P.pos[i][0] + (P.flip[i] ? -1 : 1) * ROLL.travel / 9.6).toFixed(3) + "%"}], {duration: end, easing: "ease-in-out", fill: "forwards"}); }catch(e){} });
+      timer = setTimeout(() => cvs.forEach((c, i) => { if(c && c.isConnected && mot[i] === "snowroll") c.dataset.f = (ROLL.frames - 1) % (+c.dataset.n || 4); }), end);
+    }
+    // 수박 쪼개기 — 한 명이 가운데서 쪼개고(마지막 장에 멈춤), 다 치고 나면 둘러선 학생들이 여름 승리 동작을 되풀이한다
+    if(P.id === "beach" && P.tid === "smelon" && P.striker >= 0 && cvs[P.striker]){
+      const c0 = cvs[P.striker]; c0.dataset.once = "1"; c0.dataset.t0 = now;
+      const end = (+c0.dataset.n || 4) * (+c0.dataset.ms || 220);
+      timer = setTimeout(() => visible.forEach((v, i) => { const c = cvs[i];
+        if(c && c.isConnected && i !== P.striker && mot[i] === "swimidle") swap(c, v.job, "summerwin"); }), end);
+    }
+    // 음식 나르기 (여관 · 주점) — 총총 걸어 가까운 손님 탁자 옆 앞까지 가서 멈춘다
+    if((P.id === "inn" || P.id === "tavern") && !still){
+      // 여관은 탁자 둘이 붙어 한 쌍(손님은 바깥쪽) — 손님 반대편에 서고, 한 쌍에는 한 명만 간다. 주점은 손님이 양옆이라 걸어온 쪽에 선다
+      const inn = P.id === "inn", T = (inn ? [[464,239],[551,236],[759,237],[846,240]] : [[200,226],[468,226]]).map(([x, y], k) => ({x, y, pair: inn ? k >> 1 : k, side: inn ? (k % 2 ? -1 : 1) : 0}));
+      const taken = new Set();
+      B.forEach((b, i) => { if(mot[i] !== "carry") return;
+        const [x, y] = P.pts[i], t = T.filter(q => !taken.has(q.pair)).sort((a, c) => Math.abs(a.x - x) - Math.abs(c.x - x))[0]; if(!t) return;
+        taken.add(t.pair);
+        const side = t.side || (x < t.x ? -1 : 1), tx = t.x + side * WALK.reach, ty = t.y + WALK.front, dist = Math.hypot(tx - x, ty - y);
+        const av = b.querySelector(".dr-avatar"), sh = b.querySelector(".pxl-shadow"), z = 2 * Math.round(ty * 20);
+        cvs[i].classList.toggle("flip", tx < x);                                                // 걷는 쪽을 본다 (멈추면 탁자 쪽으로)
+        av.style.zIndex = z; sh.__z = z - 1; sh.__k = "";
+        b.classList.add("pxl-walk");
+        try{ const an = b.animate([{left: P.pos[i][0] + "%", top: P.pos[i][1] + "%"}, {left: (tx / 9.6).toFixed(3) + "%", top: slotTop(ty, P.sc[i]).toFixed(3) + "%"}],
+          {duration: Math.max(500, dist / WALK.pace * 1000), easing: "linear", fill: "forwards"});
+          an.onfinish = () => { b.classList.remove("pxl-walk"); cvs[i].classList.toggle("flip", side > 0); }; }catch(e){ b.classList.remove("pxl-walk"); } });
+    }
+    // 눈싸움 — 오른편은 두 박자 늦게 던진다
+    if(P.id === "snowyard" && P.tid === "ssnow") B.forEach((b, i) => { if(cvs[i] && P.pts[i][0] > 480) cvs[i].dataset.t0 = now - 2 * (+cvs[i].dataset.ms || 180); });
+    tick(now);
+  }
+
+  /* 프레임마다 (sprTick 이 도트를 그린 뒤) — 소품 장 넘기기 · 난롯가 말하는 차례 · 발밑 그림자 */
+  function tick(now){
+    const st = document.getElementById("drStage"); if(!st) return;
+    st.querySelectorAll(".pxl-prop[data-cells]").forEach(e => {
+      const c = +e.dataset.cells, p = +e.dataset.period, w = now % KEEPER[3];
+      const f = still ? 0 : p ? Math.floor(now / p + 1e-9) % c : KEEPER.findIndex(end => w < end);
+      if(e.__f !== f){ e.__f = f; e.style.backgroundPositionX = c > 1 ? (f * 100 / (c - 1)) + "%" : "0"; }
+    });
+    const B = st.querySelectorAll("#drStudents .dr-student[data-dr-student]"), fac = st.dataset.job ? "" : st.dataset.facility;
+    if(fac === "fireside" && B.length){      // 한 명씩 네 박자 동안 말하고, 듣는 학생은 첫 장에 멈춰 있다
+      const beat = SPR_MS[SPR_M.fireside] || 450, turn = Math.floor(now / (beat * 4)) % B.length, f = Math.floor(now % (beat * 4) / beat);
+      B.forEach((b, i) => { const c = b.querySelector("canvas.spr"); if(!c || +c.dataset.m !== SPR_M.fireside) return;
+        const v = String(i === turn ? f : 0); if(c.dataset.f !== v) c.dataset.f = v; });
+      if(st.__turn !== turn){ st.__turn = turn; st.querySelectorAll(".pxl-emo").forEach(e => e.remove());
+        const a = B[turn].querySelector(".dr-avatar");
+        if(a){ const e = document.createElement("i"); e.className = "pxl-emo"; e.setAttribute("aria-hidden", "true"); e.textContent = ["…", "!", "?", "♪", "♥", "!?"][Math.floor(Math.random() * 6)]; a.appendChild(e); } }
+    }
+    const N = names();
+    B.forEach(b => {
+      const sh = b.querySelector(".pxl-shadow"), c = b.querySelector("canvas.spr"); if(!sh || !c || c.__f == null) return;
+      const flip = c.classList.contains("flip"), key = c.dataset.m + "|" + c.__f + "|" + flip + "|" + fac;
+      if(sh.__k === key) return; sh.__k = key;
+      const m = (N[+c.dataset.m] || "idle").replace(/\d$/, "").replace(/^rep/, "");
+      if(fac === "infirm" && m === "down"){ sh.style.cssText = "display:none"; return; }               // 병상에 누운 학생은 그림자 없음
+      const FM = {attack: f => f < 2 ? 0 : 1, hit: () => 0, down: f => f ? 1 : 0, win: f => f % 2, idle: () => 0};
+      const f = FM[m] ? FM[m](c.__f) : c.__f, ji = ORDER.indexOf(SPR_KEYS[+c.dataset.j]);
+      const hip = m === "lapstudy", seated = hip || !!(SEATED[m] && SEATED[m][ji]), row = hip ? [HIP] : seated ? SEATED[m][ji] : CONTACT[m] && CONTACT[m][ji], ct = row && row[Math.min(f, row.length - 1)];
+      const Ks = K * (sh.__s || 1);
+      let cx, cy, rx, ry, bg = "#332b3548";
+      if(ct && (fac === "library" || fac === "fireside")){                                     // 융단 — 진한 속 + 흐린 가장자리
+        cx = ct[0]; cy = ct[1] + (seated ? 3 : 1); rx = ct[2] + (seated ? 8 : 9); ry = seated ? 6 : 5;
+        bg = "radial-gradient(ellipse closest-side,rgba(24,17,27,.68),rgba(24,17,27,.5) 62%,rgba(24,17,27,0))";
+      }
+      else if(ct){ cx = ct[0]; cy = ct[1]; rx = ct[2]; ry = seated ? 3 : 2; }
+      else { cx = 0; cy = .5 / K; rx = 16; ry = 3; }
+      if(flip) cx = -cx;                                                                       // 그림자도 캐릭터와 함께 뒤집는다
+      sh.style.cssText = `left:${(6 + (cx - rx) * Ks * PX).toFixed(4)}cqw;top:${(6 + (FOOT + cy - ry) * Ks * PX).toFixed(4)}cqw;width:${(2 * rx * Ks * PX).toFixed(4)}cqw;height:${(2 * ry * Ks * PX).toFixed(4)}cqw;background:${bg};z-index:${sh.__z};`;
+    });
+  }
+  return {seat, motion, dress, tick, need, ROOMS, U, SIZE_TABLE, state: () => Object.assign({}, ST)};
+})();
+/* PXLMAP_END */
+/* GYMCSL_START — 1206 상담 창의 학생 그림을 운동복 도트로 (상담은 학원에서 한다 · 원본 tools/gen/patch/gymcsl_block.js)
+   · 직업마다 128 칸 여섯 장 한 줄 (assets/spr_gym/<직업>.webp.js): 대기 0~3 · 기대 4 · 기쁨 5. 머리색은 바꾸지 않는다
+   · 크기 · 자리는 모든 직업이 같다 (TUNE) — 직업별 보정표(CSL_SPR)를 쓰지 않는다
+   · 쿠키를 내밀면 기대 컷으로 기다리고 (쿠키 컷 CSL_COOKIE_IMG · 입 자리 CSL_COOKIE_META 를 이 그림으로 바꿔 둔다), 다 먹으면 기쁨 컷이 통통 세 번 뛰고 대기로 돌아간다
+   · 스카우트 설득 창은 새 전투 대기(경과 보고용 시트의 repidle 줄 — PXLMAP)를 쓴다. cslwTune 은 언제나 TUNE 을 돌려준다
+   · 그림을 못 읽으면 null 을 돌려줘 예전 그림(전투 도트 · 얼굴)으로 넘어간다 */
+const GYMCSL = (() => {
+  const V = {"paladin":"fee455bd","sword":"442321f7","spellsword":"82736fec","monk":"7ac23323","archer":"973fb2b3","rogue":"0062c3fc","ninja":"6f83f5e6","gunner":"7b21050a","wizard":"493ce4fb","enchanter":"879d1b12","timemage":"7a324836","forcemage":"bf161505","priest":"40f3319e","druid":"186c9116","bard":"e9d9bde5","darkpriest":"c4930c97"}, COOKIE = {"paladin":{"axis":71,"mouth":[73,69]},"sword":{"axis":71,"mouth":[73,66]},"spellsword":{"axis":72,"mouth":[74,68]},"monk":{"axis":71,"mouth":[73,67]},"archer":{"axis":70,"mouth":[72,67]},"rogue":{"axis":69,"mouth":[71,67]},"ninja":{"axis":71,"mouth":[73,67]},"gunner":{"axis":71,"mouth":[73,67]},"wizard":{"axis":73,"mouth":[75,68]},"enchanter":{"axis":70,"mouth":[72,64]},"timemage":{"axis":74,"mouth":[76,66]},"forcemage":{"axis":68,"mouth":[70,67]},"priest":{"axis":70,"mouth":[72,64]},"druid":{"axis":72,"mouth":[74,64]},"bard":{"axis":72,"mouth":[74,66]},"darkpriest":{"axis":72,"mouth":[74,68]}}, W = 128, N = 6, TUNE = {s: .95, x: 0, y: 0}, DONE = {};
+  let timer = 0;
+  function bake(im){                                        // #111 테두리 (cslwSprUrl 과 같은 모양 · 장끼리는 넘지 않는다) + 칸 x 마다 대기 네 장의 맨 위 줄
+    const cv = document.createElement("canvas"); cv.width = W * N; cv.height = W;
+    const g = cv.getContext("2d", {willReadFrequently: true}); g.imageSmoothingEnabled = false; g.drawImage(im, 0, 0);
+    const hc = document.createElement("canvas"); hc.width = hc.height = W; hc.getContext("2d").drawImage(im, 4 * W, 0, W, W, 0, 0, W, W);   // 기대 컷 한 장 (테두리는 쿠키 쪽에서 두른다)
+    const hope = hc.toDataURL();
+    const wn = W * N, id = g.getImageData(0, 0, wn, W), d = id.data, m = new Uint8Array(wn * W);
+    for(let i = 0; i < m.length; i++) m[i] = d[i * 4 + 3] > 0 ? 1 : 0;
+    for(let y = 0; y < W; y++) for(let x = 0; x < wn; x++){
+      const i = y * wn + x; if(m[i]) continue;
+      const x0 = x - x % W; let on = 0;
+      for(let dy = -1; dy <= 1 && !on; dy++){
+        const yy = y + dy; if(yy < 0 || yy >= W) continue;
+        for(let dx = -1; dx <= 1; dx++){ const xx = x + dx; if(xx >= x0 && xx < x0 + W && m[yy * wn + xx]){ on = 1; break; } }
+      }
+      if(on){ d[i * 4] = 17; d[i * 4 + 1] = 17; d[i * 4 + 2] = 17; d[i * 4 + 3] = 255; }
+    }
+    g.putImageData(id, 0, 0);
+    const top = new Int16Array(W).fill(W);
+    for(let f = 0; f < 4; f++) for(let x = 0; x < W; x++) for(let y = 0; y < top[x]; y++){ if(d[(y * wn + f * W + x) * 4 + 3] > 0){ top[x] = y; break; } }
+    return {spr: cv.toDataURL(), top, gym: 1, hope};
+  }
+  function load(job){
+    return new Promise(res => {
+      if(DONE[job]) return res(DONE[job]);
+      if(!V[job]) return res(null);
+      const key = "spr_gym/" + job + ".webp";
+      const fin = () => {
+        const data = window.HS_A && window.HS_A[key]; if(!data) return res(null);
+        const im = new Image();
+        im.onload = () => { try{ res(DONE[job] = bake(im)); }catch(e){ res(null); } };
+        im.onerror = () => res(null); im.src = data;
+      };
+      if(window.HS_A && window.HS_A[key]) return fin();
+      const s = document.createElement("script");
+      s.src = "assets/spr_gym/" + job + ".webp.js?v=" + V[job];
+      s.onload = fin; s.onerror = () => res(null); document.head.appendChild(s);
+    });
+  }
+  async function look(st){
+    try{
+      const o = st && st.job ? await load(st.job) : null;
+      if(o && COOKIE[st.job]){ CSL_COOKIE_IMG[st.job] = o.hope; CSL_COOKIE_META[st.job] = COOKIE[st.job]; }   // 쿠키를 기다리는 컷 = 기대 컷
+      return o;
+    }catch(e){ return null; }
+  }
+  /* 스카우트 설득 — 새 전투 대기 네 장 (256 칸의 x 64 · y 56 부터 128) + #111 테두리. 시트가 아직이면 잠깐 기다리고, 끝내 없으면 null (예전 그림으로) */
+  const BT = {};
+  async function battle(st){
+    try{
+      const job = st && st.job, m = SPR_M.repidle, ji = job && SPR_IDX[job];
+      if(ji == null || m == null || !sprN(job, m)) return null;
+      if(BT[job]) return BT[job];
+      PXLMAP.need(job);
+      const n = sprN(job, m); let cells = null;
+      for(let t = 0; t < 30 && !cells; t++){
+        const c = []; for(let f = 0; f < 4; f++) c.push(sprCellCv(ji, -1, m, Math.round(f * n / 4) % n));
+        if(c.every(Boolean)) cells = c; else await new Promise(r => setTimeout(r, 100));
+      }
+      if(!cells) return null;
+      const cv = document.createElement("canvas"); cv.width = W * N; cv.height = W;
+      const g = cv.getContext("2d"); g.imageSmoothingEnabled = false;
+      cells.forEach((c, f) => g.drawImage(c, 64, 56, W, W, f * W, 0, W, W));
+      const im = new Image(); await new Promise((ok, no) => { im.onload = ok; im.onerror = no; im.src = cv.toDataURL(); });
+      const o = bake(im), out = document.createElement("canvas"); out.width = W * 4; out.height = W;
+      const strip = new Image(); await new Promise((ok, no) => { strip.onload = ok; strip.onerror = no; strip.src = o.spr; });
+      out.getContext("2d").drawImage(strip, 0, 0);
+      return (BT[job] = {spr: out.toDataURL(), top: o.top});
+    }catch(e){ return null; }
+  }
+  function setLook(L, st){                                  // 운동복이면 자리까지 잡고 true · 아니면 표시만 지우고 false (예전 길로)
+    const spr = cwq(".cw-spr"); if(!spr) return false;
+    clearTimeout(timer); spr.classList.remove("gx", "gx-hope", "gx-joy");
+    if(!L || !L.gym || !L.spr) return false;
+    const sc = cwq(".cw-scene"), hit = cwq(".cw-hit"), dots = cwq(".cw-dots");
+    const box = (el, l, t, w, h) => { el.style.left = l + "px"; el.style.top = t + "px"; el.style.width = Math.max(0, w) + "px"; el.style.height = Math.max(0, h) + "px"; };
+    sc.classList.remove("face"); cwq(".cw-face").removeAttribute("src");
+    spr.style.backgroundImage = "url(" + L.spr + ")"; spr.classList.add("gx");
+    const X = 2 * TUNE.x, Y = 2 * TUNE.y, k = TUNE.s;       // 무대 2배 — 128 칸을 발끝(280, 288)을 축으로 k 배 (cslwSetLook 과 같은 셈)
+    spr.style.scale = String(k); spr.style.translate = X + "px " + Y + "px";
+    const L0 = 280 + k * (152 - 280) + X, R0 = 280 + k * (408 - 280) + X, T0 = 288 + k * (60 - 288) + Y;
+    box(hit, Math.round(L0), Math.round(T0), Math.round(R0 - L0), Math.round(232 - T0));
+    let cy = 13, m = 128;
+    for(let x = 64, b = Math.min(127, Math.ceil(64 + 60 / (2 * k))); x <= b; x++) m = Math.min(m, L.top[x]);
+    if(m < 128) cy = m;
+    const head = 288 + Y + 2 * k * (cy - 114);
+    dots.style.left = Math.round(300 + X) + "px"; dots.style.top = Math.round(head - 32) + "px";
+    CSLW.popTop = Math.round(head - 16); CSLW.popX = Math.round(280 + X);
+    return true;
+  }
+  function pose(p){                                         // "hope" 기대 · "joy" 기쁨(통통 뛰고 대기로) · 그 밖 = 대기
+    const spr = cwq(".cw-spr"); if(!spr || !spr.classList.contains("gx")) return;
+    clearTimeout(timer); spr.classList.remove("gx-hope", "gx-joy");
+    if(p === "hope") spr.classList.add("gx-hope");
+    else if(p === "joy"){
+      void spr.offsetWidth; spr.classList.add("gx-joy");
+      timer = setTimeout(() => { if(spr.isConnected) spr.classList.remove("gx-joy"); }, 1500);
+    }
+  }
+  return {look, battle, setLook, pose, TUNE};
+})();
+/* GYMCSL_END */
+/* PXLBATTLE_START — 1206 전투 이식: 새 8컷 전투 도트 (원본 tools/gen/patch/pxlbattle_block.js)
+   · 대기 · 공격 · 피격 · 쓰러짐 · 승리 줄을 경과 보고용 시트(PXLMAP — assets/spr_rep)의 새 그림으로 바꾼다.
+     장 수는 예전 줄과 같다 (대기 4 · 공격 6 = 준비 2 + 타격 4 · 피격 3 · 쓰러짐 5 = 지침 1 + 쓰러짐 4 · 승리 4 = 7↔8번) — 장 번호로 고르는 연출이 그대로 맞는다
+   · 지침 대기(tired — 체력 30% 이하) · 방어 컷(guard — 회피했을 때)은 PXLMAP 블록이 줄을 만들어 둔다
+   · 전투 밖 화면(팀 편성 · 입학식 · 레벨업 · 탐사 · 리그 명단)도 같은 줄을 쓰므로 함께 새 그림이 된다
+   · 직업별 크기 배율은 쓰지 않는다 — 새 그림은 체형이 통일돼 있다 (bfJobScale · tcsJobSc 를 1 로 덮는다) */
+const PXLBATTLE = (() => {
+  const PAIR = {idle: "repidle", attack: "repattack", hit: "rephit", down: "repdown", win: "repwin"}, jobs = [];
+  for(const job in SPR_JOB){
+    const J = SPR_JOB[job], M = SPR_META[job];
+    if(!J || !M || !sprN(job, SPR_M.repidle) || !sprN(job, SPR_M.repwin)) continue;   // 새 그림이 없는 직업은 예전 그림 그대로
+    for(const k in PAIR){ const a = SPR_M[k], b = SPR_M[PAIR[k]]; if(a != null && b != null && J[b]){ J[a] = J[b]; M[a] = M[b]; } }
+    jobs.push(job);
+  }
+  if(jobs.length) SPR_MS[SPR_M.idle] = 220;                // 새 대기 4컷 — 한 장 220ms
+  if(jobs.length) SPR_MS[SPR_M.win] = 450;                 // 승리는 두 컷(7↔8번)을 오가므로 느리게 — 예전 180ms 의 40% 속도 (사용자 1206: 20% → 40%)
+  return {jobs};
+})();
+bfJobScale = function(job){ return 1; };                    // 직업 배율 없음 (전투)
+tcsJobSc = function(job){ return 1; };                      // 직업 배율 없음 (전수 안내창)
+/* PXLBATTLE_END */
 /* CREC_START — 일과 카드 추천 (1022 · apply_crec.py · 목업 mockups/card-recs) ─ 사용자 1022 '2주차 부터 한 주가 시작되었을 때 새로 발급된 일과들에 학생 추천 마크가 안붙었어 ·
    새로운 주가 시작되었을 때 재충전 하는 일과는 첫 시나리오처럼 순차적으로 쾅쾅쾅쾅하고 출현하도록 · 아이콘에 마우스 오버를 하면 신뢰가 올라간다는 설명 대신
    원정 시작할때 쓰는 작은 텍스트 박스 형식으로 해당 학생이 왜 해당 훈련을 추천하는지 · 성격/훈련/계절에 따라 대사가 변하도록 봄하고 가을은 계절감 넣지말고 여름하고 겨울은 계절감'.
