@@ -2500,5 +2500,8 @@
  " · 처분할 수 없다": " · can't be sold",
  "특수 효과 없음": "No Effects",
  "누를 때마다 — 특수 효과 있는 유물만 → 없는 유물만 → 모두": "Each click — with effects only → without effects only → all",
- "처분하기": "Sell"
+ "처분하기": "Sell",
+ "_CSS 글 → 번역 (1206)": "",
+ "여기에 놓으면 팀에서 뺀다": "Drop here to remove from the team",
+ "갇힘": "Frozen"
 }
