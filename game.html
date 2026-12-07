@@ -772,7 +772,7 @@ html[data-ui-concept="journal"] .npcname{color:#8a6a45}
 .dr-stage[data-facility="hall"] .dr-room{width:100%;height:100%;left:0;top:0;object-fit:cover}
 .dr-student.studying{width:16cqw;height:16cqw;transform:translate(-50%,-70%)}
 .dr-student.studying .dr-avatar{inset:0;width:100%;height:100%;transform:none}
-.dr-study-sprite{display:block;width:100%;height:100%;background-size:400% 100%;background-repeat:no-repeat}
+.dr-study-sprite{display:block;width:100%;height:100%;background-size:400% 100%;background-repeat:no-repeat;scale:.9;transform-origin:50% 66%}   /* 1208 CHARLOOK — 무릎 공부 그림도 학생 배율 0.9 */
 .dr-study-sprite.empty{background-size:100% 100%}
 .dr-study-sprite.flip{transform:scaleX(-1)}   /* 배치판에서 왼쪽을 보게 한 책상 (1003) */
 .dr-student.studying .dr-shadow{display:none}
@@ -7744,7 +7744,7 @@ function sprTick(){
       : el.dataset.still ? sprStillAt(j, m) : sprFrameAt(j, m, loop ? now : now-t0, ms, !t0, loop);
     if(el.__f===f && el.__key===j+"|"+pi+"|"+m) continue;
     const bf = sprCellBattle && (el.__bf ?? (el.__bf = !!el.closest(".bf-stage, .dr-stage")));   // 1027 — 전투판 도트만 AA 장 (MIXAA) · 1029 여섯째 경과 보고 무대 학생도 (RPAA)
-    const cell = bf ? sprCellBattle(j, pi, m, f) : sprCellCv(j, pi, m, f);
+    const cell = CHAR_CELL(j, pi, m, f, el.__ck || (el.__ck = el.closest(".bf-stage") ? "bf" : "ui"));   /* 1208 CHARLOOK — 배율 · 잡티 정리 · 테두리 · AA (전투판 · 경과 보고 · 그 밖 모두) */
     if(!cell) continue;
     el.__f=f; el.__key=j+"|"+pi+"|"+m;
     const cx = el.__cx || (el.__cx = el.getContext("2d"));
@@ -42836,6 +42836,54 @@ const GYMCSL = (() => {
   return {look, battle, setLook, pose, TUNE};
 })();
 /* GYMCSL_END */
+/* CHARLOOK_START — 1208 학생 도트 배율 · 잡티 정리 · 테두리 · AA (사용자 — 목업 mockups/char-scale '줄임 + 테두리 + AA' 로 넣자).
+   학생 도트 장(256 칸)을 그릴 때 한 번 손본다 — sprTick 이 장을 받는 자리(CHAR_CELL)에서. 칸 크기 · 자리 · 이름표 · 그림자는 그대로.
+   · 배율: 전투판(.bf-stage) — 직업마다 CHAR_LOOK.battle (기본 0.9 · 암흑 사제 · 궁수 0.855 · 마법사 0.8 · 암살자 · 마검사 1)
+           그 밖(경과 보고 운동복 · 수영복 · 계절 동작 · 입학식 · 팀 · 대회 출전 …) — 공통 CHAR_LOOK.k (0.9)
+   · 칸 안에서 발밑(sprBox cx · fy)을 축으로 줄인다 → 잡티 정리(알파를 둘로 · 이웃이 하나 이하인 외톨이 칸 지움)
+     → 짙은 2 칸 테두리(#111 — 예전 쿼터뷰 외곽선) → 믹셀 AA (MIXAA.aaCells · 게임과 같은 값). 색 묶기는 하지 않는다
+   · 상담실 · 쿠키 · 스카우트 설득의 운동복 도트(GYMCSL — 이미 1 칸 테두리)는 크기 값 TUNE.s 에 CHAR_LOOK.k 를 곱한다 · 무릎 공부 그림은 CSS
+   · 원본: tools/gen/patch/charlook_block.js · 붙이기: python tools/gen/patch/apply_charlook.py game.html */
+const CHAR_LOOK = {k: .9, battle: {s: .9, extra: {darkpriest: .95, archer: .95, wizard: .8 / .9}, keep: {rogue: 1, spellsword: 1}}, ol: 2, olc: [17, 17, 17]};
+const CHAR_LC = new Map();
+function charScaleOf(job, where){
+  if(where !== "bf") return CHAR_LOOK.k;
+  const B = CHAR_LOOK.battle;
+  return B.keep[job] ? 1 : B.s * (B.extra[job] || 1);
+}
+function CHAR_CELL(ji, pi, m, f, where){
+  const job = SPR_KEYS[ji], s = charScaleOf(job, where);
+  const key = s + "|" + ji + "|" + pi + "|" + m + "|" + f;
+  let c = CHAR_LC.get(key); if(c) return c;
+  const src = sprCellCv(ji, pi, m, f); if(!src) return null;
+  const b = sprBox(job) || {cx: .5, fy: .66}, N = SPR_CELL, ax = b.cx * N, ay = b.fy * N;
+  c = document.createElement("canvas"); c.width = c.height = N;
+  const x = c.getContext("2d", {willReadFrequently: true});
+  x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high";
+  x.setTransform(s, 0, 0, s, ax - s * ax, ay - s * ay); x.drawImage(src, 0, 0); x.setTransform(1, 0, 0, 1, 0, 0);
+  const im = x.getImageData(0, 0, N, N), d = im.data, A = new Uint8Array(N * N);
+  for(let i = 0; i < N * N; i++) A[i] = d[i * 4 + 3] >= 128 ? 1 : 0;           // 잡티 정리 — 알파를 둘로
+  for(let y = 0; y < N; y++) for(let xx = 0; xx < N; xx++){                    // 이웃이 하나 이하인 외톨이 칸은 지운다
+    const i = y * N + xx; if(!A[i]) continue;
+    let nb = 0; for(let dy = -1; dy <= 1; dy++) for(let dx = -1; dx <= 1; dx++){ if(!dx && !dy) continue; const yy = y + dy, x2 = xx + dx; if(yy >= 0 && x2 >= 0 && yy < N && x2 < N && A[yy * N + x2]) nb++; }
+    if(nb <= 1) A[i] = 2;
+  }
+  for(let i = 0; i < N * N; i++){ const o = i * 4; if(A[i] === 1) d[o + 3] = 255; else { d[o] = d[o + 1] = d[o + 2] = d[o + 3] = 0; A[i] = 0; } }
+  const r = CHAR_LOOK.ol, [cr, cg, cb] = CHAR_LOOK.olc;                       // 짙은 테두리 (그림 밖으로)
+  for(let y = 0; y < N; y++) for(let xx = 0; xx < N; xx++){
+    const i = y * N + xx; if(A[i]) continue;
+    let near = false;
+    for(let dy = -r; dy <= r && !near; dy++) for(let dx = -r; dx <= r; dx++){ if(dx * dx + dy * dy > r * r + r) continue; const yy = y + dy, x2 = xx + dx; if(yy < 0 || x2 < 0 || yy >= N || x2 >= N) continue; if(A[yy * N + x2]){ near = true; break; } }
+    if(!near) continue;
+    const o = i * 4; d[o] = cr; d[o + 1] = cg; d[o + 2] = cb; d[o + 3] = 255;
+  }
+  if(window.MIXAA){ const out = MIXAA.aaCells(d, N, N, MIXAA.opt); im.data.set(out); }   // 믹셀 AA
+  x.putImageData(im, 0, 0);
+  CHAR_LC.set(key, c); if(CHAR_LC.size > 600) CHAR_LC.delete(CHAR_LC.keys().next().value);
+  return c;
+}
+if(typeof GYMCSL !== "undefined" && GYMCSL.TUNE) GYMCSL.TUNE.s *= CHAR_LOOK.k;   // 상담실 · 쿠키 · 스카우트 설득 운동복 도트
+/* CHARLOOK_END */
 /* PXLBATTLE_START — 1206 전투 이식: 새 8컷 전투 도트 (원본 tools/gen/patch/pxlbattle_block.js)
    · 대기 · 공격 · 피격 · 쓰러짐 · 승리 줄을 경과 보고용 시트(PXLMAP — assets/spr_rep)의 새 그림으로 바꾼다.
      장 수는 예전 줄과 같다 (대기 4 · 공격 6 = 준비 2 + 타격 4 · 피격 3 · 쓰러짐 5 = 지침 1 + 쓰러짐 4 · 승리 4 = 7↔8번) — 장 번호로 고르는 연출이 그대로 맞는다
