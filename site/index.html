@@ -25266,8 +25266,8 @@ function leagueRR(n){
 const SEASON_STEP  = 5 * 60 * 1000;        // 라운드 하나가 열리는 간격
 const SEASON_EVERY = 3 * 60 * 60 * 1000;   // 시즌이 새로 열리는 주기
 /* 빌드 표식 — 지금 보고 있는 파일이 언제 만들어진 것인지. wrap.py 가 갈아끼운다. */
-const BUILD = "1206-2052";
-const BUILD_TS = 1796557961474;   // 같은 순간의 밀리초 — 새 빌드인지 비교할 때 쓴다 (wrap_site.py 가 갈아끼운다)
+const BUILD = "1206-2124";
+const BUILD_TS = 1796559846939;   // 같은 순간의 밀리초 — 새 빌드인지 비교할 때 쓴다 (wrap_site.py 가 갈아끼운다)
 const SEASON_MIN   = 4;                    // 시즌이 열리기 위한 최소 팀 수
 /* 전투 규칙 판번호 —
    시즌 문서는 명단만 얼릴 뿐, 전투는 각자의 브라우저가 같은 시드로 다시 돌려서 맞춘다.
@@ -42431,6 +42431,9 @@ const PXLBATTLE = (() => {
   const PAIR = {idle: "repidle", attack: "repattack", hit: "rephit", down: "repdown", win: "repwin"}, jobs = [];
   for(const job in SPR_JOB){
     const J = SPR_JOB[job], M = SPR_META[job];
+    /* 1206 플레이어 제보 '탭 league · 팝업 열림 · Cannot read properties of undefined (reading '0')' — 마왕 대항전에서 마왕(demonking)이 공격을 피하거나 체력 30% 아래가 되면
+       방어 컷(guard) · 지침 대기(tired) 줄을 찾는데, 새 그림이 없는 도트에는 그 줄이 없어 sprCellCv 가 죽었다. 줄이 없으면 대기 줄을 대신 쓴다 */
+    if(J && M) ["tired", "guard"].forEach(k => { const a = SPR_M[k], b = SPR_M.idle; if(a != null && b != null && !J[a] && J[b]){ J[a] = J[b]; M[a] = M[b]; } });
     if(!J || !M || !sprN(job, SPR_M.repidle) || !sprN(job, SPR_M.repwin)) continue;   // 새 그림이 없는 직업은 예전 그림 그대로
     for(const k in PAIR){ const a = SPR_M[k], b = SPR_M[PAIR[k]]; if(a != null && b != null && J[b]){ J[a] = J[b]; M[a] = M[b]; } }
     jobs.push(job);

@@ -35,6 +35,8 @@ private/
 /assets/face_img/
 /assets/npc-merchants/
 /assets/tutorial-v2/
+# 1208 — 레버 슬롯 목업 그림 (게임은 아직 안 읽는다 · 슬롯을 게임에 넣을 때 이 줄을 뺀다)
+/assets/battle-fields/quarter/lever/
 /captures/
 /events/
 /mockups/
