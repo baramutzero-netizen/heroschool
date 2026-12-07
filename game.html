@@ -42841,10 +42841,11 @@ const GYMCSL = (() => {
    · 배율: 전투판(.bf-stage) — 직업마다 CHAR_LOOK.battle (기본 0.9 · 암흑 사제 · 궁수 0.855 · 마법사 0.8 · 암살자 · 마검사 1)
            그 밖(경과 보고 운동복 · 수영복 · 계절 동작 · 입학식 · 팀 · 대회 출전 …) — 공통 CHAR_LOOK.k (0.9)
    · 칸 안에서 발밑(sprBox cx · fy)을 축으로 줄인다 → 잡티 정리(알파를 둘로 · 이웃이 하나 이하인 외톨이 칸 지움)
-     → 짙은 2 칸 테두리(#111 — 예전 쿼터뷰 외곽선) → 믹셀 AA (MIXAA.aaCells · 게임과 같은 값). 색 묶기는 하지 않는다
+     → 떨어진 작은 조각 지움 → 믹셀 AA (MIXAA.aaCells · 그림에만) → 짙은 2 칸 테두리(#111 — 예전 쿼터뷰 외곽선). 색 묶기는 하지 않는다
+     (1208 고침 — 예전엔 AA 를 테두리 뒤에 걸어 테 · 그림 사이에 회색 띠가 생겼다)
    · 상담실 · 쿠키 · 스카우트 설득의 운동복 도트(GYMCSL — 이미 1 칸 테두리)는 크기 값 TUNE.s 에 CHAR_LOOK.k 를 곱한다 · 무릎 공부 그림은 CSS
    · 원본: tools/gen/patch/charlook_block.js · 붙이기: python tools/gen/patch/apply_charlook.py game.html */
-const CHAR_LOOK = {k: .9, battle: {s: .9, extra: {darkpriest: .95, archer: .95, wizard: .8 / .9}, keep: {rogue: 1, spellsword: 1}}, ol: 2, olc: [17, 17, 17]};
+const CHAR_LOOK = {k: .9, battle: {s: .9, extra: {darkpriest: .95, archer: .95, wizard: .8 / .9}, keep: {rogue: 1, spellsword: 1}}, ol: 2, olc: [17, 17, 17], isle: 6};   // isle — 몸에서 떨어진 이 칸 수 이하 조각은 지운다 (1208)
 const CHAR_LC = new Map();
 function charScaleOf(job, where){
   if(where !== "bf") return CHAR_LOOK.k;
@@ -42869,6 +42870,16 @@ function CHAR_CELL(ji, pi, m, f, where){
     if(nb <= 1) A[i] = 2;
   }
   for(let i = 0; i < N * N; i++){ const o = i * 4; if(A[i] === 1) d[o + 3] = 255; else { d[o] = d[o + 1] = d[o + 2] = d[o + 3] = 0; A[i] = 0; } }
+  /* 1208 고침 — 몸에서 떨어진 작은 조각(여덟 방향으로 이어진 칸 CHAR_LOOK.isle 개 이하)도 지운다 (머리 위 잡티 — 테두리가 둘러지면 검은 점으로 남는다) */
+  { const L = new Int32Array(N * N), q = new Int32Array(N * N); let id = 0;
+    for(let s0 = 0; s0 < N * N; s0++){ if(!A[s0] || L[s0]) continue; id++; let h = 0, t = 0; q[t++] = s0; L[s0] = id;
+      while(h < t){ const i = q[h++], y = (i / N) | 0, xx = i - y * N;
+        for(let dy = -1; dy <= 1; dy++) for(let dx = -1; dx <= 1; dx++){ const yy = y + dy, x2 = xx + dx; if(yy < 0 || x2 < 0 || yy >= N || x2 >= N) continue; const j = yy * N + x2; if(A[j] && !L[j]){ L[j] = id; q[t++] = j; } } }
+      if(t <= CHAR_LOOK.isle) for(let k = 0; k < t; k++){ const j = q[k], o = j * 4; A[j] = 0; d[o] = d[o + 1] = d[o + 2] = d[o + 3] = 0; } } }
+  /* 1208 고침 — AA 를 테두리보다 먼저 (그림에만). 예전에는 테두리 뒤에 걸어 검은 테 · 그림 가장자리가 섞여 회색 띠가 생기고, 테 바깥이 반투명으로 번졌다.
+     AA 뒤 알파를 다시 둘로 (가장자리 반투명 칸 — 128 이상은 불투명 · 아래는 지움) → 그다음 테두리 */
+  if(window.MIXAA){ const out = MIXAA.aaCells(d, N, N, MIXAA.opt); d.set(out);
+    for(let i = 0; i < N * N; i++){ const o = i * 4; if(d[o + 3] >= 128){ d[o + 3] = 255; A[i] = 1; } else { d[o] = d[o + 1] = d[o + 2] = d[o + 3] = 0; A[i] = 0; } } }
   const r = CHAR_LOOK.ol, [cr, cg, cb] = CHAR_LOOK.olc;                       // 짙은 테두리 (그림 밖으로)
   for(let y = 0; y < N; y++) for(let xx = 0; xx < N; xx++){
     const i = y * N + xx; if(A[i]) continue;
@@ -42877,7 +42888,6 @@ function CHAR_CELL(ji, pi, m, f, where){
     if(!near) continue;
     const o = i * 4; d[o] = cr; d[o + 1] = cg; d[o + 2] = cb; d[o + 3] = 255;
   }
-  if(window.MIXAA){ const out = MIXAA.aaCells(d, N, N, MIXAA.opt); im.data.set(out); }   // 믹셀 AA
   x.putImageData(im, 0, 0);
   CHAR_LC.set(key, c); if(CHAR_LC.size > 600) CHAR_LC.delete(CHAR_LC.keys().next().value);
   return c;
