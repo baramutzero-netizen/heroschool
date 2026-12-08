@@ -6906,6 +6906,23 @@ html body #view .mdesk-pop.mdesk-pop.townpop :is(.tg-week span,.tg-choice-pair s
 html body #view .mdesk-pop.mdesk-pop.townpop .tg-destination{border-color:var(--pt-edge);border-radius:0}
 html body #view .mdesk-pop.mdesk-pop.townpop:has(.tg-guide)>.tutbar{background:var(--pt-win);border-top:1px dashed #b98f8499;box-shadow:none}
 /* QOL25_CSS_END */
+/* SIDEART2_CSS_START — 1209 PC 양옆 삽화 v2 (apply_sideart2.py) ─ 예전 양옆 삽화(body::before / ::after)는 숨기고 .sa2-side 두 판 (넓은 화면 · 리소 팔레트) */
+html.sa2[data-ui-palette="riso"] body::before,html.sa2[data-ui-palette="riso"] body::after{display:none}
+.sa2-side{position:fixed;top:0;bottom:0;z-index:-1;overflow:hidden;pointer-events:none;box-sizing:border-box}
+.sa2-side.l{left:0;border-right:4px double #9f7758;box-shadow:inset -1px 0 #f9e8c5}
+.sa2-side.r{right:0;border-left:4px double #9f7758;box-shadow:inset 1px 0 #f9e8c5}
+.sa2-side:empty{display:none}
+.sa2-side .ly{position:absolute;inset:0}
+.sa2-side i{position:absolute;inset:0;background-repeat:no-repeat}
+.sa2-side i.flip{transform:scaleX(-1)}
+.sa2-side i.bg{background-size:cover;background-position:center top;filter:blur(6px) brightness(.82) saturate(.9);transform:scale(1.15)}   /* 줄여 보일 때 남는 아래 — 같은 그림 흐림 */
+.sa2-side i.bg.flip{transform:scale(-1.15,1.15)}
+.sa2-side .ly.out{animation:sa2Out 1.2s ease-in-out forwards}   /* 계절이 바뀌면 앞 그림이 사라진다 */
+@keyframes sa2Out{from{opacity:1}to{opacity:0}}
+html:not([data-ui-palette="riso"]) .sa2-side{display:none}
+@media(max-width:1240px){.sa2-side{display:none}}
+@media(prefers-reduced-motion:reduce){.sa2-side .ly.out{animation-duration:.01s}}
+/* SIDEART2_CSS_END */
 /* VIEWTHEME_CSS_START — 일지 · 설정 화면 · 건물 안 테마 (1021 · apply_viewtheme.py) ─ 사용자 1021 '그다음 일지와 설정에도 테마 적용해주고'.
    일지(학원 일지 · 상담 기록 · 졸업생 명부 · 도감 · 유물 도감(1021 RELICDEX) — 위 서브탭까지)와 설정 화면을 건물 안 창(TOWNIN) · 팝업 테마(POPTHEME)와 같은 색 · 테두리로. CSS 만 + 표시 하나
    (render 가 #view 에 data-pt 를 단다 — VIEWTHEME JS 의 PT_VIEWS 에 든 화면일 때. 다른 화면에도 입히려면 PT_VIEWS 에 더한다).
@@ -21528,6 +21545,56 @@ try{
 window.QOL25 = {after: () => sideArt(false), sideArt, art: SIDE_ART};
 })();
 /* QOL25_END */
+/* SIDEART2_START — 1209 PC 양옆 삽화 v2 (apply_sideart2.py · 목업 mockups/side-art-v2/plan.html · 'PC 사이드 삽화 배치 추천안.docx')
+   · 밝은 삽화 9 는 왼쪽 · 어두운 삽화 7 은 오른쪽 · 인물이 가운데(책상)를 보게 몇 장은 좌우반전
+   · 맞춤 — 얼굴 가운데: 그림마다 얼굴 가로 자리(fx)를 판 가운데에 · 좁은 판(1366 · 1440 화면)은 그림 폭의 SA2_K 만큼 보이게 줄이고 남는 아래는 같은 그림을 흐리게
+   · 계절마다 그 쪽 목록에서 무작위로 바꾼다 (바로 앞 그림은 빼고) · 세이브 S.sideArt = {key: '해-계절', l, r} — 다시 열어도 같은 계절이면 같은 그림
+   · 바뀌는 순간 화면에 떠 있으면 앞 그림이 새 그림 위에서 1.2초 동안 사라진다 (크로스 페이드)
+   · 예전 양옆 삽화(QOL25 · body::before / ::after)는 html.sa2 로 숨긴다 — QOL25.after 를 감싸 그릴 때마다 함께 */
+(function(){
+const SA2 = {"l":[{"k":"wizard","src":"assets/ui-riso/side/wizard.webp?v=446e19ba","flip":false,"fx":0.6},{"k":"priest","src":"assets/ui-riso/side/priest.webp?v=adf90878","flip":false,"fx":0.62},{"k":"bard","src":"assets/ui-riso/side/bard.webp?v=731ab29d","flip":false,"fx":0.68},{"k":"sword","src":"assets/ui-riso/side/sword.webp?v=9d9f1b6e","flip":true,"fx":0.35},{"k":"paladin","src":"assets/ui-riso/side/paladin.webp?v=050f251b","flip":true,"fx":0.28},{"k":"archer","src":"assets/ui-riso/side/archer.webp?v=ea764878","flip":true,"fx":0.38},{"k":"monk","src":"assets/ui-riso/side/monk.webp?v=fc6fc8b6","flip":true,"fx":0.33},{"k":"enchanter","src":"assets/ui-riso/side/enchanter.webp?v=f4df17bf","flip":true,"fx":0.35},{"k":"druid","src":"assets/ui-riso/side/druid.webp?v=1ceb009a","flip":true,"fx":0.38}],"r":[{"k":"rogue","src":"assets/ui-riso/side/rogue.webp?v=0f635cd2","flip":false,"fx":0.44},{"k":"timemage","src":"assets/ui-riso/side/timemage.webp?v=3ba229c6","flip":false,"fx":0.44},{"k":"spellsword","src":"assets/ui-riso/side/spellsword.webp?v=97cdfa56","flip":true,"fx":0.68},{"k":"darkpriest","src":"assets/ui-riso/side/darkpriest.webp?v=0a3d2d02","flip":true,"fx":0.62},{"k":"ninja","src":"assets/ui-riso/side/ninja.webp?v=dfb245c8","flip":true,"fx":0.63},{"k":"forcemage","src":"assets/ui-riso/side/forcemage.webp?v=87f341e1","flip":true,"fx":0.52},{"k":"gunner","src":"assets/ui-riso/side/gunner.webp?v=18dd57fa","flip":true,"fx":0.6}]};                    // {l: [{k, src, flip, fx}], r: [...]}
+const SA2_K = .6;                           // 좁은 판에서 보이는 그림 폭 (목업 슬라이더 60%)
+const SA2_W = 1240;                         // 게임 판 폭 — 양옆 판 = (화면 폭 − 이것) ÷ 2
+const box = {l: null, r: null}, shown = {l: null, r: null};
+let sess = null;                            // 학원이 없을 때(시작 화면) — 이 창에서 한 번 고른 것
+const find = (side, k) => SA2[side].find(a => a.k === k) || null;
+function pick(side, prev){
+  let L = SA2[side].map(a => a.k); if(L.length > 1) L = L.filter(k => k !== prev);
+  return L[Math.floor(Math.random() * L.length)];   // 연출 — 게임 난수와 상관없다
+}
+function want(){
+  const has = typeof S !== "undefined" && S && S.year && S.phase;
+  if(!has){ if(!sess) sess = {l: pick("l"), r: pick("r")}; return sess; }
+  const key = S.year + "-" + S.phase, o = S.sideArt;
+  if(!o || o.key !== key || !find("l", o.l) || !find("r", o.r)) S.sideArt = {key, l: pick("l", o && o.l), r: pick("r", o && o.r)};
+  return S.sideArt;
+}
+function layer(a, w, H, cls){
+  const iw = Math.max(w, Math.min(H / 3, w / SA2_K)), ih = iw * 3, x = Math.min(0, Math.max(w - iw, w / 2 - a.fx * iw));   // 그림 724 × 2172 = 1 : 3
+  const fl = a.flip ? " flip" : "", bg = ih < H - 1 ? `<i class="bg${fl}" style="background-image:url('${a.src}')"></i>` : "";
+  return `<span class="ly${cls ? " " + cls : ""}">${bg}<i class="${fl.trim()}" style="background-image:url('${a.src}');background-size:${iw.toFixed(1)}px ${ih.toFixed(1)}px;background-position:${x.toFixed(1)}px top"></i></span>`;
+}
+function draw(fade){
+  if(!document.body) return;
+  const W = window.innerWidth, H = window.innerHeight, w = Math.max(0, (W - SA2_W) / 2), on = w > 0, cur = want();
+  document.documentElement.classList.add("sa2");
+  ["l", "r"].forEach(side => {
+    if(!box[side] || !box[side].isConnected){ box[side] = document.createElement("div"); box[side].className = "sa2-side " + side; box[side].setAttribute("aria-hidden", "true"); document.body.appendChild(box[side]); }
+    const el = box[side], a = find(side, cur[side]); if(!a) return;
+    if(!on){ el.innerHTML = ""; shown[side] = null; return; }
+    const old = fade && shown[side] && shown[side] !== a.k ? find(side, shown[side]) : null;
+    el.style.width = w + "px";
+    el.innerHTML = layer(a, w, H, "") + (old ? layer(old, w, H, "out") : "");
+    shown[side] = a.k;
+  });
+}
+function tick(){ const was = {l: shown.l, r: shown.r}; const cur = want(); draw(!!(was.l || was.r) && (cur.l !== was.l || cur.r !== was.r)); }
+let rz = 0; window.addEventListener("resize", () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => draw(false)); });
+if(window.QOL25 && typeof QOL25.after === "function"){ const a0 = QOL25.after; QOL25.after = function(){ try{ a0.apply(this, arguments); }catch(e){} try{ tick(); }catch(e){} }; }
+if(document.body) draw(false); else document.addEventListener("DOMContentLoaded", () => draw(false));
+window.SIDEART2 = {tick, draw, art: SA2, k: SA2_K};
+})();
+/* SIDEART2_END */
 /* PCAPP_START — PC 판(Electron · STOVE) 화면 설정 (1026 목업 · apply_pcapp.py · desktop/ · mockups/pc-app) ─ 사용자 1026 '스토브용 PC 버전으로 래핑 · 창모드/풀스크린/해상도 옵션'
    (답: 뼈대 + 화면 설정 목업 · 모드 셋 + 창 크기 프리셋 · 세이브 그대로 · 리그 유지)
    · PC 판(desktop/ — preload.js 가 window.hsDesk 를 연다)일 때만 보인다 — 웹판에서는 아무것도 하지 않는다
