@@ -2536,6 +2536,22 @@ html body .skwrap .skfit .skstage .sk-life .al-x{margin-left:4px;color:#8a5e1c;f
 .dpts .ts-lid{position:absolute;left:0;right:0;height:51%;background:#000;opacity:0;pointer-events:none}
 .dpts .ts-lid.t{top:0}.dpts .ts-lid.b{bottom:0}
 @media (prefers-reduced-motion: reduce){.dpts.spark .ts-spark,.dpts .ts-wisp.on{animation:none}}
+/* 같은 전투 좌표에 원화 1px을 한 단위로 놓는다. 공격 시의 마스크도 같은 경계를 쓴다. */
+html.ffop-pack #modalRoot [data-mon="mon_goddess"] .sprwrap.mon{height:192px;align-items:flex-start}
+html.ffop-pack #modalRoot [data-mon="mon_goddess"] .monspr{flex:none;max-width:none;width:224px!important;height:192px!important}
+html.ffop-pack #modalRoot [data-mon="mon_goddess"] img.monspr:not(.down){filter:none}
+html.ffop-stage:not(.ffop-reveal) #modalRoot [data-mon="mon_goddess"] .sprwrap.mon{height:160px}
+html.ffop-stage:not(.ffop-reveal) #modalRoot [data-mon="mon_goddess"] .monspr{width:96px!important;height:160px!important}
+/* 96폭의 구슬 (48,118)과 224폭의 구슬 (27,118)을 겹친다. 본체의 중심은 구슬보다 112 - 27px 오른쪽이다. */
+html.ffop-stage.ffop-reveal #modalRoot [data-mon="mon_goddess"] .sprwrap.mon{left:85px}
+/* 신뢰가 빠진 뒤에는 구슬 주변 25px 안에서만 빛이 불규칙하게 약해진다. */
+@property --ts-lure-alpha{syntax:"<number>";inherits:false;initial-value:.41}
+html.ffop-pack.ffop-reveal #modalRoot [data-mon="mon_goddess"] img.monspr{
+  mask-image:radial-gradient(circle at 27px 118px,rgba(0,0,0,var(--ts-lure-alpha,.41)) 11px,#000 25px)}
+@media (prefers-reduced-motion:no-preference){
+  html.ffop-pack.ffop-reveal #modalRoot [data-mon="mon_goddess"] img.monspr{animation:tsLureFlicker 2.8s ease-in-out infinite}
+  @keyframes tsLureFlicker{0%,100%{--ts-lure-alpha:.41}28%,62%{--ts-lure-alpha:.34}42%{--ts-lure-alpha:.47}51%,82%{--ts-lure-alpha:.38}75%{--ts-lure-alpha:.50}}
+}
 /* DPTS_CSS_END */
 /* WKGR_CSS_START — 경과 보고 골드 칸 · 이번 주 성장 창 (1120 목업 · apply_wkgr.py · wkgr_block.js) */
 #modalRoot .panel-h.wk-head{display:flex;align-items:center;gap:14px}
@@ -7111,14 +7127,15 @@ html.ffop-on #modalRoot .modal[data-bt]{cursor:pointer}
   .op-talk.ffop-talk{animation-duration:.01s!important;animation-delay:0s!important}
   .ffop-cap{transition-duration:.2s}
 }
-/* 1125 — 6화 최종: 배경 칠흑(ffop-dark) · 미끼 빛 색(ffop-lure-red · blue) · 마나 이터 본모습(ffop-reveal — 새 그림 전 자리: 어둡고 크게) · 흘러가는 빛(.ffop-drain) · 긴 한 줄 · 떨림 · ??? 이름표 */
+/* 6화 — 검은 무대, 미끼 색 전환, 마나 이터가 드러나는 순간의 섬광과 흘러가는 빛 */
 html.ffop-dark #modalRoot .modal{--btf:none!important;background:#000!important}
 html.ffop-dark #modalRoot .modal .btscroll,html.ffop-dark #modalRoot .modal .bwrap,html.ffop-dark #modalRoot .modal .bf-stage{background:#000!important;background-image:none!important}
 html.ffop-dark #modalRoot .tq-map>img{visibility:hidden}html.ffop-dark #modalRoot .tq-map{background:#000}
 html.ffop-dark #modalRoot .modal .bf-stage::before,html.ffop-dark #modalRoot .modal .bf-stage::after{opacity:0!important}
-html.ffop-lure-red #modalRoot .bf-unit[data-uid="B0"] :is(canvas,img){filter:hue-rotate(150deg) saturate(2.2) drop-shadow(0 0 14px #ff3a3a);transition:filter .6s ease}
-html.ffop-lure-blue #modalRoot .bf-unit[data-uid="B0"] :is(canvas,img){filter:drop-shadow(0 0 14px #8fd0ff);transition:filter .6s ease}
-html.ffop-reveal #modalRoot .bf-unit[data-uid="B0"] :is(canvas,img){filter:brightness(.42) contrast(1.6) saturate(.35) hue-rotate(200deg) drop-shadow(0 0 18px rgba(120,40,200,.8));transform:scale(1.45);transform-origin:50% 80%;transition:filter 1s ease,transform 1s ease}
+@media (prefers-reduced-motion:no-preference){
+  html.ffop-stage.ffop-reveal #modalRoot::after{content:"";position:fixed;inset:0;z-index:95;pointer-events:none;background:white;animation:ffGodFlash .16s ease-out both}
+  @keyframes ffGodFlash{from{opacity:.65}to{opacity:0}}
+}
 .ffop-drain{position:fixed;inset:0;pointer-events:none;z-index:97}
 .ffop-drain i{position:fixed;border-radius:50%;background:radial-gradient(circle,#fff 0%,#ffe9a8 45%,rgba(255,210,120,0) 72%);box-shadow:0 0 8px 2px rgba(255,220,140,.7)}
 .ffop-drain.out{opacity:0;transition:opacity .3s}
@@ -7127,6 +7144,65 @@ html.ffop-reveal #modalRoot .bf-unit[data-uid="B0"] :is(canvas,img){filter:brigh
 @keyframes ffShake{0%{transform:translate(0,0)}25%{transform:translate(1px,-1px)}50%{transform:translate(-1px,1px)}75%{transform:translate(1px,1px)}100%{transform:translate(0,0)}}
 .op-talk .op-name.voice{color:#ff5a5a;--rc:#ff5a5a}.op-talk .op-name.eater{color:#c98cff;--rc:#c98cff}
 @media (prefers-reduced-motion: reduce){.op-talk.ffop-talk.shake .op-text{animation:none}}
+/* 1209 — 6화 신뢰 분기점 몽타주: 세피아(다른 봄의 기억) · 치지직 */
+html.ffop-sepia #modalRoot .bf-stage,html.ffop-sepia #ffopTalk{filter:sepia(.85) contrast(.92) brightness(.95) saturate(.8);transition:filter .5s ease}
+html.ffop-glitch #modalRoot .bf-stage{animation:ffopGlitch .52s steps(2,end)}
+html.ffop-glitch #ffopTalk{animation:ffopGlitch .52s steps(2,end) reverse}
+@keyframes ffopGlitch{0%{transform:translate(0,0);filter:none}12%{transform:translate(-14px,0);filter:hue-rotate(80deg) contrast(1.6)}24%{transform:translate(11px,2px);clip-path:inset(18% 0 52% 0)}
+  36%{transform:translate(-6px,-2px);clip-path:inset(60% 0 8% 0);filter:saturate(3) brightness(1.3)}48%{transform:translate(9px,0);clip-path:none;filter:invert(.12)}
+  60%{transform:translate(-3px,1px);filter:hue-rotate(-60deg)}74%{transform:translate(4px,0)}100%{transform:none;filter:none;clip-path:none}}
+@media(prefers-reduced-motion:reduce){html.ffop-glitch #modalRoot .bf-stage,html.ffop-glitch #ffopTalk{animation:none}}
+html.ffop-pack .nsf-order{display:none!important}   /* 1209 사용자 — 6화 대본 전투(pack)는 순서 카드 없음 */
+/* 1209 사용자 — 6화 여신 장면(pack.stage): 전투 화면이지만 특별 연출 — 검은 무대 · 테두리 · 진영 이름 · 막대 · 이름 없음 · 둘이 어둠에서 떠오르고 · 여신은 푸른빛과 붉은빛이 번갈아 */
+html.ffop-stage #modalRoot :is(.tq-frame,.bf-school,.bf-gauges,.bf-stam-box,.bf-status,.bf-name,.tq-title,.bf-legend,.nsf-order){display:none!important}
+.ffop-cover{position:fixed;inset:0;z-index:95;background:#000;pointer-events:none}
+html.ffop-stage:not(.ffop-god-in) #modalRoot .bf-unit[data-uid="B0"]{opacity:0!important}
+html.ffop-stage #modalRoot .bf-unit[data-uid="B0"]{opacity:var(--ffop-god-a,1)}   /* 전투 화면이 장면마다 다시 그려 CSS 전환이 처음부터 되풀이된다 → ffFx godin 이 값을 직접 올린다 */
+/* 낚싯줄은 어둠에 묻히고 구슬 한 점에서만 빛이 번진다. */
+html.ffop-stage:not(.ffop-reveal) #modalRoot [data-mon="mon_goddess"] .sprwrap.mon{isolation:isolate;transition:filter .6s ease}
+html.ffop-stage:not(.ffop-reveal) #modalRoot [data-mon="mon_goddess"] .sprwrap.mon::before{
+  top:118px;left:50%;width:90px;height:90px;transform:translate(-50%,-50%);z-index:-1;
+  background:radial-gradient(closest-side,#c9f2ffd9,#519cff80 24%,#206cff30 51%,transparent)}
+/* 1209 사용자 '빨강 · 파랑이 갑자기 바뀐다' — 장면마다 다시 그려 CSS 애니메이션이 끊기므로 ffGodHue 가 --ffop-hue(0 파랑 ~ 1 빨강)를 시간으로 직접 옮긴다 */
+html.ffop-stage.ffop-god-in:not(.ffop-reveal) #modalRoot [data-mon="mon_goddess"] .sprwrap.mon{transition:none;
+  filter:hue-rotate(calc(var(--ffop-hue,0) * 150deg)) saturate(calc(1 + var(--ffop-hue,0) * 1.2)) brightness(calc(1.15 - var(--ffop-hue,0) * .1))}
+@media(prefers-reduced-motion:reduce){html.ffop-stage #modalRoot [data-mon="mon_goddess"] .sprwrap.mon{animation:none!important;transition:none!important}}
+html.ffop-stage #modalRoot>.overlay{background:#000!important;backdrop-filter:none!important}
+html.ffop-stage #modalRoot :is(.lv-mt,.lv-panel,.lv-slot){display:none!important}
+html.ffop-stage .sa2-side{opacity:0!important;transition:opacity .6s}
+/* 1209 사용자 — 마나 이터를 더 크게 · 미끼 구슬은 광원처럼 (빛 번짐이 숨 쉬듯 커졌다 작아지고 · 가운데는 화면을 밝히는 섬광) */
+html.ffop-reveal #modalRoot [data-mon="mon_goddess"] .sprwrap.mon{scale:1.9;transform-origin:50% 30%}
+#modalRoot [data-mon="mon_goddess"] .sprwrap.mon::after{content:"";position:absolute;pointer-events:none;z-index:2;mix-blend-mode:screen;border-radius:50%;
+  top:118px;left:50%;width:84px;height:84px;transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side,#ffffff 0%,#e4f8ffee 18%,#8fd0ff99 40%,#3a7bff33 70%,transparent);
+  animation:ffLurePulse 2.4s ease-in-out infinite}
+html.ffop-stage:not(.ffop-god-in) #modalRoot [data-mon="mon_goddess"] .sprwrap.mon::after{opacity:0}
+html.ffop-stage:not(.ffop-reveal) #modalRoot [data-mon="mon_goddess"] .sprwrap.mon::before{width:300px;height:300px;background:radial-gradient(closest-side,#e4f8ffee,#8fd0ffaa 12%,#519cff66 28%,#206cff2a 55%,transparent);animation:ffLureHalo 2.4s ease-in-out infinite}
+/* 본모습 — 미끼가 그림 왼쪽 (224 × 192 의 26, 116) · 빛을 빼앗겨 깜박이지만 여전히 광원 */
+html.ffop-reveal #modalRoot [data-mon="mon_goddess"] .sprwrap.mon::before{content:"";position:absolute;pointer-events:none;z-index:-1;border-radius:50%;
+  top:116px;left:calc(50% - 86px);width:200px;height:200px;transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side,#bfeaffcc,#4f9bff66 30%,#5a2bd022 62%,transparent);animation:ffLureHalo 2.4s ease-in-out infinite}
+html.ffop-reveal #modalRoot [data-mon="mon_goddess"] .sprwrap.mon::after{top:116px;left:calc(50% - 86px);width:56px;height:56px;animation:ffLureFlicker 3.1s steps(1,end) infinite,ffLurePulse 2.4s ease-in-out infinite}
+@keyframes ffLurePulse{0%,100%{transform:translate(-50%,-50%) scale(.85);opacity:.85}50%{transform:translate(-50%,-50%) scale(1.25);opacity:1}}
+@keyframes ffLureHalo{0%,100%{opacity:.7;scale:.9}50%{opacity:1;scale:1.15}}
+@keyframes ffLureFlicker{0%,100%{filter:none}37%{filter:brightness(.35)}41%{filter:none}68%{filter:brightness(.5)}70%{filter:none}}
+@media(prefers-reduced-motion:reduce){#modalRoot [data-mon="mon_goddess"] .sprwrap.mon::after,#modalRoot [data-mon="mon_goddess"] .sprwrap.mon::before{animation:none!important}}
+html.ffop-reveal #modalRoot [data-mon="mon_goddess"] .sprwrap.mon>img{opacity:var(--ffop-eat-a,1);filter:var(--ffop-eat-f,none)}   /* 1209 — 본체 점멸 등장 (ffFx reveal 이 값을 바꾼다) */
+/* 1209 — 6화 회상 CG (#dptsMemory) */
+#dptsMemory{position:fixed;inset:0;z-index:95;display:grid;place-items:center;overflow:hidden;background:#170f0c;cursor:pointer;--view-height:100vh}
+#dptsMemory.dpts-memory-strip{--view-height:89vh;box-sizing:border-box;padding-bottom:11vh}
+.dpts-memory-frame{position:relative;width:min(100vw,calc(var(--view-height) * var(--ratio)));aspect-ratio:var(--ratio);overflow:hidden;animation:dptsMemoryIn .3s ease-out both}
+.dpts-memory-plate{position:absolute}
+.dpts-memory-plate>img{display:block;width:100%;height:100%;image-rendering:auto}
+.dpts-memory-plate>canvas{position:absolute;display:block;pointer-events:none}
+#dptsMemory:is([data-shot="a"],[data-shot="b"]) .dpts-memory-plate{animation:dptsMemoryZoom 14s ease-out both}
+html.dpts-memory #ffopTalk .op-face{display:none}
+html.ffop-glitch #dptsMemory .dpts-memory-frame{animation:ffopGlitch .52s steps(2,end)}
+@keyframes dptsMemoryIn{from{opacity:0}to{opacity:1}}
+@keyframes dptsMemoryZoom{from{transform:scale(1)}to{transform:scale(1.035)}}
+@media(prefers-reduced-motion:reduce){
+  #dptsMemory .dpts-memory-frame,#dptsMemory .dpts-memory-plate{animation:none!important}
+}
 /* FFOP_CSS_END */
 /* STICON_CSS_START — 상태 효과 아이콘 (1026 목업 · apply_sticon.py — 1027 셋째 게임에 넣음) ─ 칩 = 도트 아이콘 한 장(.sti-sym) + (고르면) 덧그리는 단색 테두리(::after)
    1027 — 아이콘 v5 (status-icons-v5 · 24px): 그림마다 바탕 · 1px 단색 테두리(#C4AC78)가 그림 안에 있다 — 사용자 '이제부터 + - 쓰지 않고 + - 에 따라서 개별적인 아이콘' ·
@@ -21886,7 +21962,7 @@ function ffUnits(){ return FF.pack ? FF.pack.units : FF_UNITS; }                
 function ffScript(){ return FF.pack ? FF.pack.script : FF_SCRIPT; }
 function ffTeam(s){ return FF.pack ? (s === "A" ? FF.pack.teamA : FF.pack.teamB) || "" : s === "A" ? FF_T.teamA() : FF_T.teamB(); }
 function ffSkill(id){ for(const j in JOBS){ const s = (JOBS[j].skills || []).find(x => x.id === id); if(s) return s; } return null; }
-const FF_FACE = {"darkpriest":{"cold-empty":"assets/fst_faces/darkpriest-cold-empty.png?v=f69aa9fd","sad":"assets/fst_faces/darkpriest-sad.png?v=36bef770","smile":"assets/fst_faces/darkpriest-smile.png?v=51f67484"},"paladin":{"heroic-confidence":"assets/fst_faces/paladin-heroic-confidence.png?v=a0368baf","joy":"assets/fst_faces/paladin-joy.png?v=c9da63fb","motivated":"assets/fst_faces/paladin-motivated.png?v=08a8abc1","smile":"assets/fst_faces/paladin-smile.png?v=8da3ff3a"},"wizard":{"sleepy-cat":"assets/fst_faces/wizard-sleepy-cat.png?v=02b87b13","smile":"assets/fst_faces/wizard-smile.png?v=d2ae512d"}};   // apply_ffop.py — {직업: {표정: assets/fst_faces 그림?v=}} (대본에 나오는 표정만 · 없으면 smile)
+const FF_FACE = {"darkpriest":{"cold-empty":"assets/fst_faces/darkpriest-cold-empty.png?v=f69aa9fd","heroic-confidence":"assets/fst_faces/darkpriest-heroic-confidence.png?v=a6082822","sad":"assets/fst_faces/darkpriest-sad.png?v=36bef770","smile":"assets/fst_faces/darkpriest-smile.png?v=51f67484","surprised":"assets/fst_faces/darkpriest-surprised.png?v=77ca69df"},"paladin":{"heroic-confidence":"assets/fst_faces/paladin-heroic-confidence.png?v=a0368baf","joy":"assets/fst_faces/paladin-joy.png?v=c9da63fb","motivated":"assets/fst_faces/paladin-motivated.png?v=08a8abc1","smile":"assets/fst_faces/paladin-smile.png?v=8da3ff3a","surprised":"assets/fst_faces/paladin-surprised.png?v=2cfa23da"},"wizard":{"sleepy-cat":"assets/fst_faces/wizard-sleepy-cat.png?v=02b87b13","smile":"assets/fst_faces/wizard-smile.png?v=d2ae512d","tired":"assets/fst_faces/wizard-tired.png?v=8c795a66"}};   // apply_ffop.py — {직업: {표정: assets/fst_faces 그림?v=}} (대본에 나오는 표정만 · 없으면 smile)
 function ffFace(job, f){ const J = FF_FACE[job]; return (J && (J[f] || J.smile)) || ""; }
 const FF_VOICE = {"FF01":"bgm/tc_FF01.ogg?v=16e86a2b","FF02":"bgm/tc_FF02.ogg?v=8a16fa3f","FF03":"bgm/tc_FF03.ogg?v=182ec053","FF04":"bgm/tc_FF04.ogg?v=230dc0dc","FF05":"bgm/tc_FF05.ogg?v=0deafb1a","FF06":"bgm/tc_FF06.ogg?v=10fd7bf6","FF07":"bgm/tc_FF07.ogg?v=38d1fd86","FF08":"bgm/tc_FF08.ogg?v=34851c44","FF09":"bgm/tc_FF09.ogg?v=759459b5"};   // apply_ffop.py — 결승 장면 중계 음성 {FF01 ~ 09: bgm/tc_FFxx.ogg?v=} (1026 다섯째 — 사용자가 녹음해 준 아홉 줄 · 원본 mockups/festival-final/voice/FFxx.mp3 · 학원 이름 {A} 는 음성에 없다 — 자막만)
 const FF_JOB = {dp: "darkpriest", pal: "paladin", wiz: "wizard"};
@@ -21965,6 +22041,11 @@ function ffBuild(){
     if(st.ult){ a.gauge = 100; const pp = pend; pend = null; push(`<b>${esc(a.name)}</b> — 필살 게이지 개방`, "ult", a.uid); pend = pp; }   // 1125 — 앞 대사는 기술 장에 (같은 유닛이 잇달아 행동하면 개방 줄이 앞 차례에 묻혀 대사가 건너뛰어졌다)
     const from = st.from ? FF_FROM[st.from] : "", skn = st.name || sk.name;          // 1124 — name: 기술 이름 바꾸기 (pack)
     const label = `<b>${esc(a.name)}</b> — ${from ? `〔${esc(from)}〕 ` : ""}${esc(skn)}`;
+    if(st.pass){                                                                    // 1209 사용자 — 공격 준비 컷 · 공격 없이: 선 채로 차례를 넘긴다 (검을 내린다 · 칼끝이 땅에 닿는다) — 기록 줄 · 상태만
+      push(label, "", a.uid); a.atb = 0;
+      (st.st || []).forEach(([id, n, kd, tau]) => { const t = by(id); if(!t.alive) return; t.fx = t.fx.filter(f => f.n !== n).concat({n, k: kd, taunt: !!tau, sk: st.sk}); push(`<b>${esc(t.name)}</b> ${esc(n)}`, "", a.uid); });
+      return;
+    }
     const tg = [...new Set([...(st.hit || []), ...(st.absorb || []), ...(st.sh || []), ...(st.heal || []), ...(st.st || [])].map(x => x[0]).concat(st.miss || []))].filter(id => by(id).alive);
     const fr = push(label, st.ult ? "ult" : "", a.uid,
       {skillId: sk.id, n: sk.fx || null, e: sk.el || "phys", u: !!st.ult, s: sfxOf({job: st.from || a.job}, sk), t: tg});
@@ -21984,7 +22065,7 @@ function ffBuild(){
       const t = by(id); if(!t.alive) return;
       const pop = [];
       const s = Math.min(t.sh, ab.get(id) || 0); if(s){ t.sh -= s; ab.delete(id); pop.push({u: id, v: s, k: "absorb"}); }
-      t.hp = Math.max(0, t.hp - v); t.dt += v; a.dd += v;
+      t.hp = Math.max(FF.pack && t.job === "master" ? 1 : 0, t.hp - v); t.dt += v; a.dd += v;   // 1209 사용자 — 6화 장면의 마스터는 피 1 을 남기고 버틴다
       t.gauge = Math.min(95, t.gauge + 9);
       pop.push({u: id, v, k: crit ? "crit" : "dmg"});
       push(`<b>${esc(t.name)}</b>에게 ${fmtHp(v)}${s ? ` (보호막 ${fmtHp(s)} 흡수)` : ""}${crit ? " — 치명타!" : ""}`, crit ? "crit" : "", a.uid, null, pop);
@@ -22124,27 +22205,209 @@ async function ffCut(){
   wrap.classList.add("out"); setTimeout(() => wrap.remove(), 320);
   return ok && ffWait(200);
 }
+/* 1209 사용자 '방패로 막을 때 금속음' — 일레븐랩스 후보 c-holy-ward (mockups/two-summers/sfx-shield) → bgm/ff_shield.ogg
+   대본 전투에서 보호막이 피해를 흡수한(pop absorb) 유닛이 맞는 순간(HITFX.hit — 심플 · 스타일리시 둘 다 그때 부른다) 한 번 울린다 */
+function ffShieldOn(){
+  try{ if(typeof SFX !== "undefined" && !SFX.ff_shield){ SFX.ff_shield = {f: "ff_shield.ogg", v: .85}; sfxLoad("ff_shield.ogg"); } }catch(e){}
+  const HX = window.HITFX; if(!HX || HX._ffShield) return;
+  const hit0 = HX.hit; HX._ffShield = 1;
+  HX.hit = function(el, o){
+    try{ if(FF.on && FF.res && el){ const u = el.dataset && el.dataset.uid, R = FF.res.frames, done = FF.shDone || (FF.shDone = new Set());
+      for(let q = Math.max(0, (FF.seen | 0) - 1); q < R.length && q <= (FF.seen | 0) + 8; q++){ const fr = R[q];
+        if(fr && fr.pop && !done.has(q + ":" + u) && fr.pop.some(x => x.u === u && x.k === "absorb")){ done.add(q + ":" + u); sfxPlay("ff_shield"); break; } } } }catch(e){}
+    return hit0.apply(this, arguments);
+  };
+}
+/* 1209 사용자 — 미끼 빛의 색: 평소엔 파랑 ↔ 빨강을 4.8초에 한 번 천천히 오가고(코사인) · red · blue 연출이 오면 그 색으로 1초 남짓 부드럽게 옮겨 가 머문다
+   값은 html 의 --ffop-hue (0 파랑 ~ 1 빨강) · 장면 끝(ffop-god-in 이 빠지면)에 멈춘다 */
+function ffGodHue(){
+  const H = document.documentElement; if(H._ffHue) return;
+  let k = 0, last = performance.now(); const t0 = last;
+  const tick = () => {
+    if(!H.classList.contains("ffop-god-in") || H.classList.contains("ffop-reveal")){ H._ffHue = 0; H.style.removeProperty("--ffop-hue"); return; }
+    const now = performance.now(), dt = Math.min(.1, (now - last) / 1000); last = now;
+    const free = (1 - Math.cos((now - t0) / 4800 * Math.PI * 2)) / 2;
+    const goal = H.classList.contains("ffop-lure-red") ? 1 : H.classList.contains("ffop-lure-blue") ? 0 : free;
+    k += (goal - k) * (1 - Math.exp(-dt * 3.2));                                 // 목표로 부드럽게 (약 1초)
+    H.style.setProperty("--ffop-hue", k.toFixed(3));
+    H._ffHue = setTimeout(tick, 33);
+  };
+  H._ffHue = setTimeout(tick, 0);
+}
 /* 1125 — 6화 여신: 미끼 빛의 색(red · blue) · 신뢰의 빛이 여신에게서 마스터에게로 흘러간다(drain) · 본모습이 드러난다(reveal) */
+/* 1209 — 6화 신뢰 분기점 회상 CG 세 장 (assets/two-summers/mont-a·b·c.webp · 1536 × 1024 동판화 — 좌표는 원화 기준) · mockups/two-summers/cg_montage_direction.md */
+const memoryPictures = new Map();
+let memoryLayer = null;
+// The camera and the drop share the original plate's coordinate system.
+const memoryWide = {x: 0, y: 0, w: 1536, h: 1024};
+const memoryDetails = {
+  a: {x: 257, y: 472, w: 756, h: 504, focus: "33% 68%"},
+  b: {x: 317, y: 295, w: 603, h: 402, focus: "60% 42%"},
+  c: {x: 164, y: 402, w: 988, h: 380}
+};
+const memoryFullView = false;   // 목업에서만 ?framing=full 로 전체 구도
+const memoryDrop = {x: 1055, y: 514, w: 21, h: 36, paperX: 1025, paperY: 514, dx: 0, dy: 43};
+
+function memoryPreload(){
+  for(const key of ["a", "b", "c"]){
+    if(memoryPictures.has(key)) continue;
+    const picture = new Image();
+    picture.alt = ""; picture.draggable = false;
+    picture.src = "assets/two-summers/mont-" + key + ".webp";
+    memoryPictures.set(key, picture);
+  }
+}
+
+function memoryClose(){
+  memoryLayer?.remove(); memoryLayer = null;
+  document.documentElement.classList.remove("dpts-memory", "ffop-glitch", "ffop-sepia");
+}
+
+async function memoryShow(key){
+  const session = FF.res;
+  memoryPreload();
+  const picture = memoryPictures.get(key);
+  try{ await picture.decode(); }
+  catch{
+    if(ffLive() && FF.res === session){
+      memoryClose();
+      document.documentElement.classList.add("ffop-sepia");
+      return true;
+    }
+    return false;
+  }
+  if(!ffLive() || FF.res !== session) return false;
+  if(!memoryLayer){
+    memoryLayer = document.createElement("div");
+    memoryLayer.id = "dptsMemory";
+    memoryLayer.setAttribute("aria-hidden", "true");
+    memoryLayer.onclick = () => { if(FF.adv) FF.adv(); };
+    document.body.append(memoryLayer);
+    document.documentElement.classList.add("dpts-memory");
+  }
+  const frame = document.createElement("div");
+  frame.className = "dpts-memory-frame";
+  const view = memoryFullView ? memoryWide : memoryDetails[key];
+  frame.style.setProperty("--ratio", view.w / view.h);
+  const plate = document.createElement("div");
+  plate.className = "dpts-memory-plate";
+  plate.style.left = -100 * view.x / view.w + "%";
+  plate.style.top = -100 * view.y / view.h + "%";
+  plate.style.width = 100 * memoryWide.w / view.w + "%";
+  plate.style.height = 100 * memoryWide.h / view.h + "%";
+  if(view.focus) plate.style.transformOrigin = view.focus;
+  plate.append(picture);
+  frame.append(plate);
+  memoryLayer.classList.toggle("dpts-memory-strip", view === memoryDetails.c);
+  memoryLayer.dataset.shot = key;
+  memoryLayer.replaceChildren(frame);
+  return ffWait(300).then(ok => ok && FF.res === session);
+}
+
+function memoryCrop(plate, picture, sx, sy){
+  const {x, y, w, h} = memoryDrop;
+  const crop = document.createElement("canvas");
+  crop.width = w; crop.height = h;
+  crop.style.cssText = `left:${100*x/memoryWide.w}%;top:${100*y/memoryWide.h}%;width:${100*w/memoryWide.w}%;height:${100*h/memoryWide.h}%`;
+  const ctx = crop.getContext("2d");
+  // Trace only the engraved droplet. Neighbouring crosshatching and the lip of the cup stay still.
+  ctx.clip(new Path2D("M9 0 Q12 -1 12 4 Q14 12 18 18 Q22 25 18 31 Q16 36 9 35 Q1 34 1 27 Q0 21 5 13 Q8 6 9 0 Z"));
+  ctx.drawImage(picture, sx, sy, w, h, 0, 0, w, h);
+  plate.append(crop);
+  return crop;
+}
+
+function memoryTap(){
+  const volume = sfxGain();
+  if(!AUD.on || !volume) return;
+  const ctx = audCtx();
+  if(!ctx) return;
+  const tone = ctx.createOscillator(), gain = ctx.createGain(), t = ctx.currentTime;
+  tone.frequency.setValueAtTime(1020, t); tone.frequency.exponentialRampToValueAtTime(540, t + .065);
+  gain.gain.setValueAtTime(.0001, t); gain.gain.exponentialRampToValueAtTime(.065 * volume + .0001, t + .004);
+  gain.gain.exponentialRampToValueAtTime(.0001, t + .085);
+  tone.connect(gain).connect(ctx.destination);
+  tone.onended = () => { tone.disconnect(); gain.disconnect(); };
+  tone.start(t); tone.stop(t + .09);
+}
+
+async function memoryFall(){
+  if(memoryLayer?.dataset.shot !== "c") return ffLive();
+  const layer = memoryLayer, plate = layer.querySelector(".dpts-memory-plate"), picture = memoryPictures.get("c");
+  const {x, y, w, h, paperX, paperY, dx, dy} = memoryDrop;
+  memoryCrop(plate, picture, paperX, paperY);
+  const falling = memoryCrop(plate, picture, x, y);
+  falling.className = "dpts-memory-drop";
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const flight = falling.animate([
+    {transform: "translate(0, 0)"},
+    {transform: `translate(${100*dx/w}%, ${100*dy/h}%)`}
+  ], {duration: reduced ? 1 : 340, easing: "cubic-bezier(.45,0,.85,.6)", fill: "forwards"});
+  try{ await flight.finished; }
+  catch{ return false; }
+  if(!ffLive() || layer !== memoryLayer) return false;
+  falling.remove();
+  memoryTap();
+  return true;
+}
+
 async function ffFx(c){
+  if(c.v === "cg") return memoryShow(c.shot);
+  if(c.v === "cg-drop") return memoryFall();
+  if(c.v === "cg-end"){ memoryClose(); return ffLive(); }
   const H = document.documentElement, st = ffStage();
+  if(c.v === "sepia" || c.v === "sepia-off"){ H.classList.toggle("ffop-sepia", c.v === "sepia"); return ffWait(120); }   // 1209 — 다른 봄의 기억 (세피아)
+  if(c.v === "glitch"){                                                       // 1209 — 치지직: 화면이 가로로 밀리고 색이 갈라진다 · 지지직 소리 (짧은 잡음)
+    H.classList.remove("ffop-glitch"); void H.offsetWidth; H.classList.add("ffop-glitch");
+    try{ const A = typeof audCtx === "function" ? audCtx() : null; if(A){ const n = A.sampleRate * .42, b = A.createBuffer(1, n, A.sampleRate), d = b.getChannelData(0);
+      for(let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (Math.floor(i / 900) % 3 ? .55 : .12);
+      const s = A.createBufferSource(), g = A.createGain(); g.gain.value = .22 * (typeof sfxGain === "function" ? sfxGain() : 1); s.buffer = b; s.connect(g).connect(A.destination); s.start(); } }catch(e){}
+    const ok = await ffWait(520); H.classList.remove("ffop-glitch"); return ok;
+  }
+  if(c.v === "godin"){                                                          // 1209 — 여신의 빛이 내려앉는다 (푸른빛 · 붉은빛이 번갈아) · 1.4초 동안 직접 밝힌다
+    H.style.setProperty("--ffop-god-a", "0"); H.classList.add("ffop-god-in"); try{ sfxPlay("op_rift"); }catch(e){}
+    const t0 = performance.now(), T = 1400, step = () => { const k = Math.min(1, (performance.now() - t0) / T); H.style.setProperty("--ffop-god-a", String(k * k * (3 - 2 * k))); if(k < 1 && H.classList.contains("ffop-god-in")) setTimeout(step, 33); else H.style.removeProperty("--ffop-god-a"); };
+    step(); ffGodHue(); return ffWait(1400); }   // 1209 — 여신의 빛이 내려앉는다 (푸른빛 · 붉은빛이 번갈아)
   if(c.v === "red" || c.v === "blue"){ H.classList.remove("ffop-lure-red", "ffop-lure-blue"); H.classList.add("ffop-lure-" + c.v); return ffWait(500); }
   if(c.v === "reveal"){
+    const pack = FF.pack;
+    if(pack?.revealReady) await pack.revealReady;
+    if(!ffLive() || FF.pack !== pack) return false;
     H.classList.remove("ffop-lure-red", "ffop-lure-blue"); H.classList.add("ffop-reveal");
-    const el = st && st.querySelector('.bf-unit[data-uid="B0"]');
-    if(el) el.animate([{transform: "translate(0,0)"}, {transform: "translate(-6px,3px)"}, {transform: "translate(5px,-4px)"}, {transform: "translate(-3px,2px)"}, {transform: "translate(0,0)"}], {duration: 600, iterations: 2});
+    const el = ffStage()?.querySelector('.bf-unit[data-uid="B0"]');
+    pack?.onReveal?.(el);
+    /* 1209 사용자 — 본체가 처음 나올 때 점멸하며 나타난다 (켜졌다 꺼졌다 · 점점 짧게 · 켜지는 장은 하얗게 번쩍) · 미끼의 빛 번짐(::before · ::after)은 그대로 켜 둔다
+       전투 화면이 다시 그려도 이어지게 html 의 값으로 · 시간은 직접 센다 (CSS 애니메이션은 장면마다 처음부터 되풀이된다) */
+    if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+      const BL = [[0, 0], [90, 1], [150, 0], [330, 1], [380, 0], [520, 1], [560, 0], [660, 1], [690, 0], [760, 1], [790, 0], [840, 1]], t0 = performance.now();
+      H.style.setProperty("--ffop-eat-a", "0");
+      const blink = () => { if(!H.classList.contains("ffop-reveal")){ H.style.removeProperty("--ffop-eat-a"); H.style.removeProperty("--ffop-eat-f"); return; }
+        const t = performance.now() - t0; let v = 0; for(const [at, on] of BL) if(t >= at) v = on;
+        H.style.setProperty("--ffop-eat-a", String(v)); H.style.setProperty("--ffop-eat-f", v && t < 700 ? "brightness(2.2) saturate(.4)" : "none");
+        if(t < 1000) setTimeout(blink, 16); else { H.style.removeProperty("--ffop-eat-a"); H.style.removeProperty("--ffop-eat-f"); } };
+      blink();
+    }
+    // 유닛 자체의 가운데 정렬과 전투 카메라 배율은 유지하고 그림만 흔든다.
+    const sprite = el?.querySelector(".sprwrap");
+    if(sprite && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+      sprite.animate({translate: ["0 0", "-6px 3px", "5px -4px", "-3px 2px", "0 0"]}, {delay: 160, duration: 600, iterations: 2});
+    }
     try{ sfxPlay("op_rift"); }catch(e){}
     return ffClickWait(1600);
   }
   if(c.v === "drain"){
     const from = st && st.querySelector('.bf-unit[data-uid="B0"]'), to = st && (st.querySelector('.bf-unit[data-uid="A1"]') || st.querySelector('.bf-unit[data-uid="A0"]'));
     if(!from || !to) return ffWait(400);
-    const RM = typeof rRM === "function" ? rRM() : false, a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
-    const ax = a.left + a.width / 2, ay = a.top + a.height * .45, bx = b.left + b.width / 2, by = b.top + b.height * .45, T = RM ? 900 : 2600;
+    const RM = typeof rRM === "function" ? rRM() : false, T = RM ? 900 : 2600;
+    const source = FF.pack?.drainOrigin && from.querySelector("img.monspr");
+    const point = source ? FF.pack.drainOrigin : {x: .5, y: .45};
+    const a = (source || from).getBoundingClientRect(), b = to.getBoundingClientRect();
+    const ax = a.left + a.width * point.x, ay = a.top + a.height * point.y, bx = b.left + b.width / 2, by = b.top + b.height * .45;
     const wrap = document.createElement("div"); wrap.className = "ffop-cut ffop-drain"; wrap.setAttribute("aria-hidden", "true"); document.body.appendChild(wrap);
     for(let q = 0; q < (RM ? 6 : 34); q++){
       const i = document.createElement("i"), d = (q * 53 % 100) / 100, sz = 5 + (q * 7 % 7), jx = ((q * 37 % 60) - 30), jy = ((q * 23 % 50) - 25);
-      i.style.cssText = `left:${ax}px;top:${ay}px;width:${sz}px;height:${sz}px`; wrap.appendChild(i);
-      i.animate([{opacity: 0, transform: `translate(${jx}px,${jy}px) scale(.4)`}, {opacity: 1, offset: .15}, {opacity: 1, offset: .8, transform: `translate(${(bx - ax) * .9 + jx * .3}px,${(by - ay) * .9 - 30 + jy * .3}px) scale(1)`}, {opacity: 0, transform: `translate(${bx - ax}px,${by - ay}px) scale(.3)`}],
+      i.style.cssText = `left:${ax - sz / 2}px;top:${ay - sz / 2}px;width:${sz}px;height:${sz}px`; wrap.appendChild(i);
+      i.animate([{opacity: 0, transform: "scale(.4)"}, {opacity: 1, offset: .15, transform: `translate(${jx}px,${jy}px)`}, {opacity: 1, offset: .8, transform: `translate(${(bx - ax) * .9 + jx * .3}px,${(by - ay) * .9 - 30 + jy * .3}px) scale(1)`}, {opacity: 0, transform: `translate(${bx - ax}px,${by - ay}px) scale(.3)`}],
         {duration: T * .6, delay: d * T * .4, easing: "cubic-bezier(.4,0,.6,1)", fill: "both"});
     }
     try{ sfxPlay("heal"); }catch(e){}
@@ -22155,8 +22418,9 @@ async function ffFx(c){
   return ffWait(300);
 }
 async function ffRun(list){
+  const session = FF.res;
   for(const c of list){
-    if(!ffLive()) return false;
+    if(!ffLive() || FF.res !== session) return false;
     if(c.k === "bgm"){ try{ audOver(c.v === "_none" ? BGM_NONE : (BGM[c.v] ? c.v : (window.DPTS && DPTS.bgmStand && DPTS.bgmStand[c.v]) || BGM_NONE)); }catch(e){} continue; }   // 1125 — 곡 바꾸기
     const ok = c.k === "cap" ? await ffCap(c) : c.k === "talk" ? await ffTalk(c) : c.k === "say" ? await ffSayCue(c) : c.k === "cut" ? await ffCut() : c.k === "fx" ? await ffFx(c) : await ffWait(c.ms || 500);
     if(!ok) return false;
@@ -22222,6 +22486,9 @@ function ffStart(cont, o){
   FF.pack = o.pack || null;                                                      // 1124 — 다른 장면 (pack)
   document.documentElement.classList.toggle("ffop-dark", !!(FF.pack && FF.pack.dark));   // 1125 — 배경 칠흑
   document.documentElement.classList.toggle("ffop-reveal", !!(FF.pack && FF.pack.reveal));   // 1125 — 마나 이터 본모습 (셋 · 마스터 혼자)
+  document.documentElement.classList.toggle("ffop-pack", !!FF.pack);
+  document.documentElement.classList.toggle("ffop-stage", !!(FF.pack && FF.pack.stage));   // 1209 사용자 — 여신 장면: 테두리 · 막대 · 진영 이름 없이 검은 무대 (CSS)
+  document.documentElement.classList.remove("ffop-god-in");              // 1209 사용자 — 6화 대본 전투는 위 순서 카드를 안 보인다 (CSS)
   if(FF.pack){ FF.names = Object.assign({}, FF.pack.names || {}); FF.acad = FF.pack.acad || {A: "", B: ""}; if(FF.pack.mon) try{ FF.pack.mon(); }catch(e){} }
   else {
   FF.names = {dp: freshName("darkpriest"), pal: freshName("paladin"), wiz: freshName("wizard"), ar: freshName("archer"), pr: freshName("priest")};
@@ -22231,6 +22498,8 @@ function ffStart(cont, o){
   ffJobOn();
   try{ if(!FF.pack && window.TCOM && TCOM.crowd) TCOM.crowd.ffop = TCOM.crowd.finale || .95; }catch(e){}
   FF.res = ffBuild();
+  if(FF.pack?.script.some(st => (st.c || st.end || []).some(c => c.v === "cg"))) memoryPreload();
+  FF.shDone = null; ffShieldOn();
   document.addEventListener("keydown", ffKey, true);
   document.documentElement.classList.add("ffop-on");                             // 전투 화면의 재생 · 배속 · 기록 단추를 숨긴다 (CSS)
   $("#modalRoot").addEventListener("click", ffTap);
@@ -22272,10 +22541,16 @@ function ffBattle(){
   FF.seen = 0;
   const K = FF.pack;
   openBattle(FF.res, K ? {titleA: K.teamA || "", titleB: K.teamB || "", field: K.field || "final", bgm: K.bgm || "festFinal", jingle: K.jingle !== false, victory: !!K.victory, defeat: !!K.defeat,
-      cheer: !!K.cheer, noSkip: true, head: K.head || "", doneLabel: K.done || FF_T.done}
+      cheer: !!K.cheer, intro: !K.stage, noSkip: true, head: K.head || "", doneLabel: K.done || FF_T.done}
     : {titleA: FF_T.teamA(), titleB: FF_T.teamB(), field: "final", bgm: "festFinal", jingle: true, victory: true, defeat: false, cheer: true,
     noSkip: true, tcom: "ffop", head: FF_T.head, doneLabel: FF_T.done}, () => ffDone(false));
   if(!(K && K.noSkip)) ffSkipBtn();
+  if(K && K.stage){                                                           // 1209 — 검은 화면에서 마스터 · 암흑 사제가 떠오른다 (전투판은 다시 그려지니 화면 위 검은 막을 걷는다)
+    document.getElementById("ffopCover")?.remove();
+    const cv = document.createElement("div"); cv.id = "ffopCover"; cv.className = "ffop-cover"; document.body.appendChild(cv);
+    const t0 = performance.now() + 500, T = 1900;                              // 전투 화면이 멈춤 중 CSS 전환을 세우므로 시간으로 직접 걷는다
+    const step = () => { if(!cv.isConnected) return; const k = Math.min(1, Math.max(0, (performance.now() - t0) / T)); cv.style.opacity = String(1 - k * k * (3 - 2 * k)); if(k < 1) setTimeout(step, 33); else cv.remove(); };
+    step(); }
 }
 function ffClose(){                                                             // 뒷이야기 끝 — 전투 화면의 '계속' 그대로 (재생 멈춤 · 중계 닫기 · 곡)
   const m = ffModal(), bd = m && m.querySelector("#bDone");
@@ -22297,11 +22572,12 @@ function ffSkip(){
 }
 function ffDone(skip){
   if(!FF.on) return;
+  memoryClose();
   const cont = FF.cont;
   FF.on = false; FF.dead = true; FF.adv = null; FF.res = null;
   clearTimeout(FF.typer); ffAmbStop();
   document.removeEventListener("keydown", ffKey, true);
-  document.documentElement.classList.remove("ffop-on", "ffop-dark", "ffop-reveal", "ffop-lure-red", "ffop-lure-blue");
+  document.documentElement.classList.remove("ffop-on", "ffop-pack", "ffop-stage", "ffop-god-in", "ffop-dark", "ffop-reveal", "ffop-lure-red", "ffop-lure-blue");
   $("#modalRoot").removeEventListener("click", ffTap);
   ["ffopTalk"].forEach(id => document.getElementById(id)?.remove()); document.querySelectorAll(".ffop-cut").forEach(e => e.remove());
   document.getElementById("ffopSkip")?.remove();
@@ -31731,10 +32007,10 @@ function mtNode(id){ return mtCfg().nodes[id] || {t: id === MT_START ? "start" :
 function mtType(id){ return MT_TYPES[mtNode(id).t] || MT_TYPES.empty; }
 function mtVal(id){ const n = mtNode(id), T = mtType(id); return n.v !== undefined ? n.v : T.val; }
 function mtName(id){ return mtNode(id).n || mtType(id).n; }
-function mtDesc(id){ return mtNode(id).d || mtType(id).d; }
+function mtDesc(id){ if(mtType(id) === MT_TYPES.scen && window.DPTS && typeof DPTS.scenDesc === "function") return DPTS.scenDesc(); return mtNode(id).d || mtType(id).d; }
 function mtNote(id){ return mtNode(id).d ? "" : mtType(id).dn || ""; }   // 1101 열다섯째 — 설명 괄호 글 (칸 정보에서 일단 숨김 · 편집기로 설명을 고친 칸은 없다)
 function mtFx(id){ const T = mtType(id); return T.fx ? T.fx(mtVal(id)) : ""; }
-function mtCostAt(id, lv){ if(id === MT_START) return 0; const n = mtNode(id); if(Array.isArray(n.costs) && n.costs.length) return Math.max(0, n.costs[Math.min(lv, n.costs.length - 1)] | 0); return Math.max(0, ((n.cost | 0) + (n.inc | 0) * lv)); }   // 1208 사용자 — 레벨마다 늘어나는 눈물: costs[레벨] (사용자 표) · 없으면 첫 레벨 cost · 레벨마다 +inc
+function mtCostAt(id, lv){ if(id === MT_START) return 0; if(mtType(id) === MT_TYPES.scen && window.DPTS && typeof DPTS.scenCost === "function") return DPTS.scenCost();   /* 1209 — 6화 칸 값 (DPTS) */ const n = mtNode(id); if(Array.isArray(n.costs) && n.costs.length) return Math.max(0, n.costs[Math.min(lv, n.costs.length - 1)] | 0); return Math.max(0, ((n.cost | 0) + (n.inc | 0) * lv)); }   // 1208 사용자 — 레벨마다 늘어나는 눈물: costs[레벨] (사용자 표) · 없으면 첫 레벨 cost · 레벨마다 +inc
 function mtCost(id){ return mtCostAt(id, mtLv(id)); }
 /* ── 1101 열셋째 — 잇기 규칙 (사용자 '노드 연결 방식 법칙을 추가하고싶어. 방향성과 여러 방향에서 받아야 해금되는 방식의 노드') ──
    · 한쪽 길 — 잇기 "a>b": a 가 최대 레벨이면 b 가 열린다 · b 로는 a 를 열 수 없다 (판에 화살표 · 양쪽 잇기 "a-b" 는 예전 그대로)
@@ -31811,7 +32087,7 @@ function mtUnlocked(id){                                                // 열�
   if(!mtCell(id) || mtType(id) === MT_TYPES.empty) return false;
   return mtIsOpen(id) || mtGot(id) >= mtNeed(id);
 }
-function mtCanFeed(id){ return id !== MT_START && mtUnlocked(id) && !mtIsFull(id); }   // 눈물을 넣을 수 있는가
+function mtCanFeed(id){ return id !== MT_START && mtUnlocked(id) && !mtIsFull(id) && !(mtType(id) === MT_TYPES.scen && window.DPTS && typeof DPTS.scenLock === "function" && DPTS.scenLock()); }   // 1209 — 6화 칸: 4년차 봄부터 (DPTS)   // 눈물을 넣을 수 있는가
 function mtCanOpen(id){ return !mtIsOpen(id) && mtCanFeed(id); }       // 처음 열 수 있는 칸 (판에서 숨쉬는 칸)
 function mtTears(){ return window.TRW ? TRW.tears() : Math.max(0, Math.floor(Number(S && S.items && S.items.tear) || 0)); }
 function mtStateOf(id){ return id === MT_START ? "start" : mtIsOpen(id) ? "open" : mtCanOpen(id) ? "can" : "lock"; }
@@ -31830,6 +32106,7 @@ function mtFeed(id){                                                    // 눈�
   }
   delete M.fill[id];
   const lv = M.lv[id] = mtLv(id) + 1, T = mtType(id), mx = mtMax(id), v = +mtVal(id) || 0;
+  if(T === MT_TYPES.scen && window.DPTS && typeof DPTS.scenOpen === "function") setTimeout(() => { try{ save(); }catch(e){} DPTS.scenOpen(); }, 400);   // 1209 — 6화를 연다 (어느 날)
   let note = T.key ? mtFx(id) : `${mtFx(id)} (지금 ${T.fx(v * lv)})`;
   if(T === MT_TYPES.mp){                                                // 마스터 포인트 — 레벨마다 바로 (30 상한 — 배분 + 남은 것)
     const room = typeof mpRoom === "function" ? mpRoom() : 30, give = Math.max(0, Math.min(v, room));
@@ -37067,11 +37344,26 @@ const GRAD_CRED_ROLES = [["Director", "Baramut"], ["Scenario", "Baramut"], ["Cha
 /* 1209 사용자 — 아이콘 제작자 (Character Concept Design 다음 · Kyrise 는 CC BY 4.0 이라 표기 필수) [이름, 팩, 쓰인 곳] */
 const GRAD_CRED_ICONS = [["Kyrise", "Kyrise's Free 16x16 RPG Icon Pack (CC BY 4.0)", "shop · inventory icons"],
   ["Atelier Pixerelia", "[VerArc Stash] Basic Skills and Buffs", "heart board"], ["jfranci_px", "Ability Icons", "status effect icons"]];
+/* 1209 사용자 — 진엔딩 스텝롤(mockups/ending-song/staffroll.html)에 넣은 크레딧을 졸업 스텝롤에도 (엔딩 테마 · 학원 칸은 빼고 — 첫 졸업생 구간)
+   곡 이름은 쓰이는 자리로 지은 것 [이름, 자리] · 글꼴은 게임에 든 것 전부 (라이선스 확인 없이 다 적는다 — 사용자) */
+const GRAD_CRED_MUSIC = [["A School for Heroes", "title"], ["The Demon King's Advance", "prologue"], ["A Small Blue Light", "prologue · the goddess"], ["My Father, the Hero", "prologue · father"],
+  ["Here They Come!", "first timetable"], ["One More Time", "story · rival"], ["Carried Alone", "story"], ["The Small Envelope", "story"],
+  ["Spring Lessons", "spring"], ["Summer Drills", "summer"], ["Leaves and Banners", "autumn"], ["Snow on the Training Ground", "winter"],
+  ["Friendly Sparring", "friendly match"], ["City Cup", "city tournament"], ["City Cup — Final Round", ""], ["Regional League", ""], ["Academy Festival", ""], ["Raise the Banner", "festival final"],
+  ["Old Training Grounds", ""], ["Forgotten Ruins", ""], ["Silent Belfry", ""], ["The Rift", ""], ["The Sleeping Tomb", "expeditions — field · battle · boss"],
+  ["Victory", ""], ["Champions", "festival win"], ["Not Yet", "defeat"], ["The Day We Call Your Names", "graduation"]];
+const GRAD_CRED_SOUND = [["Sound Effects", "ElevenLabs", "skills · battle · story"], ["Voice", "ElevenLabs", "tournament commentary · announcer"]];
+const GRAD_CRED_FONTS = [/*no-i18n*/"고운바탕 Gowun Batang", /*no-i18n*/"고운돋움 Gowun Dodum", /*no-i18n*/"나눔명조 Nanum Myeongjo", /*no-i18n*/"나눔손글씨 붓 · 펜", /*no-i18n*/"물마루 Mulmaru", /*no-i18n*/"갈무리 Galmuri", /*no-i18n*/"HS봄바람체 2.1", "Jacquard 12", "IBM Plex Sans KR · Mono"];
+const GRAD_CRED_TECH = [["Pixel Effects", "pixelfx", "patch-gg · MIT License"], ["Engine", "HTML5 · JavaScript · Electron", "PC build · MIT License"]];
 const GRAD_CRED_THANKS = [/*no-i18n*/"Tentarc", /*no-i18n*/"Kein", /*no-i18n*/"할랑", /*no-i18n*/"늑대야", /*no-i18n*/"와룡몬", /*no-i18n*/"에네빌", /*no-i18n*/"그리프", /*no-i18n*/"썩은초콜릿", /*no-i18n*/"키안시아", /*no-i18n*/"무래기", /*no-i18n*/"aple", /*no-i18n*/"수면마취제", /*no-i18n*/"모루", /*no-i18n*/"코로돈", /*no-i18n*/"MOMO", /*no-i18n*/"루일", /*no-i18n*/"팤씨", /*no-i18n*/"투네이션 2군 일동", /*no-i18n*/"Badbeans"];
 function gradCreditsHtml(){
   return `<div class="gr-cred">
     ${GRAD_CRED_ROLES.map(([r, n])=> `<div class="cr-blk"><div class="cr-role">${esc(r)}</div><div class="cr-name">${esc(n)}</div></div>`).join("")}
+    <div class="cr-blk"><div class="cr-role">Music</div>${GRAD_CRED_MUSIC.map(([n, w])=> `<div class="cr-name sm">${esc(n)}</div>${w ? `<div class="cr-note">${esc(w)}</div>` : ""}`).join("")}</div>
+    ${GRAD_CRED_SOUND.map(([r, n, w])=> `<div class="cr-blk"><div class="cr-role">${esc(r)}</div><div class="cr-name sm">${esc(n)}</div><div class="cr-note">${esc(w)}</div></div>`).join("")}
     <div class="cr-blk"><div class="cr-role">Icons</div>${GRAD_CRED_ICONS.map(([n, p, u])=> `<div class="cr-name sm">${esc(n)}</div><div class="cr-note">${esc(p)} → ${esc(u)}</div>`).join("")}</div>
+    <div class="cr-blk"><div class="cr-role">Fonts</div>${GRAD_CRED_FONTS.map(n=> `<div class="cr-name sm">${esc(n)}</div>`).join("")}</div>
+    ${GRAD_CRED_TECH.map(([r, n, w])=> `<div class="cr-blk"><div class="cr-role">${esc(r)}</div><div class="cr-name sm">${esc(n)}</div><div class="cr-note">${esc(w)}</div></div>`).join("")}
     <div class="cr-blk"><div class="cr-role">Special Thanks</div>${GRAD_CRED_THANKS.map(n=> `<div class="cr-name sm">${esc(n)}</div>`).join("")}</div>
     <div class="cr-blk cr-you"><div class="cr-name">and You</div><div class="cr-thx">플레이해 주셔서 감사합니다</div></div>
     <div class="cr-blk cr-last"><div class="cr-thx">용사들의 이야기는 계속됩니다.</div></div>
@@ -57900,7 +58192,7 @@ window.DPMEM = {after: dmAfter, preview: dmPreview, due: dmDue, lv: dmLv, anySee
        해 질 녘 연습장(장면) → 대면 전투(FFOP pack — 마스터 대 D · 마왕 곡) → D 신뢰로 결말
          A 0 ~ 6 — D 의 일격 · 마스터 쓰러짐 / B 7 ~ 8 — '죽이세요' · 마스터가 벤다 → 회귀 연출(거꾸로 감기는 소리 · '231년 봄') → 231년 봄 재시작 (tsLoop — 눈물 · 마스터 능력 · D 신뢰만 이어 간다)
          C 9 — 마스터가 검을 내린다 → 여신 전투(여신 곡 · 신뢰의 결정 · 마스터 쓰러짐) → 장면(팔라딘 방패 · 마법사 불길 · 회상 세 컷 · 모토) → 마지막 전투(셋 대 여신 · 결승곡) → '다음 날'
-       여신은 그림이 없어 빛 덩어리 도트(날개 빛)를 마물 그림으로 잠깐 등록한다 (mon_goddess · 장면 동안만)
+       여신 전투에서 미끼 빛이 본체로 바뀐다. 다음 전투에서는 본체로 시작한다 (mon_goddess).
    · 처음 보는 진짜 흐름에는 건너뛰기가 없다 · 미리 보기에만 · 자동화(navigator.webdriver)에서는 띄우지 않는다 — 시험은 window.__dptsForce = true */
 (() => {
 const TS_ID = "two-summers-v1";
@@ -57909,7 +58201,7 @@ const TS_CPS = 30 * TS_LK;
 const TS_QUIET = /[\s….‥]/;
 const TS_EPS = ["e1", "e2", "e3", "e4", "e5", "e6"];
 const TS_T = {skip: "건너뛰기", master: "마스터", first: "두 번의 여름 사이", think: "(생각)",
-  ep: {e1: "빈 줄", e2: "돌아오면", e3: "빛이 든 방", e4: "증언", e5: "두 번째 잔", e6: "마지막 한 사람"}, cap: {e1: "2년차 봄", e2: "2년차 여름", e3: "2년차 가을", e4: "2년차 겨울", e5: "3년차 봄", e6: "3년차 여름"}};
+  ep: {e1: "빈 줄", e2: "돌아오면", e3: "빛이 든 방", e4: "증언", e5: "두 번째 잔", e6: "마지막 한 사람"}, cap: {e1: "2년차 봄", e2: "2년차 여름", e3: "2년차 가을", e4: "2년차 겨울", e5: "3년차 봄", e6: "어느 날"}};   // 1209 사용자 — 6화는 연차를 빼고 '어느 날' (4년차 봄부터 하트 마지막 칸으로 연다)
 const TS_PERS = ["intro", "hot", "stone", "dilig", "tsun", "lively", "boast", "plain", "genius"];
 /* 원정 기록 — S.xpst.clues 의 원정지 → D 가 읽는 말 · 마스터의 반응 (대본 1화 표) */
 const TS_REC = {
@@ -58065,7 +58357,7 @@ const TS_E5 = [
   {id: "TS0512b", who: "D", face: "sad", t: "지금은…… 마스터가 저한테 그걸 물으시는 게 싫어요."},
   {id: "TS0513", who: "master", t: "겨울엔 저 의자에 앉아 있었잖아. 오늘은 끝까지 안 앉네."},
   {id: "TS0514", who: "master", t: "다음에는 끝까지 들을게. 너도 도중에 가 버리지 마."},
-  {id: "TS0515", who: "D", face: "default", t: "……여름이 되면, 이번엔 제가 장소를 정할게요. 그때 부르면 와 주실 거죠?"},
+  {id: "TS0515", who: "D", face: "default", t: "……다음엔, 이번엔 제가 장소를 정할게요. 그때 부르면 와 주실 거죠?"},
   {id: "TS0516", who: "master", t: "갈게. 어디든."}
 ];
 /* 6화 '마지막 한 사람' — 장면 조각 (전투 사이) · who goddess = 여신(초상 없이 이름표) · P W = 개교 팔라딘 · 마법사 */
@@ -58138,7 +58430,7 @@ const TS_E6X = [                                                                
   {id: "TS06X1", who: "eater", t: "안 돼…… 봄이, 내 봄이 끊겨……! 주문이 풀려 가……!!!"},
   {id: "TS06X2", who: "eater", t: "이놈들!"},
   {id: "TS06X3", who: "fx", wave: 1, snd: "op_rift", lit: ["P", "W", "D"], ms: 1100},
-  {id: "TS06X4", who: "all", t: "아악!"},
+  {id: "TS06X4", who: "all", faces: {P: "sad", W: "sad", D: "sad"}, t: "아악!"},   // 1209 사용자 — 셋 다 표정이 바뀌게
   {id: "TS06X5", who: "fx", leave: "P", lit: [], ms: 200},
   {id: "TS06X5b", who: "fx", leave: "W", ms: 200},
   {id: "TS06X5c", who: "fx", leave: "D", ms: 700},
@@ -58204,12 +58496,12 @@ const TS_E6W = [                                                                
 const TS_E6F = [                                                                  // C 끝 — 다음 날 · 여운
   {id: "TS0695", who: "fx", card: ["", "다음 날"], day: 1, bgm: "ts_morning", ms: 300},
   {id: "TS0695b", who: "D", think: 1, t: "……눈을 떴다. 창밖이 시끄럽다."},
-  {id: "TS0695c", who: "D", think: 1, t: "매미 소리. ……봄에는, 매미가 울지 않는데."},
+  {id: "TS0695c", who: "D", think: 1, t: "……그 봄의 아침이 아니다."},
   {id: "TS0695d", who: "D", face: "default", t: "……마스터. 일어나 계세요?"},
   {id: "TS0695e", who: "master", t: "일어났어. 일정표 보고 있었어."},
-  {id: "TS0696", who: "master", t: "일정표가 그대로야. 3년차 여름."},
+  {id: "TS0696", who: "master", t: "일정표가 그대로야. 어제 다음 날이야."},
   {id: "TS0697", who: "D", face: "default", t: "……돌아가지 않았네요. 오늘이, 그대로 내일이 됐어요."},
-  {id: "TS0697b", who: "D", face: "smile", t: "눈을 떴는데 봄이 아니었어요. 처음이에요, 이런 아침."},
+  {id: "TS0697b", who: "D", face: "smile", t: "눈을 떴는데 그 봄이 아니었어요. 처음이에요, 이런 아침."},
   {id: "TS0697c", who: "D", face: "sad", t: "이상해요. 무서워요. 내일 무슨 일이 일어날지, 하나도 모르겠어요."},
   {id: "TS0697d", who: "master", t: "원래 다들 그렇게 살아."},
   {id: "TS0697e", who: "D", face: "surprised", t: "……다들, 이렇게 무서운 걸 매일 하면서 살았어요?"},
@@ -58235,19 +58527,39 @@ const TS_E6F = [                                                                
   {id: "TS0699m", who: "master", t: "……기억하고 있었어."},
   {id: "TS0699n", who: "fx", lit: [], ms: 600},
   {id: "TS0699o", who: "D", think: 1, t: "봄은 다시 올 것이다."},
-  {id: "TS0699p", who: "D", think: 1, t: "여름 다음에, 가을 다음에, 겨울 다음에. 이번엔 순서대로."},
+  {id: "TS0699p", who: "D", think: 1, t: "다른 계절들을 하나씩 다 지나서. 이번엔 순서대로."},
   {id: "TS0699q", who: "D", think: 1, t: "……그게 이렇게 눈부신 일인 줄, 몰랐다."}
 ];
 /* 1125 — 6화 곡 자리 (BGM 큐시트: tools/tutorial-story/scenario-darkpriest-ep6-final-draft.md) · 새로 뽑을 곡이 들어오기 전엔 있는 곡으로 */
-const TS_BGM_STAND = {ts_dusk: "rq_alone", ts_eater: "ex_d4_boss", ts_eater_battle: "ex_d4_boss", ts_morning: "summer"};
+const TS_BGM_STAND = {ts_dusk: "rq_alone", ts_eater: "ex_d4_boss", ts_eater_battle: "ex_d4_boss", ts_morning: "rq_env"};   // 1209 — 다음 날 자리 곡: 계절 곡을 빼고 (연차 · 계절을 정하지 않는다)
 const TS_ALL = {e1: TS_E1, e2: TS_E2, e3: TS_E3, e4: TS_E4, e5: TS_E5, e6i: TS_E6I, e6r: TS_E6R, e6s: TS_E6S, e6x: TS_E6X, e6v: TS_E6V, e6w: TS_E6W, e6f: TS_E6F};
 /* 6화 전투 — FFOP pack (대본: c 대사 · a 행동 · end 끝 대사) · {D} 는 짤 때 이름으로 */
-const TS_GODDESS = {idle: "assets/ts_goddess/idle.png?v=219349ee", atk: "assets/ts_goddess/atk.png?v=86b62e20"};
-function tsMon(){                                                                // 여신 — 빛 덩어리 도트를 마물 그림으로 (장면 동안 · 다시 불러도 같다)
-  try{
-    if(typeof MON_IMG !== "undefined" && !MON_IMG.mon_goddess) MON_IMG.mon_goddess = {w: 192, h: 160, k: 1.3333, w0: 256, src: TS_GODDESS.idle, a: {w: 192, h: 160, s: 1.12, x: 0, y: -6, src: TS_GODDESS.atk}};
-    if(typeof JOBS !== "undefined" && !JOBS.mon_goddess){ const b = JOBS.mon_wraith || {}; JOBS.mon_goddess = Object.assign({}, b, {name: "여신", mon: true, desc: "", dpts: 1}); }
-  }catch(e){ tsErr(e); }
+const TS_LURE = {w: 96, h: 160, src: "assets/two-summers/goddess.png"};
+const TS_EATER = {w: 224, h: 192, src: "assets/two-summers/eater.png"};
+function tsMon(revealed){
+  const previousImage = MON_IMG.mon_goddess, previousJob = JOBS.mon_goddess;
+  MON_IMG.mon_goddess = revealed ? TS_EATER : TS_LURE;
+  JOBS.mon_goddess = {...JOBS.mon_wraith, name: revealed ? "마나 이터" : "여신", mon: true, encounter: false, desc: "", dpts: 1};
+  return () => {
+    if(previousImage) MON_IMG.mon_goddess = previousImage;
+    else delete MON_IMG.mon_goddess;
+    if(previousJob) JOBS.mon_goddess = previousJob;
+    else delete JOBS.mon_goddess;
+  };
+}
+function tsPrepareReveal(pack){
+  // 처음부터 본체를 디코드해 두고 빛이 사라지는 프레임에 바로 같은 img를 넣는다.
+  const body = new Image(TS_EATER.w, TS_EATER.h);
+  body.className = "monspr idle";
+  body.alt = "";
+  body.src = TS_EATER.src;
+  pack.revealReady = body.decode().catch(tsErr);
+  pack.onReveal = unit => {
+    MON_IMG.mon_goddess = TS_EATER;
+    JOBS.mon_goddess.name = "마나 이터";
+    unit?.querySelector(".sprwrap.mon")?.replaceChildren(body);
+  };
+  pack.drainOrigin = {x: 48 / TS_LURE.w, y: 118 / TS_LURE.h};
 }
 function tsB(d){ return {
   duel: [
@@ -58259,7 +58571,7 @@ function tsB(d){ return {
       {k: "talk", who: "master", t: "네가 부른 데로 왔어. 마저 듣겠다고 했잖아."},
       {k: "talk", who: "master", t: "그러니까 검은 여기 내려 둘게. 듣는 데는 필요 없으니까."}
     ]},
-    {a: "A0", sk: "sw_b", from: "sword", name: "검을 내린다", st: [["A0", "무장 해제", "d"]], shout: "……"},
+    {a: "A0", sk: "sw_b", from: "sword", name: "검을 내린다", st: [["A0", "무장 해제", "d"]], shout: "……", pass: 1},
     {c: [
       {k: "talk", who: "dp", f: "surprised", t: "……검 드시라고 했잖아요!"},
       {k: "talk", who: "dp", f: "sad", t: "왜 매번, 제가 바라는 대로는 안 해 주세요? 미워하게도, 이기게도 안 해 주고!"},
@@ -58276,6 +58588,23 @@ function tsB(d){ return {
     {a: "B0", sk: "dp_u", ult: true, hit: [["A0", 3200, "crit"]]},
     {end: [{k: "wait", ms: 1800}, {k: "talk", who: "dp", f: "surprised", t: "……마스터?"}, {k: "wait", ms: 1200}, {k: "talk", who: "dp", f: "sad", t: "……왜 안 막으셨어요."}, {k: "talk", who: "dp", f: "sad", t: "막았어야죠. 늘 그랬잖아요. 늘 저보다 한 발 빨랐잖아요……!"}, {k: "talk", who: "dp", f: "sad", t: "아버님이 오래 아프셨던 것도…… 제가 먹인 독 때문이에요."}, {k: "wait", ms: 1600}, {k: "talk", who: "dp", f: "sad", t: "……이제야 말했는데. 들을 사람이 없네요."}]}
   ],
+  mont: [{c: [   /* 1209 사용자 — 신뢰 분기점: 치지직 → 세피아로 지나가는 다른 봄들 (D 가 마스터를 · 마스터가 D 를 · 속죄) → 치지직 → 색이 돌아오고 마스터의 위화감 */
+    {k: "bgm", v: "_none"}, {k: "fx", v: "glitch"}, {k: "fx", v: "cg", shot: "a"},
+    {k: "talk", who: "dp", f: "surprised", t: "……마스터?"},
+    {k: "talk", who: "dp", f: "sad", t: "……왜 안 막으셨어요."},
+    {k: "talk", who: "dp", f: "sad", t: "……이제야 말했는데. 들을 사람이 없네요."},
+    {k: "fx", v: "glitch"}, {k: "fx", v: "cg", shot: "b"},
+    {k: "talk", who: "master", t: "그런 아버지를…… 너는……!"},
+    {k: "talk", who: "dp", f: "sad", t: "……이번엔, 마스터 손으로 끝나서 다행이에요."},
+    {k: "fx", v: "glitch"}, {k: "fx", v: "cg", shot: "c"},
+    {k: "talk", who: "dp", f: "sad", t: "이건 제 속죄예요……"},
+    {k: "fx", v: "cg-drop"}, {k: "fx", v: "glitch"}, {k: "fx", v: "cg-end"}, {k: "bgm", v: "opDemon"},
+    {k: "talk", who: "master", think: 1, t: "……방금, 뭐였지."},
+    {k: "talk", who: "master", think: 1, t: "이 노을. 이 거리. 저 지팡이 끝."},
+    {k: "talk", who: "master", think: 1, t: "나는 여기 서 본 적이 있다. ……한 번이 아니다."},
+    {k: "talk", who: "dp", f: "surprised", t: "……마스터?"},
+    {k: "talk", who: "master", t: "……아니야. 마저 말해. 이번엔 끝까지 들을게."}
+  ]}],
   conf: [{c: [
     {k: "talk", who: "dp", f: "sad", t: "……지팡이가 안 올라가요."},
     {k: "talk", who: "dp", f: "sad", t: "몇 번이나 했던 일인데. 눈 감고도 하던 일인데."},
@@ -58285,7 +58614,7 @@ function tsB(d){ return {
     {k: "wait", ms: 1600},
     {k: "talk", who: "dp", f: "sad", t: "아버님께 독을 먹였어요. 천천히, 오래 아프시도록."},
     {k: "talk", who: "dp", f: "sad", t: "마스터가 곁에서 지켜보시도록. 제가 그렇게 했어요."},
-    {k: "talk", who: "dp", f: "cold-empty", t: "찻잔에 한 방울씩. 그 차를 따르던 손으로, 지난봄엔 마스터 잔도 따랐고요."},
+    {k: "talk", who: "dp", f: "cold-empty", t: "찻잔에 한 방울씩. 그 차를 따르던 손으로, 지난번엔 마스터 잔도 따랐고요."},
     {k: "talk", who: "dp", f: "cold-empty", t: "이제 이유가 생겼죠? 검 드세요."}
   ]}],
   B: [
@@ -58299,22 +58628,24 @@ function tsB(d){ return {
       {k: "talk", who: "master", t: "그래도 너를 벨 수는 없어. 너는 내 학생이야."},
       {k: "talk", who: "dp", f: "surprised", t: "……제가 방금 뭐라고 했는지 들으셨어요?"},
       {k: "talk", who: "master", t: "들었어. 아버지가 얼마나 아팠는지도 내가 알아. 내가 옆에서 다 봤으니까."},
-      {k: "talk", who: "master", t: "그리고 이 년 넘게 네가 누구 옆에 서 있었는지도 알아."},
+      {k: "talk", who: "master", t: "그리고 그동안 내내 네가 누구 옆에 서 있었는지도 알아."},
       {k: "talk", who: "master", t: "애들이랑 그 대회 한 번 나가겠다고 여기서 몇 번을 다시 일어났잖아. 그걸 지켜본 것도 나야."},
       {k: "talk", who: "dp", f: "surprised", t: "그건 연기였어요! 전부, 마스터 등을 찌르려고……!"},
       {k: "talk", who: "master", t: "연기로 무릎이 그렇게까지 까지진 않아."},
       {k: "talk", who: "dp", f: "sad", t: "……웃기지도 않네요, 선배. ……아니, 마스터."},
       {k: "talk", who: "dp", f: "sad", t: "그렇게까지 이기고 싶었는데. 그렇게까지 미워하고 싶었는데. 이제 다 시시해졌어요."},
-      {k: "talk", who: "master", t: "시시해도 돼. 내일 연습은 나올 거지? 가을 대회 준비해야 하잖아."}
+      {k: "talk", who: "master", t: "시시해도 돼. 내일도 와. 차 끓여 놓을게."}
     ]},
-    {a: "A0", sk: "sw_b", from: "sword", name: "칼끝이 땅에 닿는다", st: [["B0", "무릎 꿇음", "d"]], shout: "……"},
-    {c: [{k: "talk", who: "dp", f: "sad", t: "……다리에 힘이 안 들어가요. 이상하네요. 진 것도 아닌데."}, {k: "talk", who: "dp", f: "sad", t: "……왜, 눈물이 나지."}, {k: "talk", who: "dp", f: "smile", t: "……나갈게요. 내일도."}]}
+    {a: "A0", sk: "sw_b", from: "sword", name: "칼끝이 땅에 닿는다", st: [["B0", "무릎 꿇음", "d"]], shout: "……", pass: 1},
+    {c: [{k: "talk", who: "dp", f: "sad", t: "……다리에 힘이 안 들어가요. 이상하네요. 진 것도 아닌데."}, {k: "talk", who: "dp", f: "sad", t: "……왜, 눈물이 나지."}, {k: "talk", who: "dp", f: "smile", t: "……올게요."}]}
   ],
   god: [
     {c: [
       {k: "bgm", v: "opGoddess"},
+      {k: "wait", ms: 2000},
       {k: "talk", who: "master", t: "……이 소리. 여신의 축복을 열 때랑 같아."},
-      {k: "talk", who: "dp", f: "surprised", t: "빛이…… 저쪽에 내려앉아요. 우리 편이 아니라."},
+      {k: "fx", v: "godin"},
+      {k: "talk", who: "dp", f: "surprised", t: "빛이…… 저쪽에 내려앉아요."},
       {k: "talk", who: "goddess", t: "선을 택한 이여."},
       {k: "talk", who: "dp", f: "cold-empty", t: "……저 빛, 알아요."},
       {k: "talk", who: "dp", f: "cold-empty", t: "그때는 붉었어요. 231년 겨울, 아무도 없는 연습장에서. 힘이 필요하냐고 묻던 빛."},
@@ -58324,7 +58655,6 @@ function tsB(d){ return {
       {k: "talk", who: "goddess", t: "당신 아버지를 죽인 자. 당신을 몇 번이고 죽인 자."},
       {k: "talk", who: "master", t: "……몇 번이고?"},
       {k: "talk", who: "goddess", t: "기억하지 못하죠. 그래서 당신은 늘 깨끗했어요. 아무것도 남지 않는, 깨끗한 그릇."},
-      {k: "talk", who: "dp", f: "surprised", t: "그만해!"},
       {k: "fx", v: "red"},
       {k: "talk", who: "voice", t: "……힘이 필요한가?"},
       {k: "talk", who: "dp", f: "sad", t: "……그 목소리로 말하지 마."},
@@ -58339,7 +58669,7 @@ function tsB(d){ return {
       {k: "talk", who: "master", t: "아니. 그건 처음부터 애들 거였어."},
       {k: "talk", who: "master", t: "넌 그걸 받아서, 포장만 바꿔서 나한테 건넸을 뿐이야."},
       {k: "talk", who: "goddess", t: "……용사여. 마왕을 처단하세요."},
-      {k: "talk", who: "master", t: "내 눈앞에 누가 있는지 알아. 내 영웅이었고 용사였던 아버지는 절대 그런 결말을 원하지 않아!"},
+      {k: "talk", who: "master", t: "내 눈앞에 누가 있는지 알아. 아버지는 그런 걸 바라지 않았어."},
       {k: "talk", who: "master", t: "이 아이는 내 학생이고…… 내 학생은 내가 지킨다!"}
     ]},
     {a: "A0", sk: "pr_1", from: "priest", name: "여신의 눈물 → 신뢰의 결정", heal: [["A1", 1800]], shout: "……!"},
@@ -58358,7 +58688,7 @@ function tsB(d){ return {
       {k: "talk", who: "goddess", brk: 1, shake: 1, t: "추악해추악해추악해추악해추악해추악해추악해추악해추악해추악해추악해추악해추악해추악해추악해추악해추악해추악해추악해추악해추악해추악해추악해"},
       {k: "talk", who: "goddess", t: "겨우 추악한 모습을 감출 수 있을 만큼 모았는데…… 네 이놈……!"}
     ]},
-    {a: "B0", sk: "pa_u", name: "심판의 빛", ult: true, hit: [["A0", 3600, "crit"]]},
+    {a: "B0", sk: "pa_b", name: "심판의 빛", ult: true, hit: [["A0", 3600, "crit"]]},
     {end: [
       {k: "wait", ms: 1200},
       {k: "talk", who: "master", t: "커헉……!"},
@@ -58399,7 +58729,7 @@ function tsB(d){ return {
   last: o => [
     {a: "B0", sk: "pr_u", name: "거두는 빛", hit: [["A0", 380]]},
     {c: [{k: "talk", who: "goddess", t: "쓰러져! 쓰러지라고!"}]},
-    {a: "B0", sk: "pa_u", name: "심판의 빛", ult: true, hit: [["A0", 420, "crit"]]},
+    {a: "B0", sk: "pa_b", name: "심판의 빛", ult: true, hit: [["A0", 420, "crit"]]},
     {c: [{k: "talk", who: "goddess", t: "……왜 안 쓰러지는 거야?"}, {k: "talk", who: "master", think: 1, t: "몸으로 안 되면 정신으로. 정신으로 안 되면 의지로."}, {k: "talk", who: "master", think: 1, t: "──쌓아 온 건, 전부 쓴다."}]},
     {hero: ["A0"]}
   ].concat(o.pa_2 ? [{a: "A0", sk: "pa_2", from: "paladin", heal: [["A0", 900]], shout: "비켜라, ‘치유의 빛’!"}, {c: [{k: "talk", who: "goddess", t: "잔재주를!"}]}] : [])
@@ -58552,6 +58882,9 @@ function tsSrc(job, f){
   if(f && f !== "default" && set && set[f]) return set[f];
   const K = window.RKST && RKST.face, k2 = K && K[job];                           // 10 블록에 없는 표정(cold-empty 등)은 09 블록 표
   if(f && f !== "default" && k2 && k2[f]) return k2[f];
+  if(f && f !== "default"){   /* 1209 사용자 '디렉팅한 표정을 제대로 안 쓴다' — 09 · 10 블록 표에 없는 표정(마법사 안경 · 졸린 고양이 등)은 게임의 다른 표정 표에서 */
+    for(const T of [window.SHVS && SHVS.face, window.SMST && SMST.face, typeof FST_FACE !== "undefined" ? FST_FACE : null]){ const x = T && T[job]; if(x && x[f]) return x[f]; }   // 08b · 13 블록 표 (window 로 내놓은 것)
+  }
   return (typeof FACE_IMG !== "undefined" && FACE_IMG[job]) || (set && set.smile) || "";
 }
 function tsFace(k, f){
@@ -58655,6 +58988,7 @@ function tsDue5(){
 function tsWiz(){ const c = S && S.rvst && S.rvst.cast, L = (S.students || []).concat(S.graduates || []), w = c && L.find(s => s && (s.id === c.wizard || s.sid === c.wizard)); return w ? {id: w.id || w.sid, name: w.name || w.raw, job: "wizard", pers: w.pers || "plain", uniq: w.uniq || null} : {id: null, name: "", job: "wizard", pers: "plain"}; }
 function tsEnd6(tr){ return tr >= 9 ? "C" : tr >= 7 ? "B" : "A"; }
 function tsDue6(){
+  return null;   // 1209 사용자 — 6화는 저절로 뜨지 않는다 (하트 마지막 칸 '시나리오 해금'으로 연다 — tsScenOpen)
   if(!S || (S.year | 0) !== 3 || S.phase !== "summer" || (S.week | 0) < 1) return null;
   const X = tsS(); if(!X || X.seen.e6 || !X.seen.e5) return null;
   const d = tsD(); if(!d) return null;
@@ -58673,7 +59007,7 @@ function tsFight(F, kind, then){
     units = [{uid: "A0", side: "A", job: "master", key: "master", row: "front", lv: 34, hp: 3200, pers: "stone", ult: ""},
              {uid: "B0", side: "B", job: "darkpriest", key: "dp", row: "front", lv: 30, hp: 2600, pers: d.pers || "genius", ult: ""}];
     const end = tsEnd6(F.tr | 0);
-    script = B.duel.concat(F.ins ? B.ins : []).concat(end === "A" ? B.A : B.conf.concat(end === "B" ? B.B : B.C));
+    script = B.duel.concat(F.ins ? B.ins : []).concat(B.mont, B.conf, B.C);   // 1209 — 회귀 없음 · 늘 C (A · B 는 몽타주로만)
     win = "";                                                                     // 대면 — 누가 이겼다고 적지 않는다 (기록 끝 줄 "—")
   } else if(kind === "god"){
     units = [{uid: "A0", side: "A", job: "master", key: "master", row: "front", lv: 34, hp: 3200, pers: "stone", ult: ""},
@@ -58686,7 +59020,7 @@ function tsFight(F, kind, then){
              {uid: "A2", side: "A", job: "darkpriest", key: "dp", row: "back", lv: 32, hp: 2400, pers: d.pers || "genius", ult: ""},
              {uid: "B0", side: "B", job: "mon_goddess", key: "goddess", row: "front", lv: 60, hp: 5200, pers: "stone", ult: ""}];
     script = []; B.fin.forEach(st => { if(st.sig) script = script.concat(F.ins ? B.sigIns : B.sig); else script.push(st); });
-    bgm = TS_BGM_STAND.ts_eater_battle; win = "A"; victory = true;
+    bgm = TS_BGM_STAND.ts_eater_battle; win = "A"; victory = false;   // 1209 사용자 — 셋 대 마나 이터는 승리가 아니다 (VICTORY · 승리 곡 없이 넘어간다)
   }
   if(kind === "last"){                                                            // 1125 — 마스터 혼자 대 마나 이터 · 프롤로그(231 결승) 곡
     const pool = (S && Array.isArray(S.skillPool) ? S.skillPool : []).map(e => e && e.skillId).filter(Boolean), has = k => F.preview && window.__dptsAllSkills ? true : pool.indexOf(k) >= 0;
@@ -58697,10 +59031,18 @@ function tsFight(F, kind, then){
   }
   units[0].hp = units[0].hp;
   const pack = {units, script: fix(script), names: nm, jobs: {dp: "darkpriest", pal: "paladin", wiz: "wizard"}, teamA: kind === "fin" ? "개교 셋" : "마스터", teamB: kind === "duel" ? dn0 : kind === "god" ? "여신" : "마나 이터",
-    winner: win, endLine: "—", head: TS_T.ep.e6, field, bgm, victory, defeat: false, jingle: kind !== "duel", plate: TS_T.master, noSkip: !F.preview, mon: tsMon, caps: [], dark, icons,
-    reveal: kind === "fin" || kind === "last"};
+    winner: win, endLine: "—", head: TS_T.ep.e6, field, bgm, victory, defeat: false, jingle: kind !== "duel" && kind !== "god" && kind !== "fin", plate: TS_T.master, noSkip: !F.preview, caps: [], dark, icons,
+    reveal: kind === "fin" || kind === "last", stage: kind === "god"};   // 1209 사용자 — 여신 장면은 특별 연출 (검은 무대 · 막대 없음)
+  let restoreMon;
+  if(kind !== "duel") pack.mon = () => { restoreMon = tsMon(pack.reveal); };
+  if(kind === "god") tsPrepareReveal(pack);
   R.live = true;
-  const ok = FFOP.start(() => { R.live = true; try{ const mr = document.getElementById("modalRoot"); if(mr) mr.replaceChildren(); modalLockSync(); }catch(e){} then(); }, {pack});   // pack 끝 — 남은 검은 막을 치운다
+  const ok = FFOP.start(() => {
+    restoreMon?.();
+    R.live = true;
+    try{ const mr = document.getElementById("modalRoot"); if(mr) mr.replaceChildren(); modalLockSync(); }catch(e){}
+    then();
+  }, {pack});
   if(!ok){ R.live = false; then(); }
 }
 /* 6화 A · B — 231년 봄으로 회귀 (대본 'A·B 공통'): 학원의 첫 봄부터 새로 · 이어 가는 것은
@@ -58753,10 +59095,9 @@ function tsLoop(end, F){
 function tsGo6(F, again, from){                                                 // from — 목업 · 시험: C 흐름 중간부터 (god · fin · x · last · v · w · f)
   R.live = true;
   const end = tsEnd6(F.tr | 0);
-  const gone = () => { try{ if(JOBS.mon_goddess && JOBS.mon_goddess.dpts){ delete JOBS.mon_goddess; delete MON_IMG.mon_goddess; } }catch(e){} };   // 장면 동안만 등록한 여신을 치운다
-  const fin = how => { gone();
+  const fin = how => {
     if(!F.preview){ const X = tsS(); if(X){ X.seen.e6 = how; X.gv.e6 = {cast: F.cast, tr: F.tr, ins: F.ins, y: F.y}; try{ save(); }catch(e){} } } R.live = false; try{ again && again(); }catch(e){ tsErr(e); } };
-  const loop = how => { gone(); R.live = false;                                 // A · B — 실제 회귀 (미리 보기 · 다시 보기는 연출까지만 — 세이브를 건드리지 않는다)
+  const loop = how => { R.live = false;                                         // A · B — 실제 회귀 (미리 보기 · 다시 보기는 연출까지만 — 세이브를 건드리지 않는다)
     if(F.preview){ try{ again && again(); }catch(e){ tsErr(e); } return; }
     let ok = false; try{ ok = tsLoop(how, F); }catch(e){ tsErr(e); }
     if(!ok){ const X = tsS(); if(X){ X.seen.e6 = how; try{ save(); }catch(e){} } try{ again && again(); }catch(e){ tsErr(e); } } };
@@ -58764,7 +59105,6 @@ function tsGo6(F, again, from){                                                 
     ({god: () => tsFight(F, "god", () => tsSeg("e6s", F, ["", ""], () => tsFight(F, "fin", Y))), fin: () => tsFight(F, "fin", Y), x: Y, last: X, v: L, w: V, f: W}[from] || Y)(); return; }
   tsSeg("e6i", F, null, () => {
     tsFight(F, "duel", () => {
-      if(end !== "C"){ tsSeg("e6r", F, ["", ""], () => loop(end)); return; }      // A · B — 회귀 연출 → 231년 봄 재시작 (tsLoop)
       tsFight(F, "god", () => tsSeg("e6s", F, ["", ""], () => tsFight(F, "fin", () => tsSeg("e6x", F, ["", ""], () => tsFight(F, "last",
         () => tsSeg("e6v", F, ["", ""], () => tsSeg("e6w", F, ["", ""], () => tsSeg("e6f", F, ["", ""], () => fin("C")))))))));   // 1125 — 반격 · 마스터 혼자 · 아버지 · 다시 연습장 · 다음 날
     });
@@ -58863,7 +59203,7 @@ async function tsRun(i){
     tsRun(i + 1); return;
   }
   if(c.vo) tsLit([]);                                                             // 1125 — 목소리만 (눈을 감은 마스터)
-  else if(c.who === "all") tsLit(["P", "W", "D"]);
+  else if(c.who === "all"){ if(c.faces) for(const k in c.faces) if(tsBust(k)) tsFace(k, c.faces[k]); tsLit(["P", "W", "D"]); }   // 1209 — 함께 외칠 때 사람마다 표정 (faces)
   else if(c.who === "voice" || c.who === "father" || c.who === "eater") tsLit([]);
   else if(c.who === "P" && !tsStu("P").bust) tsLit([]);
   else if(c.who === "D" || c.who === "N" || c.who === "P" || c.who === "W"){ const e = tsBust(c.who); if(e && e.hidden) tsEnter(c.who); if(c.face) tsFace(c.who, c.face); tsLit([c.who]); }
@@ -58926,14 +59266,40 @@ function tsPreview(ep, opt){
   if(R.on || R.live) return false;
   const d = tsD(); if(!d && !(opt && opt.cast)) return false;
   const o = Object.assign(tsFrom(ep || "e1"), opt || {}, {preview: true});
-  if(o.ep === "e6"){ tsGo6(o, () => { try{ render(); }catch(e){} }); return true; }
+  if(o.ep === "e6"){ tsGo6(o, () => { try{ render(); }catch(e){} }, o.from); return true; }   // from — 목업 · 시험: 중간 장면부터
   tsGo(o, () => { try{ render(); }catch(e){} });
   return true;
 }
 function tsReplayList(){ const X = S && S.dpts; if(!X) return []; const items = TS_EPS.filter(k => X.seen[k] && X.gv[k]).map(k => ({k, t: TS_T.ep[k]})); return items.length ? [{n: TS_T.first, items}] : []; }
 function tsReplay(ep){ const X = S && S.dpts, G = X && X.gv && X.gv[ep]; if(!G) return false; return tsPreview(ep, {cast: G.cast, rec: G.rec, recs: G.recs, tr: G.tr, gt: G.gt, sum: G.sum, ins: G.ins}); }
 function tsAnySeen(){ const X = S && S.dpts; return !!(X && TS_EPS.some(k => X.seen[k])); }
-window.DPTS = {bgmStand: TS_BGM_STAND, after: tsAfter, preview: tsPreview, replay: tsReplay, replayList: tsReplayList, anySeen: tsAnySeen, due1: tsDue1, due2: tsDue2, due3: tsDue3, due4: tsDue4, due5: tsDue5, due6: tsDue6, end6: tsEnd6, go6: tsGo6, loop: tsLoop, due: tsDue, rec: tsRec, state: R, all: TS_ALL, pr: TS_PR, recs: TS_REC, T: TS_T, s: tsS};
+/* 1209 사용자 — 6화를 하트 마지막 칸(시나리오 해금 · scen)으로: 4년차 봄부터 · 5화를 봤고 6화를 아직 · 값(눈물) = 15 − 유적 단서 수 − 암흑 사제 신뢰(졸업 때 · 재학이면 지금) · 최소 1
+   열면 '어느 날' 6화 C 흐름 (MTREE 칸 고리가 부른다 — scenCost · scenLock · scenDesc · scenOpen) */
+function tsD6(){                                                                   // 재학이면 학생 · 졸업했으면 졸업 기록 (sid · 신뢰는 졸업 때 값)
+  const d = tsD(); if(d) return {snap: tsSnap(d), tr: tsTr(d)};
+  const g = (S && S.graduates || []).find(r => r && r.uniq === "dp1"); if(!g) return null;
+  return {snap: {id: g.sid, name: g.name, job: "darkpriest", pers: "genius", uniq: "dp1"}, tr: g.trust | 0};
+}
+function tsScenCost(){ const D = tsD6(), h = ((S && S.xpst && S.xpst.clues) || []).length; return Math.max(1, 15 - h - (D ? D.tr : 0)); }
+function tsScenWhy(){
+  const X = tsS();
+  if(!S || (S.year | 0) < 4) return "4년차 봄부터 열 수 있다.";
+  if(!X || !X.seen.e5) return "\u2018두 번째 잔\u2019을 본 뒤에 열 수 있다.";
+  if(X.seen.e6) return "";
+  if(!tsD6()) return "그 아이의 기록이 없다.";
+  return "";
+}
+function tsScenLock(){ return !!tsScenWhy(); }
+function tsScenDesc(){ const w = tsScenWhy(), h = ((S && S.xpst && S.xpst.clues) || []).length, D = tsD6();
+  return `두 번의 여름 사이 \u2014 \u2018마지막 한 사람\u2019. 값: 15 − 유적 단서 ${h} − ${D && D.snap ? D.snap.name : "그 아이"}의 신뢰 ${D ? D.tr : 0}` + (w ? ` (${w})` : ""); }
+function tsScenOpen(){
+  const D = tsD6(); if(!D) return false;
+  const F = {ep: "e6", cast: {D: D.snap, P: Object.assign(tsPal(), {bust: 1}), W: Object.assign(tsWiz(), {bust: 1})}, tr: 9, ins: tsIns(), y: S.year | 0};
+  try{ if(typeof closeModal === "function") closeModal(); }catch(e){}
+  tsGo6(F, () => { try{ render(); }catch(e){} });
+  return true;
+}
+window.DPTS = {scenCost: tsScenCost, scenLock: tsScenLock, scenDesc: tsScenDesc, scenOpen: tsScenOpen, scenName: () => TS_T.ep.e6, bgmStand: TS_BGM_STAND, after: tsAfter, preview: tsPreview, replay: tsReplay, replayList: tsReplayList, anySeen: tsAnySeen, due1: tsDue1, due2: tsDue2, due3: tsDue3, due4: tsDue4, due5: tsDue5, due6: tsDue6, end6: tsEnd6, go6: tsGo6, loop: tsLoop, due: tsDue, rec: tsRec, state: R, all: TS_ALL, pr: TS_PR, recs: TS_REC, T: TS_T, s: tsS};
 })();
 /* DPTS_END */
 /* WKGR_START — 경과 보고 골드 · 이번 주 성장 (1120 목업 · apply_wkgr.py · mockups/weekly-growth)
@@ -66875,8 +67241,8 @@ function opDrops(){
     pr_1: {hold: true, holdSnd: true, flash: () => 0, build(c){ c.T.forEach((el, i) => { c.list.push({sheet: "prbloom", el, delay: i * .06, ground: two(), place: P.feet(1)}); if(two()) c.list.push({sheet: "prbloomf", el, delay: i * .06, place: P.feet(1)}); }); at(c.list, c.held, BLOOM); }},
     pr_2: {hold: true, holdSnd: true, flash: () => 0, build(c){ c.T.forEach((el, i) => { c.list.push({sheet: "prbless", el, delay: i * .06, ground: two(), place: P.feet(1)}); if(two()) c.list.push({sheet: "prblessf", el, delay: i * .06, place: P.feet(1)}); }); at(c.list, c.held, LAND); }},
     pr_u: {hold: true, holdSnd: true, flash: () => -1, build(c){
-      c.list.push({sheet: "prdawn", el: c.stage, ground: true, delay: .15, only: c.T, place: P.group(c.stage, c.side, c.side, "pr_u", true), snd: "prDawn"});
-      if(two()) c.list.push({sheet: "prdawnf", el: c.stage, delay: .15, only: c.T, place: P.group(c.stage, c.side, c.side, "pr_u", true)});   // 바닥 고리 앞 절반 · 별은 유닛 위
+      c.list.push({sheet: "prdawn", el: c.stage, ground: true, delay: .15, only: c.T, place: P.group(c.stage, ((c.T[0] && c.T[0].dataset.uid) || c.side)[0] === c.foe ? c.foe : c.side, c.side, "pr_u", true), snd: "prDawn"});
+      if(two()) c.list.push({sheet: "prdawnf", el: c.stage, delay: .15, only: c.T, place: P.group(c.stage, ((c.T[0] && c.T[0].dataset.uid) || c.side)[0] === c.foe ? c.foe : c.side, c.side, "pr_u", true)});   // 바닥 고리 앞 절반 · 별은 유닛 위
       c.list.push({tint: "dawn", el: c.stage, ground: true, delay: 0, until: OFF + .45, env: lt => .45 * sm(.1, .55, lt) * (1 - sm(END, OFF + .4, lt))});   // 새벽빛 바닥 필터 — 서리 결계 정도(0.45)
       c.list.push({chill: c.T, color: DAWN, delay: 0, until: OFF + .45, env: lt => DAWN.max * sm(.1, .8, lt) * (1 - sm(OFF, OFF + .4, lt))});
       E.multiHit(c.list, c.T, c.caster, c.held, c.rate, PR_T, {heal: true, w: [16, 16, 16, 16, 36]}); }}   // 마지막 기도가 크다
@@ -72697,6 +73063,7 @@ window.NSF_LINE={"s":"assets/window/s.png?v=c40c3e11","n":16,"w":196,"h":11,"dur
 window.NSF_LIVE={"panel":"assets/window/panel.png?v=b3c374e6","pw":48,"ph":32,"wave":"assets/window/wave.png?v=dbc05d0b","wn":8,"ww":24,"wh":14,"wdur":0.8};
 
 const LV_FACE = Object.assign({"jobs": {"paladin": {"scale": 0.98, "x": 0.5, "y": 4.5}, "sword": {"scale": 1, "x": -3.5, "y": 0.5}, "monk": {"scale": 1.06, "x": -4, "y": 0.5}, "archer": {"scale": 1.04, "x": -2, "y": 5.5}, "rogue": {"scale": 1.07, "x": -1.5, "y": -2}, "priest": {"scale": 1.02, "x": 0, "y": 4}, "timemage": {"scale": 1.2, "x": -0.5, "y": 2.5}, "wizard": {"scale": 1.09, "x": 0.5, "y": 0.5}, "druid": {"scale": 1.01, "x": 2, "y": 4.5}, "forcemage": {"scale": 1.32, "x": -3, "y": 5.5}, "enchanter": {"scale": 1.03, "x": -3.5, "y": 5}, "darkpriest": {"scale": 1.04, "x": 0, "y": 7.5}, "bard": {"scale": 0.94, "x": -3, "y": 2.5}, "spellsword": {"scale": 1.14, "x": -3.5, "y": 1.5}, "gunner": {"scale": 1.06, "x": 2, "y": 4.5}, "ninja": {"scale": 1.1, "x": -6, "y": -4.5}}, "def": {"scale": 1.04, "x": 0.0, "y": 2.0}, "eye": {"paladin": "assets/eye_cut/paladin.png?v=40583de4", "sword": "assets/eye_cut/sword.png?v=baaf8c81", "monk": "assets/eye_cut/monk.png?v=324dea6b", "druid": "assets/eye_cut/druid.png?v=a24e4fde", "archer": "assets/eye_cut/archer.png?v=4aa39a05", "rogue": "assets/eye_cut/rogue.png?v=155f68a5", "wizard": "assets/eye_cut/wizard.png?v=ba8a82d4", "forcemage": "assets/eye_cut/forcemage.png?v=b58b786c", "spellsword": "assets/eye_cut/spellsword.png?v=5a15b62f", "gunner": "assets/eye_cut/gunner.png?v=238bbf60", "ninja": "assets/eye_cut/ninja.png?v=2c66d8f6", "priest": "assets/eye_cut/priest.png?v=1958f314", "darkpriest": "assets/eye_cut/darkpriest.png?v=eabfbb99", "timemage": "assets/eye_cut/timemage.png?v=75c66fef", "enchanter": "assets/eye_cut/enchanter.png?v=47121333", "bard": "assets/eye_cut/bard.png?v=53ccbeb7"}}, {img: FACE_IMG});
+if(window.LV_MASTER_ART){ LV_FACE.img = Object.assign({}, LV_FACE.img, {master: LV_MASTER_ART.face}); LV_FACE.eye = Object.assign({}, LV_FACE.eye, {master: LV_MASTER_ART.eye}); }   /* 1209 사용자 — 순서 카드 · 눈매 컷인의 마스터 얼굴 (게임 — 모든 전투) */
 var lvOrderSfx = k => { try{ if(typeof SFX === 'undefined' || typeof sfxPlay !== 'function') return; const at = n => n + '.ogg'; if(!SFX.nsfSlam){ Object.assign(SFX, {nsfSlam: {f: 'fs_glint.ogg', v: .9}, nsfEncore: {f: at('order_encore'), v: .9}, nsfShift: {f: at('order_shift'), v: .8}, nsfTurn: {f: at('order_turn'), v: .8}}); try{ ['nsfSlam', 'nsfEncore', 'nsfShift', 'nsfTurn'].forEach(q => sfxLoad(SFX[q].f)); }catch(e){} } sfxPlay({turn: 'nsfTurn', slam: 'nsfSlam', encore: 'nsfEncore', shift: 'nsfShift'}[k] || 'nsfTurn'); }catch(e){} };   /* 1208 — 순서 카드 소리 (리뉴얼판 nsfSfx 와 같은 파일) */
 setTimeout(() => { try{ lvOrderSfx.__pre || (SFX && !SFX.nsfSlam && (lvOrderSfx.__pre = 1)); }catch(e){} }, 0);
 /* 순서 카드 (1208 — 리뉴얼판 측면 전투의 순서 카드를 레버 목업으로 · mockups/newspriteandfield/build_game.py nsfOrderFrame 을 옮김)
