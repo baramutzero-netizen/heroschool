@@ -9859,7 +9859,7 @@ function shopUnlocked(){ return !!(S && S.shopUnlock); }
 /* 이 단계에서 열리는 시설·물품 (표에서 그대로 읽는다) */
 function expandUnlocks(lv){
   return Object.keys(FACILITIES).filter(k=> FACILITIES[k].ex === lv).map(k=> FACILITIES[k].n)
-    .concat(Object.keys(ITEMS).filter(k=> ITEMS[k].ex === lv).map(k=> ITEMS[k].n));
+    .concat(Object.keys(ITEMS).filter(k=> ITEMS[k].ex === lv && !ITEMS[k].pending).map(k=> ITEMS[k].n));
 }
 /* 잠겨 있으면 그 이유를, 아니면 null */
 function facLock(k){
@@ -9927,7 +9927,7 @@ const ITEMS = {
             price:20000, ex:0, secret:true, needFac:"portal"},
   /* 유물 합성기 — 차원 포탈을 설치해야 보인다. 장착하지 않은 S급 유물 둘을 하나로 합친다 */
   synth:   {n:"유물 합성기", d:"S급 유물 합성 기능 해금",
-            price:10000, ex:0, secret:true, needFac:"portal"}
+            price:10000, ex:0, secret:true, needFac:"portal", pending:true}   // 1210 — 숨김 (사용자 '유물 합성기 관련 숨김처리') · 도구 탭에 안 나오고(itemOrder) 합성 단추도 없다(synthOn) — 되돌리려면 pending 만 뺀다
 };
 /* 진형 강화의 서로 열리는 자리 — 화면 안내용 */
 function formPlusText(){
@@ -11349,8 +11349,8 @@ let DMG_K = 1.8, DEF_K = 290;
    주는 피해 +30% · 받는 피해 +20% (곱해서 ×1.56 — 직접 피해 · 지속 피해) · 회복 +30% · 보호막 +30% (스킬 · 필살기 · 패시브 · 지속 회복 · 부활 체력).
    흡혈 · 흡수 회복 · 저주 회복 · '가른 만큼' 보호막처럼 준 피해의 몇 % 인 것은 피해를 따라 커진다 (따로 곱하지 않는다). 마왕의 마지막 일격(고정 99999)은 그대로 */
 const BAL_DEAL = 1.3, BAL_TAKE = 1.2, BAL_HEAL = 1.3, BAL_SHIELD = 1.3;
-/* 필살 게이지 (1015) — 행동할 때 · 맞을 때 오르는 양 (× 필살 게이지 능력치 · 몽크 연공). 예전 17 · 7 */
-const ULT_ACT = 26.5, ULT_HIT = 12.5;
+/* 필살 게이지 (1015) — 행동할 때 · 맞을 때 오르는 양 (× 필살 게이지 능력치 · 몽크 연공). 예전 17 · 7 → 26.5 · 12.5 (1015) → 20 · 8 (1210) */
+const ULT_ACT = 20, ULT_HIT = 8;   // 1210 사용자 '기본 수치를 좀 낮출까 20/8정도로?' (예전 26.5 · 12.5) · 잭팟 연속 행동도 행동 몫을 받는다 — 한 번마다 반으로 (레버 블록 · lever_engine.py)
 /* 장기전 (1015) — 양쪽 행동 수(차례 + 필살기 발동)가 이 수를 넘으면 행동 하나마다 직접 피해 +2.5% (최대 +160% · ×2.6). 예전 60 (61번째 행동부터) */
 const FATIGUE_AT = 30;
 /* 원정 지구력 게이지 (1017 · 유물의 법칙 4단계) — 양쪽 합쳐 STAM_PER 번 행동할 때마다 줄고(expedDrain), 바닥나면 탈진 — 원정대 공격력 · 속도 −STAM_EX */
@@ -11750,7 +11750,10 @@ function runBattle(teamA, teamB, opt){
     if(lvD && lvD.bonus) for(const [bq, bn] of lvD.bonus.entries()){ if(!u.alive || !aliveOf(foes).length) break; const s2 = SKL.find(s=> s.id === bn.sk); if(!s2) continue;   /* 레버 — 연속 행동 (잭팟) */
       push(`<b>${epiH(u.name)}</b> — 연속 행동! <b>${s2.name}</b>`,"good",u.uid); frames[frames.length - 1].lvc = [bq + 1, lvD.bonus.length];
       let m2 = bn.gold === 2 ? LV_GOLD2 : bn.gold ? LV_GOLD1 : 1; if(!bn.gold && !lvRoll(u, s2, foes, allies)){ m2 *= .5; push(`<b>${epiH(u.name)}</b>의 ${s2.name} — 저항 · 효과 50%`,"",u.uid); }
-      u._lvMul = m2; resolve(u, s2, foes, allies, false); }
+      u._lvMul = m2; const fB = frames.length; resolve(u, s2, foes, allies, false);
+      if(u.alive){ const w0 = u.ult, bb2 = (u.pas && u.pas.ultBasic && s2.kind === "basic") ? 1 + u.pas.ultBasic : 1;   /* 1210 — 연속 행동도 행동 몫 필살 게이지 · 한 번마다 반으로 (첫째 50% · 둘째 25%) */
+        u.ult = clamp(u.ult + ULT_ACT * eff(u, "ultGain") * bb2 * Math.pow(.5, bq + 1), 0, 100);
+        const ad = u.ult - w0, kb = all.indexOf(u); if(ad > 0 && kb >= 0) for(let q = fB + 1; q < frames.length; q++){ const s = frames[q].units[kb]; if(s) s.ult = clamp(s.ult + ad, 0, 100); } } }
     delete u._lvMul;   // 1015 — 외침 줄에 ④ ~ ⑦
     if(chosen !== basic) mirGain(u);
     /* 앙코르 — 같은 기본기·스킬을 한 번 더 (필살기 제외) */
@@ -15978,7 +15981,7 @@ function relicDiffText(oldR, newR){
    · 무작위 후보 하나를 고정할 수 있다 (합성 가격 2배) — 고정한 능력치는 값 그대로 옮겨 온다
    · S+ — 네 옵션 값이 모두 2배 */
 const SYNTH_COST = 10000, SYNTH_LOCK_MUL = 2, SYNTH_AVG_MUL = 1.1, SYNTH_PLUS_P = .05, SYNTH_PLUS_MUL = 2;
-function synthOn(){ return !!(S.items && S.items.synth); }
+function synthOn(){ return !ITEMS.synth.pending && !!(S.items && S.items.synth); }   // 1210 — 합성기를 숨긴 동안(ITEMS.synth.pending)은 이미 산 세이브도 합성 단추가 없다
 function affDef(k){ return RELIC_AFFIX.find(x=> x.k===k) || null; }
 function relicSRange(k){ const a = affDef(k), m = 1.4*RELIC_POWER; return a ? [a.v[0]*m, a.v[1]*m] : [0,0]; }
 function affRound(k, v){ const a = affDef(k); return (a && a.int) ? Math.max(1, Math.round(v)) : Math.round(v*1000)/1000; }
@@ -25554,7 +25557,7 @@ const SEASON_MIN   = 4;                    // 시즌이 열리기 위한 최소 
    시즌 문서는 명단만 얼릴 뿐, 전투는 각자의 브라우저가 같은 시드로 다시 돌려서 맞춘다.
    그러니 전투 계산이 한 줄이라도 달라지면 같은 시즌인데 순위표가 갈린다.
    전투에 닿는 수치를 고칠 때마다 이 번호를 올린다. 번호가 어긋난 시즌은 정산하지 않는다. */
-const RULES_VER = 10;   // 10 (1019): 진형 값 고침(쐐기 · 학익 · 언월 · 일자 — FORMS) · 진형 상성 ±30% (쐐기 → 일자 → 언월 → 학익 → 쐐기 — FORM_AFF) · 집중 · 엄호 (대회 편성 — 한 명을 고르는 공격에서 2명분 · TGT_W) · 9 (1015): 전투 배율 — 주는 피해 · 회복 · 보호막 +30% · 받는 피해 +20% · 필살 게이지 행동 26.5 · 피격 12.5 (예전 17 · 7) · 장기전 31번째 행동부터 (예전 61) · 8 (1015): 정신력 시험 — 의식 저하 선 아래에서 맞으면 기절 · 영웅의 기상 · 없음을 한 번에 굴린다 (학생만 · 기절은 새 정신력 계수 · 기상 5 ~ 20% · 한 전투에 한 번 · 기상 4종은 전투 끝까지 공격 · 방어 · 명중+치명 · 속도) · 7 (1008): 스킬 수치를 등급 · 레벨 표로 (등급 6단계 D·C·B·A·S·EX — 효과량 · 출현 확률 · 지속 시간, 적 · 마왕도 같은 표) · 6 (1003): 부활하면 쓰러질 때의 행동 · 필살 게이지에서 다시 시작 (전에는 행동 0), 행동 중에 쓰러지면 그 행동의 필살 게이지는 오르지 않는다 · 5 (1002):소드맨 철벽 자세 방어 +30% · 공격 +15% (전 42 · 21), 대지 가르기 방어 붕괴 없앰, 전수받은 기술도 지금 수치로 · 4 (0929):여러 명을 치는 스킬의 시전 판정이 맞는 적 전체의 평균 저항으로 · 3 (0924): 리그 정보 보정을 보는 사람이 아니라 각 팀의 등록값(mi)으로 · 유닛을 시드 밖에서 세운다
+const RULES_VER = 11;   // 11 (1210): 필살 게이지 행동 20 · 맞음 8 (예전 26.5 · 12.5 — ULT_ACT · ULT_HIT) · 잭팟 연속 행동도 행동 몫(한 번마다 반으로) · 10 (1019): 진형 값 고침(쐐기 · 학익 · 언월 · 일자 — FORMS) · 진형 상성 ±30% (쐐기 → 일자 → 언월 → 학익 → 쐐기 — FORM_AFF) · 집중 · 엄호 (대회 편성 — 한 명을 고르는 공격에서 2명분 · TGT_W) · 9 (1015): 전투 배율 — 주는 피해 · 회복 · 보호막 +30% · 받는 피해 +20% · 필살 게이지 행동 26.5 · 피격 12.5 (예전 17 · 7) · 장기전 31번째 행동부터 (예전 61) · 8 (1015): 정신력 시험 — 의식 저하 선 아래에서 맞으면 기절 · 영웅의 기상 · 없음을 한 번에 굴린다 (학생만 · 기절은 새 정신력 계수 · 기상 5 ~ 20% · 한 전투에 한 번 · 기상 4종은 전투 끝까지 공격 · 방어 · 명중+치명 · 속도) · 7 (1008): 스킬 수치를 등급 · 레벨 표로 (등급 6단계 D·C·B·A·S·EX — 효과량 · 출현 확률 · 지속 시간, 적 · 마왕도 같은 표) · 6 (1003): 부활하면 쓰러질 때의 행동 · 필살 게이지에서 다시 시작 (전에는 행동 0), 행동 중에 쓰러지면 그 행동의 필살 게이지는 오르지 않는다 · 5 (1002):소드맨 철벽 자세 방어 +30% · 공격 +15% (전 42 · 21), 대지 가르기 방어 붕괴 없앰, 전수받은 기술도 지금 수치로 · 4 (0929):여러 명을 치는 스킬의 시전 판정이 맞는 적 전체의 평균 저항으로 · 3 (0924): 리그 정보 보정을 보는 사람이 아니라 각 팀의 등록값(mi)으로 · 유닛을 시드 밖에서 세운다
 /* 시즌 번호와 시작 시각은 시계에서 바로 뽑는다 —
    그래야 서로 상의하지 않아도 모두가 같은 번호, 같은 시작 시각을 말하게 된다. */
 /* ── 서버 시계 ──
