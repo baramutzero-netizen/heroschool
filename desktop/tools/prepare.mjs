@@ -11,6 +11,9 @@
 //   app/heroschool.html 의 DEMO_END 를 채운다 — 게임이 그 주차를 마치면 끝 화면을 띄우고 주 · 계절을 더 넘기지 못한다 (itch 체험판과 같은 장치 ·
 //   game.html demoOver · demoEndShow · endPhase · tools/itch/build_itch.py). 빌드 번호 뒤에 -demo (설정 화면 · 의견 보내기에 찍힌다).
 //   끝 화면 글(DEMO_TEXT)이 끝 주차와 맞는지 본다. --demo 없이 돌리면 원래 heroschool.html 로 되돌린다 (크기가 달라 다시 복사된다)
+// · app/THIRD-PARTY-NOTICES.txt — 사용 허락 글 모음 (1210 · 사용자 '1번부터 차근차근' 4번: PC 판 MIT 고지). electron-builder 가 exe 옆에 둔다 (package.json win.extraFiles)
+//   pixelfx(MIT · assets/skill-fx/pfx/pixelfx-LICENSE.txt) · Electron(MIT · node_modules/electron/LICENSE) · app/ 에 들어간 LICENSE · OFL 글 모두(글꼴 등) — 전문
+//   Chromium 과 그 밖의 구성 요소는 electron-builder 가 exe 옆에 두는 LICENSES.chromium.html
 import fs from "node:fs";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
@@ -85,8 +88,22 @@ for(const [r, src] of want){
   fs.mkdirSync(path.dirname(dst), {recursive: true});
   fs.copyFileSync(src, dst); fs.utimesSync(dst, s.atime, s.mtime); copied++;
 }
+const NOTICE = "THIRD-PARTY-NOTICES.txt";
+{ const bar = "=".repeat(78), body = f => fs.readFileSync(f, "utf8").replace(/\r\n/g, "\n").trim();
+  const elec = path.join(DESK, "node_modules", "electron", "LICENSE");
+  const parts = [["pixelfx — pixel art effects (https://github.com/patch-gg/pixelfx) · MIT License", path.join(REPO, "assets/skill-fx/pfx/pixelfx-LICENSE.txt")],
+                 ["Electron (https://www.electronjs.org) · MIT License", elec],
+                 ...[...want.keys()].filter(r => LICENSE.test(path.basename(r)) && !/pixelfx-LICENSE/.test(r)).sort().map(r => [r, want.get(r)])];
+  const miss = parts.filter(([, f]) => !fs.existsSync(f)).map(([n]) => n);
+  if(miss.length){ console.error("사용 허락 글이 없다 — " + miss.join(" · ")); process.exit(1); }
+  const txt = ["용사 학원 키우기 (Hero School) — Third-party notices", "",
+    "This game includes the third-party software and fonts listed below. Their licenses follow in full.",
+    "Chromium and the other components bundled with Electron are listed in LICENSES.chromium.html in this folder.", "",
+    ...parts.flatMap(([n, f]) => [bar, n, bar, "", body(f), ""])].join("\n").replace(/\n/g, "\r\n");   // 메모장에서도 줄이 바뀌게 CRLF
+  const dst = path.join(OUT, NOTICE);
+  if(!fs.existsSync(dst) || fs.readFileSync(dst, "utf8") !== txt) fs.writeFileSync(dst, txt); }
 let removed = 0;
-for(const f of walk(OUT)){ const r = path.relative(OUT, f).split(path.sep).join("/"); if(!want.has(r)){ fs.unlinkSync(f); removed++; } }
+for(const f of walk(OUT)){ const r = path.relative(OUT, f).split(path.sep).join("/"); if(!want.has(r) && r !== NOTICE){ fs.unlinkSync(f); removed++; } }
 let demoNote = "";
 if(DEMO){                                                                      // 체험판 — app/heroschool.html 만 고쳐 쓴다 (저장소의 heroschool.html 은 그대로)
   const once = (s, re, to, what) => { const n = (s.match(new RegExp(re.source, "g")) || []).length;

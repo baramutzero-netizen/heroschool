@@ -32,7 +32,7 @@
       "target": [{"target": "dir", "arch": ["x64"]}],
       "icon": "build/icon.png",
       "artifactName": "HeroSchool-${version}-win-${arch}.${ext}",
-      "extraFiles": [{"from": "launcher/HeroSchool.exe", "to": "HeroSchool.exe"}]
+      "extraFiles": [{"from": "launcher/HeroSchool.exe", "to": "HeroSchool.exe"}, {"from": "app/THIRD-PARTY-NOTICES.txt", "to": "THIRD-PARTY-NOTICES.txt"}]
     }
   }
 }

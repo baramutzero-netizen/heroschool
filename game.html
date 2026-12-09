@@ -1206,15 +1206,6 @@ html.modal-open body{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 @media (max-width:640px){ .rswap{grid-template-columns:1fr;gap:4px} .rswap-arrow{padding:0;line-height:1} .rswap-arrow span{transform:rotate(90deg)} }
 .opt{border:1px solid var(--line-soft);border-radius:3px;padding:10px 12px;background:var(--bg);text-align:left;width:100%}
 /* 새 시나리오 — 난이도 고르기 (0930) */
-.nsdiff{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
-@media(max-width:560px){.nsdiff{grid-template-columns:1fr}}
-.nsdiff .nsd{cursor:pointer}
-.nsdiff .nsd.on{border-color:var(--brass)!important;background:var(--brass)!important;color:#fff8ea!important}
-.nsdiff .nsd.on .od{color:#f6e6c8!important}
-.nsdiff .nsd .od{font-size:11.5px;margin-top:3px}
-.nsdiff .nsd .nsdebt{margin-top:6px}   /* 시작 빚 (1011) */
-.nsdiff .nsd .nsdebt b{color:var(--bad);font-weight:700}
-.nsdiff .nsd.on .nsdebt b{color:#fff8ea}
 /* 엔트리 팀 카드 — 누르는 곳이라는 게 보이게 (0930) */
 .etm-hint{font-size:12px;color:var(--muted);margin:2px 0 8px}
 .etm-card:not(:disabled){cursor:pointer}
@@ -2553,6 +2544,79 @@ html.ffop-pack.ffop-reveal #modalRoot [data-mon="mon_goddess"] img.monspr{
   @keyframes tsLureFlicker{0%,100%{--ts-lure-alpha:.41}28%,62%{--ts-lure-alpha:.34}42%{--ts-lure-alpha:.47}51%,82%{--ts-lure-alpha:.38}75%{--ts-lure-alpha:.50}}
 }
 /* DPTS_CSS_END */
+/* COMM_CSS_START — 커뮤니티 링크 (1210 · apply_comm.py) ─ 시작 화면 · 시작 화면 설정 · 게임 설정 · 체험판 끝 */
+.hs-comm{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hs-comm a{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border:1px solid currentColor;border-radius:4px;color:inherit;text-decoration:none;font:inherit;font-size:12px;line-height:1.6;opacity:.8;cursor:pointer;transition:opacity .2s}
+.hs-comm a:hover,.hs-comm a:focus-visible{opacity:1}
+.hs-comm i{width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.hs-comm .hs-ic-discord{--ic:url(assets/social/discord-white.svg)}
+.hs-comm .hs-ic-x{--ic:url(assets/social/x-logo.svg);width:13px;height:13px}
+.hs-comm-ic a{padding:0;width:30px;height:30px;justify-content:center;border-radius:6px}
+.hs-comm-ic a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.title-menu .hs-comm{margin-top:4px;color:#998675}
+.title-settings .hs-comm{padding:8px 0;color:#5d4938}
+.title-settings .hs-comm-note{font-size:12px;line-height:2;color:#8b7a6a;margin:4px 0 0}
+.demo-end .hs-comm{margin:0 0 14px}
+.hs-wish{text-decoration:none!important}
+/* COMM_CSS_END */
+/* SROLL_CSS_START — 진엔딩 스텝롤 (1210 · apply_sroll.py · 목업 mockups/ending-song/staffroll.html 의 CSS 를 .sroll 아래로) */
+.sroll{position:fixed;inset:0;z-index:960;background:#120d0a;color:#efe3cf;font-family:"Gowun Batang","Nanum Myeongjo",Batang,serif;overflow:hidden;opacity:0;transition:opacity 1.6s ease;cursor:default;user-select:none;-webkit-user-select:none}
+.sroll.on{opacity:1}.sroll.out{opacity:0;transition:opacity 1.2s ease}
+.sroll.done{cursor:pointer}
+.sroll .sr-stage{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#2a1d14 0%,#120d0a 75%)}
+.sroll .sr-cg,.sroll .sr-cr{position:absolute;opacity:0;will-change:opacity,transform;display:flex;align-items:center;justify-content:center}
+.sroll .sr-cg{inset:7% 35% 9% 3%}.sroll .sr-cg.R{inset:7% 3% 9% 35%}.sroll .sr-cg.C{inset:7% 12% 9% 12%}
+.sroll .sr-cg img{max-width:100%;max-height:100%;display:block;box-shadow:0 0 0 1px #6b4a2f,0 10px 40px #000a;filter:sepia(.12) contrast(1.02)}
+.sroll .sr-cg.sepia img{filter:sepia(.9) contrast(.95) brightness(.93) saturate(.75)}
+.sroll .sr-cr{top:6%;bottom:8%;right:2%;width:31%;flex-direction:column;text-align:center}.sroll .sr-cr.L{right:auto;left:2%}
+.sroll .sr-role{color:#c9a46a;font-size:13px;letter-spacing:.1em;margin:0 0 8px;font-family:"Malgun Gothic",sans-serif}
+.sroll .sr-nm{font-size:23px;font-weight:700;line-height:1.4}.sroll .sr-nm.sm{font-size:17px;font-weight:400;line-height:1.65}
+.sroll .sr-note{font-size:11.5px;color:#a08a70;margin:-1px 0 8px;font-family:"Malgun Gothic",sans-serif;line-height:1.45}
+.sroll .sr-gy{margin-top:12px;color:#c9a46a}
+.sroll .sr-blk + .sr-blk{margin-top:28px}
+.sroll .sr-title{font-size:32px;font-weight:700;letter-spacing:.04em}.sroll .sr-sub{font-size:14px;color:#b59a7a;margin-top:6px}
+.sroll .sr-cols{columns:2;column-gap:18px}
+.sroll .sr-mem{position:relative;width:92%;background:#f3ead8;color:#3a281c;padding:12px 12px 14px;box-shadow:0 10px 30px #000c,0 0 0 1px #c9b08a;transform:rotate(var(--rot,-2deg))}
+.sroll .sr-ph{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;box-shadow:0 0 0 1px #0005}
+.sroll .sr-draw{width:100%;aspect-ratio:16/9;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(ellipse at 50% 75%,#e6d5b4,#cdb68d);box-shadow:inset 0 0 0 1px #9c825d;overflow:hidden}
+.sroll .sr-draw img{width:calc(136% / var(--n,1));margin:0 calc(-20% / var(--n,1));max-width:62%;max-height:92%;height:auto;object-fit:contain;object-position:50% 100%;image-rendering:pixelated;filter:drop-shadow(0 2px 0 #0003)}
+.sroll .sr-when{font-family:"Malgun Gothic",sans-serif;font-size:11px;letter-spacing:.08em;color:#8a6b4b;margin-top:10px}
+.sroll .sr-what{font-size:20px;font-weight:700;margin-top:2px}
+.sroll .sr-who{font-size:13.5px;color:#5c4433;margin-top:4px}
+.sroll .sr-res{width:100%;aspect-ratio:16/9;display:grid;grid-template-columns:40% 1fr;gap:6px;padding:8px;background:radial-gradient(ellipse at 30% 80%,#e6d5b4,#cdb68d);box-shadow:inset 0 0 0 1px #9c825d;overflow:hidden}
+.sroll .sr-res .fc{display:flex;align-items:flex-end;justify-content:center;position:relative}
+.sroll .sr-res .fc img{width:calc(150% / var(--n,1));margin:0 calc(-25% / var(--n,1));max-width:80%;height:auto;image-rendering:pixelated}
+.sroll .sr-res .fc b{position:absolute;top:2px;left:0;right:0;font:700 12px "Malgun Gothic",sans-serif;letter-spacing:.2em;color:#8a5a1c}
+.sroll .sr-res .rd{display:flex;flex-direction:column;justify-content:center;gap:3px;font:11.5px "Malgun Gothic",sans-serif;color:#4a3526;text-align:left}
+.sroll .sr-res .rd div{display:grid;grid-template-columns:34px 1fr 30px;gap:4px;border-bottom:1px dashed #a58a6455;padding-bottom:2px}
+.sroll .sr-res .rd div.fin{color:#7a3d12;font-weight:700;border-bottom-color:#7a3d1288}
+.sroll .sr-res .rd span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sroll .sr-res .rd i{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.sroll .sr-rline{font:11.5px "Malgun Gothic",sans-serif;color:#5c4433;margin-top:7px;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.sroll .sr-rline img{width:22px;height:22px;image-rendering:pixelated}
+.sroll .sr-certs{width:100%;aspect-ratio:16/9;position:relative;background:#cdb68d;box-shadow:inset 0 0 0 1px #9c825d;overflow:hidden}
+.sroll .sr-cert{position:absolute;top:9%;width:31%;height:82%;background:#fbf5e6;border:1px solid #b89a6c;box-shadow:0 3px 8px #0004,inset 0 0 0 4px #fbf5e6,inset 0 0 0 5px #c9a46a;padding:7px 6px;text-align:center;font-family:"Malgun Gothic",sans-serif;color:#3a281c}
+.sroll .sr-cert .ct{font:700 10px "Gowun Batang",serif;letter-spacing:.3em;color:#8a5a1c}
+.sroll .sr-cert img{height:25%;image-rendering:pixelated;margin-top:2px}
+.sroll .sr-cert .cn{font:700 13px "Gowun Batang",serif;margin-top:0}
+.sroll .sr-cert .cj{font-size:9.5px;color:#7a6250;line-height:1.3}.sroll .sr-cert .cj div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sroll .sr-cert .st{position:absolute;right:6px;bottom:5px;width:20px;height:20px;border-radius:50%;border:2px solid #b0322a;color:#b0322a;font:700 8px/16px serif;transform:rotate(-12deg)}
+.sroll .sr-tag{position:absolute;top:-9px;right:12px;font:10px "Malgun Gothic",sans-serif;background:#7a5a2c;color:#f3ead8;padding:2px 7px;border-radius:9px;letter-spacing:.05em}
+.sroll .sr-end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#120d0a;opacity:0;pointer-events:none;text-align:center}
+.sroll .sr-end > img{height:52vh;margin-bottom:18px;filter:sepia(.25) brightness(.95)}
+.sroll .sr-end .sr-nm{font-size:34px}.sroll .sr-end .sr-sub{font-size:16px;margin-top:12px}
+.sroll .sr-end .sr-cont{margin-top:28px;color:#efe3cf;font-size:19px}
+.sroll .sr-soc{display:flex;gap:16px;margin-top:22px;opacity:0;transition:opacity 1.2s;pointer-events:none}.sroll.soc .sr-soc{opacity:.75;pointer-events:auto}
+.sroll .sr-soc a{display:grid;place-items:center;width:34px;height:34px;border:1px solid #efe3cf44;border-radius:7px;cursor:pointer}.sroll .sr-soc a:hover{border-color:#efe3cfaa}
+.sroll .sr-soc img{width:17px;height:17px;object-fit:contain}
+.sroll .sr-wish{margin-top:14px;opacity:0;transition:opacity 1.2s;pointer-events:none}.sroll.soc .sr-wish{opacity:1;pointer-events:auto}
+.sroll .sr-wbtn{display:inline-block;padding:7px 16px;border:1px solid #efe3cf88;border-radius:6px;color:#efe3cf;text-decoration:none;font-size:14px;background:#efe3cf14}.sroll .sr-wbtn:hover{background:#efe3cf2a;border-color:#efe3cf}
+.sroll .sr-go{margin-top:18px;font-size:13px;color:#b59a7a;opacity:0;transition:opacity 1s}.sroll.done .sr-go{opacity:.8;animation:srGo 1.6s ease-in-out infinite}
+@keyframes srGo{0%,100%{opacity:.35}50%{opacity:.9}}
+.sroll .sr-skip{position:absolute;right:14px;bottom:12px;font:12px "Malgun Gothic",sans-serif;background:#2c2119cc;color:#f0e2cc;border:1px solid #5a4330;border-radius:6px;padding:5px 12px;cursor:pointer;opacity:.55;transition:opacity .2s}
+.sroll .sr-skip:hover{opacity:1}
+@media (prefers-reduced-motion: reduce){.sroll.done .sr-go{animation:none}}
+/* SROLL_CSS_END */
 /* WKGR_CSS_START — 경과 보고 골드 칸 · 이번 주 성장 창 (1120 목업 · apply_wkgr.py · wkgr_block.js) */
 #modalRoot .panel-h.wk-head{display:flex;align-items:center;gap:14px}
 #modalRoot .panel-h.wk-head>.hint{margin-left:auto}
@@ -8573,7 +8637,6 @@ function genMonsterOne(dg, key, lv, kMul){
     ment:{team:M, aggr:M, calm:M, will:M, stam:M, genius:M, pot:55}
   };
   autoSkMod(st, lv);
-  diffFoe(st);                                          // 난이도 — 레벨 · 멘탈리티 가산
   const k = (dg.monK || 1) * (kMul||1);
   st.mul = {hp:k*MON_HP_MUL*(dg.monHp||1), atk:Math.pow(k,.7)*MON_ATK_MUL, def:Math.pow(k,.5), spd:Math.pow(k,.12)};   // monHp — 원정지별 체력만 (1015 연습장 .75)
   return st;
@@ -8754,25 +8817,12 @@ function teamRows(t){
 }
 function teamBattleOpt(t){ return {formA: t.form, plusA: formPlusOn(), rowsA: teamRows(t)}; }
 /* 상대 팀 — 진형을 붙이고 전투 옵션으로 변환. plus 면 다섯 자리 강화 진형을 쓴다 */
-/* ── 난이도 (0930) — 새 시나리오에서 고른다. 설명(d)은 뭉뚱그려 보여 주고 실제 값은 gold · lv · ment. 자금 획득 배율 · NPC 상대(대회 · 친선전 · 원정 마물)의 레벨 · 멘탈리티 가산.
-   졸업생 리그(다른 학원의 기록)와 마왕은 건드리지 않는다.
-   debt — 시작 빚 (1011 · 보통 3만에서 한 단계마다 1만씩 · 고르는 칸에 보인다 · 새 시나리오가 S.debt0 에 적어 둔다 — debtStart) */
-const DIFFS = {
-  normal:   {n:"보통",       gold:1,  lv:0, ment:0,  debt:30000, d:"기본 난이도"},
-  hard:     {n:"어려움",     gold:.8, lv:1, ment:5,  debt:40000, d:"자금 획득량 감소 · 전투 난이도 증가"},
-  nightmare:{n:"악몽",      gold:.6, lv:2, ment:10, debt:50000, d:"자금 획득량 대폭 감소 · 전투 난이도 대폭 증가"}
-};
-function diffOf(){ return DIFFS[(typeof S!=="undefined" && S && S.diff)] || DIFFS.normal; }
-function diffFoe(st){
-  const D = diffOf();
-  if(!st || st._dif || (!D.lv && !D.ment)) return st;
-  st._dif = 1;
-  if(D.lv){ st.level = Math.max(1, (st.level|0) + D.lv); if(!/^g/.test(String(st.id||""))) autoSkMod(st, st.level); }   // 졸업생으로 세운 보스는 기록된 스킬 그대로
-  if(D.ment && st.ment) MENTAL.forEach(m=>{ if(m.k!=="pot") st.ment[m.k] = clamp((st.ment[m.k]||0) + D.ment, 5, 130); });
-  return st;
-}
-function assignFoeForm(arr, fk, plus, noDiff){
-  if(!noDiff) arr.forEach(diffFoe);                  // NPC 상대 — 난이도 가산 (리그는 noDiff)
+/* ── 난이도 (0930 → 1210 보통 하나만) — 사용자 1210 '보통 난이도 하나만 있는 방식으로 다시 돌아가는게 좋을듯'.
+   고르는 칸 · 어려움 · 악몽 · 적 레벨 · 멘탈리티 가산(diffFoe)을 뺐다. 예전 세이브의 S.diff(hard · nightmare)는 읽지 않는다 — 모두 보통 값.
+   표는 시작 빚(debt)과 자금 배율(gold — 1) 자리로만 남긴다 (addGold · 예금 이자 · 길드 의뢰 보수가 diffOf().gold 를 곱한다 · apply_rqst.py 가 이 이름을 본다) */
+const DIFFS = {normal: {n:"보통", gold:1, debt:30000, d:"기본 난이도"}};
+function diffOf(){ return DIFFS.normal; }
+function assignFoeForm(arr, fk, plus){   // 넷째 인자(예전 noDiff — 난이도 가산 끄기)는 1210 에 난이도를 빼며 쓰지 않는다
   fk = (fk && FORMS[fk]) ? fk : pick(FORM_KEYS);
   const F = formData(fk, !!plus);
   arr.form = fk; arr.plus = !!plus;
@@ -23555,7 +23605,6 @@ function viewHome(o){   // o.desk — 마스터 노트 책상의 학원 정보 �
         <div class="kv" title="${esc(fameTitle(S.fame).d)}"><span class="k">학원 유명도</span><span class="v" style="color:var(--brass)">${fameTitle(S.fame).n}</span></div>
         <div class="kv"><span class="k">다음 유명도</span><span class="v num">${fameNext(S.fame)? `${fameNext(S.fame).n}까지 ${fmt(fameNext(S.fame).min-S.fame)}` : "최고 단계"}</span></div>
         <div class="kv" title="유명도가 한 등급 오를 때마다 겨울 스카우트 시도가 1회 늘어난다"><span class="k">겨울 스카우트 시도</span><span class="v num">${scoutTriesMax()}회</span></div>
-        <div class="kv" title="${esc(diffOf().d)}"><span class="k">난이도</span><span class="v">${diffOf().n}</span></div>
         <div class="btnrow" style="margin-top:12px">
           <button class="btn sm" id="btnRename">학원 이름 변경</button>
           <button class="btn sm" id="btnNew">새 학원 시작</button>
@@ -24943,7 +24992,7 @@ function pingRecord(){
     v: BUILD, last: {".sv":"timestamp"}, first: +pingLS(PING_FIRST_KEY) || Date.now(),
     runs: +pingLS(PING_RUNS_KEY) || 1, playMin: +pingLS(PING_T_KEY) || 0,
     mobile: !!(window.matchMedia && matchMedia("(max-width:640px)").matches),
-    run: leagueId(), acad: String(koData(S.acadName)||"").slice(0,24), diff: S.diff || "normal",
+    run: leagueId(), acad: String(koData(S.acadName)||"").slice(0,24), diff: "normal",
     year: S.year|0, phase: S.phase, week: (S.week|0) + 1, when: /*no-i18n*/`${S.year}년차 ${PING_PH[S.phase] || S.phase} ${Math.min((S.week|0)+1, P.weeks||99)}주`,
     fame: Math.round(S.fame||0), tier: S.tier|0, gold: Math.round(S.gold||0), debt: Math.round(typeof debtOf==="function" ? debtOf() : (S.debt||0)),
     students: (S.students||[]).length, grads: (S.graduates||[]).length, lvMax,
@@ -27703,7 +27752,7 @@ function facUpkeep(k){
   return 0;
 }
 function upkeepTotal(){ return Object.keys(FACILITIES).reduce((a,k)=> a + facUpkeep(k), 0); }
-/* 빚 (0926) — 학원이 물려받은 빚. 처음 빚은 난이도마다 다르다 (1011 — 보통 3만 · 어려움 4만 · 악몽 5만 · DIFFS.debt → S.debt0).
+/* 빚 (0926) — 학원이 물려받은 빚. 처음 빚은 3만 (1011 에는 난이도마다 3 · 4 · 5만 — 1210 에 보통 하나만 · DIFFS.debt → S.debt0).
    계절이 끝날 때 빚의 5%를 이자로 낸다. 은행에서 원금 상환(1만 G)을 사면 빚이 1만씩 준다 — 상품 수는 처음 빚 ÷ 1만 (repayMax).
    자금(S.gold)과는 따로 센다. */
 const DEBT_DUE_YEAR = 6;   // 아버지의 빚 — 6년차(왕국력 236년) 봄까지
@@ -34967,7 +35016,7 @@ const TRE_VER = 1;
 const TRE_DESK_FADE = 1;                                                         // 1110 넷째 — 0 이면 기다리지 않음(움직임 줄이기) · 그 밖엔 덮개(.op-veil.off)가 다 걷힐 때까지 기다린 뒤 꿈 대사
 const TRE_T = {
   eyebrow: "새 게임", head: "학원 이름 · 난이도", lead: "아버지가 세운 학원의 간판을 다시 건다. 이름은 언제든 바꿀 수 있다.",
-  ok: "이 이름으로 시작", rand: "다른 이름 제안", back: "뒤로", diff: "난이도",
+  ok: "이 이름으로 시작", rand: "다른 이름 제안", back: "뒤로",
   finalEnd: "……", card1: "왕국력 231년, 봄", card2: "첫 수업일 아침",
   fcap1: "왕국력 231년, 가을.", fcap2: "첫 시내 대회를 하루 앞둔 저녁.", fcap3: "— 1년 전", skip: "건너뛰기 ▸"
 };
@@ -35054,7 +35103,7 @@ function treNew(){ return !!treS() && !TRE.old; }
 function treSeen(k){ const X = treS(); return !X || !!X[k]; }                    // 예전 세이브 — 본 것으로
 function treMark(k){ const X = treS(); if(!X) return; X[k] = 1; try{ save(); }catch(e){} tlog("mark", k); }
 
-/* ── 1. NEW GAME → 이름 · 난이도 ── */
+/* ── 1. NEW GAME → 이름 (난이도 칸은 1210 에 뺐다 — 보통 하나만) ── */
 function treTitleHook(){
   const b = document.getElementById("tNew"); if(!b || b.__tre) return;
   b.__tre = 1;
@@ -35064,17 +35113,12 @@ function treTitleHook(){
 function treName(){
   let nm = pick(ACAD) + " 용사 학원";
   TRE.father0 = nm;                                                            // (1108 첫째의 규칙 · 기록만) — 1108 둘째부터 결승의 아버지 학원 = 이름 창에서 고른 이름 (treConfirm)
-  UI.newDiff = UI.newDiff && DIFFS[UI.newDiff] ? UI.newDiff : "normal";
   TRE.stage = "name"; tlog("stage", "name");
   const draw = () => showModal(`<div class="cerhead"><div class="eyebrow">${esc(TRE_T.eyebrow)}</div>
       <h2 style="font-size:24px;margin-top:2px">${esc(TRE_T.head)}</h2>
       <p style="color:var(--muted);font-size:13px;margin-top:6px">${esc(TRE_T.lead)}</p></div>
     <input id="nsName" value="${esc(nm)}" maxlength="24"
       style="width:100%;margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:10px;font-size:15px">
-    <div class="eyebrow" style="margin-top:16px">${esc(TRE_T.diff)}</div>
-    <div class="nsdiff" role="radiogroup" aria-label="${esc(TRE_T.diff)}">${Object.keys(DIFFS).map(k => `<button type="button" class="opt nsd ${UI.newDiff === k ? "on" : ""}" data-nsd="${k}" role="radio" aria-checked="${UI.newDiff === k}">
-        <div class="on">${UI.newDiff === k ? "✓ " : ""}${DIFFS[k].n}</div><div class="od">${esc(DIFFS[k].d)}</div>
-        <div class="od nsdebt">시작 빚 <b class="num">${fmt(DIFFS[k].debt)} G</b></div></button>`).join("")}</div>
     <div class="btnrow" style="margin-top:12px">
       <button class="btn primary" id="nsOk">${esc(TRE_T.ok)}</button>
       <button class="btn" id="nsRand">${esc(TRE_T.rand)}</button>
@@ -35083,7 +35127,6 @@ function treName(){
     const m = document.querySelector("#modalRoot .modal"); if(m) m.classList.add("tre-name");
     $("#nsOk").onclick = () => { const v = $("#nsName").value.trim(); treConfirm(v || nm); };
     $("#nsRand").onclick = () => { nm = pick(ACAD) + " 용사 학원"; draw(); };
-    $("#modalRoot").querySelectorAll("[data-nsd]").forEach(x => x.onclick = () => { nm = $("#nsName").value.trim() || nm; UI.newDiff = x.dataset.nsd; draw(); });
     $("#nsBack").onclick = () => { TRE.stage = ""; showTitle(hasSave()); treTitleHook(); };
     try{ const i = $("#nsName"); i.focus(); i.select(); }catch(e){}
   });
@@ -35091,7 +35134,7 @@ function treName(){
 }
 function treConfirm(name){
   UI.treName = name;
-  tlog("name", name + " · " + UI.newDiff);
+  tlog("name", name);
   TRE.stage = "final"; tlog("stage", "final");
   closeModal();
   if(window.FFOP){
@@ -59065,7 +59108,7 @@ function tsLoop(end, F){
   try{ if(typeof audOver === "function") audOver(null); }catch(e){}
   try{ (UI.ceremonies || []).length = 0; UI.mpDraft = null; }catch(e){}
   newGame(K.name);
-  S.diff = DIFFS[K.diff] ? K.diff : "normal"; S.mission = newMission(); S.pingOk = K.pingOk !== false;
+  S.diff = "normal";   /* 1210 — 난이도는 보통 하나 */ S.mission = newMission(); S.pingOk = K.pingOk !== false;
   S.debt = S.debt0 = diffOf().debt;
   if(K.lgid){ S.lgid = K.lgid; try{ localStorage.setItem(LEAGUE_KEY, K.lgid); }catch(e){} }   // 같은 판 — newGame 이 새로 만든 리그 자리를 되돌린다
   if(K.opts) S.opts = K.opts;
@@ -59096,7 +59139,10 @@ function tsGo6(F, again, from){                                                 
   R.live = true;
   const end = tsEnd6(F.tr | 0);
   const fin = how => {
-    if(!F.preview){ const X = tsS(); if(X){ X.seen.e6 = how; X.gv.e6 = {cast: F.cast, tr: F.tr, ins: F.ins, y: F.y}; try{ save(); }catch(e){} } } R.live = false; try{ again && again(); }catch(e){ tsErr(e); } };
+    if(!F.preview){ const X = tsS(); if(X){ X.seen.e6 = how; X.gv.e6 = {cast: F.cast, tr: F.tr, ins: F.ins, y: F.y}; try{ save(); }catch(e){} } } R.live = false;
+    const go = () => { try{ again && again(); }catch(e){ tsErr(e); } };
+    if(how === "C" && window.SROLL){ try{ SROLL.play({preview: F.preview}, go); return; }catch(e){ tsErr(e); } }   // 1210 — 진엔딩 스텝롤 (SROLL · 다음 날 장면 뒤)
+    go(); };
   const loop = how => { R.live = false;                                         // A · B — 실제 회귀 (미리 보기 · 다시 보기는 연출까지만 — 세이브를 건드리지 않는다)
     if(F.preview){ try{ again && again(); }catch(e){ tsErr(e); } return; }
     let ok = false; try{ ok = tsLoop(how, F); }catch(e){ tsErr(e); }
@@ -59302,6 +59348,362 @@ function tsScenOpen(){
 window.DPTS = {scenCost: tsScenCost, scenLock: tsScenLock, scenDesc: tsScenDesc, scenOpen: tsScenOpen, scenName: () => TS_T.ep.e6, bgmStand: TS_BGM_STAND, after: tsAfter, preview: tsPreview, replay: tsReplay, replayList: tsReplayList, anySeen: tsAnySeen, due1: tsDue1, due2: tsDue2, due3: tsDue3, due4: tsDue4, due5: tsDue5, due6: tsDue6, end6: tsEnd6, go6: tsGo6, loop: tsLoop, due: tsDue, rec: tsRec, state: R, all: TS_ALL, pr: TS_PR, recs: TS_REC, T: TS_T, s: tsS};
 })();
 /* DPTS_END */
+/* COMM_START — 커뮤니티 링크 (1210 · apply_comm.py) ─ 사용자 1210 '그러면 1번부터 차근차근 진행' — 3번: 게임 안 커뮤니티 링크
+   · 링크 표 하나 = window.HS_LINKS (진엔딩 스텝롤 SROLL 의 끝 화면도 이 표)
+   · 놓는 곳: 시작 화면 메뉴 밑(아이콘만) · 시작 화면 SETTINGS · 게임 안 설정(게임 탭 맨 뒤 판) · 체험판 끝 창
+   · 여는 길: <a target=_blank> — 웹은 새 탭 · PC 판(Electron)은 desktop/main.js 의 setWindowOpenHandler 가 기본 브라우저로
+   · 6번 (1210) — 스팀 찜하기: 본편 상점 페이지(AppID 5658660 · desktop/steam/app_build_main.vdf) + UTM(utm_source 웹 · pc · pcdemo / utm_medium game / utm_campaign 놓인 곳)
+     스팀이 띄운 판은 desktop/main.js openExt 가 steam://store/5658660 으로 바꿔 스팀 클라이언트에서 연다 · 놓는 곳: 체험판 끝 창 · 진엔딩 스텝롤 끝 화면(웹판만 — PC 본편은 이미 산 사람) */
+(function(){
+"use strict";
+const L = window.HS_LINKS = Object.assign({discord: "https://discord.com/invite/rfMmPK5NNu", x: "https://x.com/PlayHeroAcademy"}, window.HS_LINKS || {});
+if(!L.steam) L.steam = "https://store.steampowered.com/app/5658660/My_Heros_Academy/";
+function wishUrl(place){
+  const src = window.hsDesk || location.protocol === "app:" ? ((typeof DEMO_END !== "undefined" && DEMO_END) ? "pcdemo" : "pc") : "web";
+  return L.steam + "?utm_source=" + src + "&utm_medium=game&utm_campaign=" + encodeURIComponent(place || "game");
+}
+const WISH = "Steam에서 찜하기";
+const wishBtn = (place, cls) => `<a class="${cls || "btn primary"} hs-wish" href="${wishUrl(place)}" target="_blank" rel="noopener">${WISH}</a>`;
+const IC = {discord: "Discord", x: "X"};   /* 아이콘은 CSS 가림막(mask) — 글자 색을 따른다 (어두운 판 · 밝은 시작 화면 둘 다) */
+function row(icOnly){
+  return `<div class="hs-comm${icOnly ? " hs-comm-ic" : ""}">` + ["discord", "x"].filter(k => L[k]).map(k =>
+    `<a href="${L[k]}" target="_blank" rel="noopener" title="${IC[k]}" aria-label="${IC[k]}"><i class="hs-ic-${k}" aria-hidden="true"></i><span>${IC[k]}</span></a>`).join("") + `</div>`;
+}
+const NOTE = "소식 · 패치 노트 · 버그 제보는 디스코드와 X 에서 전한다.";
+/* 시작 화면 — 저장 기록 줄 밑에 아이콘 둘 */
+if(typeof showTitle === "function"){
+  const _st = showTitle;
+  showTitle = function(){
+    const r = _st.apply(this, arguments);
+    try{ const nav = document.querySelector(".title-menu"); if(nav && !nav.querySelector(".hs-comm")) nav.insertAdjacentHTML("beforeend", row(true)); }catch(e){}
+    return r;
+  };
+}
+/* 시작 화면 SETTINGS — 맨 아래 글(footer) 앞 */
+if(typeof titleSettingsOpen === "function"){
+  const _ts = titleSettingsOpen;
+  titleSettingsOpen = function(){
+    const r = _ts.apply(this, arguments);
+    try{ const d = document.querySelector(".title-settings"), f = d && d.querySelector("footer");
+      if(f && !d.querySelector(".hs-comm")) f.insertAdjacentHTML("beforebegin", `<h3>커뮤니티</h3><p class="hs-comm-note">${NOTE}</p>${row(false)}`); }catch(e){}
+    return r;
+  };
+}
+/* 게임 안 설정 — 판 하나 (OPTAB 이 모르는 판 → 게임 탭 맨 뒤) */
+if(typeof viewOpt === "function"){
+  const _vo = viewOpt;
+  viewOpt = function(){
+    return _vo.apply(this, arguments) + `<section class="panel opt-comm"><div class="optrow"><div class="optlab"><b>커뮤니티</b><span>${NOTE}</span></div>${row(false)}</div></section>`;
+  };
+}
+/* 체험판 끝 창 — 단추 줄 앞 */
+if(typeof demoEndShow === "function"){
+  const _de = demoEndShow;
+  demoEndShow = function(){
+    const r = _de.apply(this, arguments);
+    try{ const b = document.querySelector(".demo-end .btnrow");
+      if(b && !document.querySelector(".demo-end .hs-comm")){
+        b.insertAdjacentHTML("beforebegin", `<p style="margin:0 0 8px;line-height:1.6">정식판 소식은 디스코드와 X 에서 전한다.</p>${row(false)}`);
+        b.insertAdjacentHTML("afterbegin", wishBtn("demo_end"));   // 찜하기가 맨 앞 — 새 학원 단추는 primary 를 내려놓는다
+        const n = document.getElementById("demoNew"); if(n) n.classList.remove("primary");
+      } }catch(e){}
+    return r;
+  };
+}
+window.COMM = {row, links: L, wishUrl, wishBtn};
+})();
+/* COMM_END */
+/* SROLL_START — 진엔딩 스텝롤 'Hero School Forever!' (1210 · apply_sroll.py · 목업 mockups/ending-song/staffroll.html) ─ 6화 C 결말(다음 날) 뒤 한 번
+   · 한 장면 = CG 하나 + 크레딧(이름 쪽 · 추억 카드) — 같이 뜨고 같이 진다 (사용자 1209 '전부 스크롤 말고 하나 띄우고 CG 하나') · CG 는 좌우를 바꿔 가며
+   · 곡은 언어마다 (bgm/ending_song_<en|ja|ko|zh>.ogg) — 장면 시간은 곡 길이 · 브리지 · 마지막 후렴 시각으로 나눈다 (목업과 같은 셈)
+   · 추억 카드 — A: 세이브에 남긴 기록으로 그린 카드 (S.srMem — 이 블록이 적는다) · B: PC 판에서 그날 찍어 둔 화면 (hsDesk.shot — desktop/main.js)
+     기록이 없는 예전 세이브는 대회 출전 기록(S.tourHist) · 졸업생(S.graduates)으로 채우고, 그래도 없으면 그 장면은 CG 만
+   · 끝 — 타이틀의 방패 · 지팡이 그림 · and You · 디스코드 · X (HS_LINKS)
+   SROLL.play({preview}, done) · SROLL.preview(lang) — 시험 */
+(function(){
+"use strict";
+const DIR = "assets/ending/";
+const SONG = {   /* bridge · fin — 소리 크기 흐름으로 어림한 값 (ending_song_suno.md '받은 음원') · dur — 곡 길이(초) · 소리를 끈 판의 시계 */
+  en: {f: "bgm/ending_song_en.ogg", ver: "English ver.", bridge: 186, fin: 220, dur: 280},
+  ja: {f: "bgm/ending_song_ja.ogg", ver: "Japanese ver.", bridge: 220, fin: 234, dur: 295.6},
+  ko: {f: "bgm/ending_song_ko.ogg", ver: "Korean ver.", bridge: 198, fin: 238, dur: 307.2},
+  zh: {f: "bgm/ending_song_zh.ogg", ver: "Chinese ver.", bridge: 218, fin: 230, dur: 309.2}
+};
+const XF = 1.4, END_HOLD = 7, GRAVE_SEC = 40;
+const LINKS = window.HS_LINKS = window.HS_LINKS || {discord: "https://discord.com/invite/rfMmPK5NNu", x: "https://x.com/PlayHeroAcademy"};
+const songKey = () => { const L = String(window.HS_LANG || "ko"); return L.indexOf("zh") === 0 ? "zh" : SONG[L] ? L : "en"; };
+const H = s => typeof esc === "function" ? esc(String(s == null ? "" : s)) : String(s == null ? "" : s);
+
+/* ── 기록 (S.srMem) ── */
+function M(){
+  if(!S) return null;
+  if(!S.srMem || typeof S.srMem !== "object") S.srMem = {id: Math.random().toString(36).slice(2, 10), wins: []};
+  if(!Array.isArray(S.srMem.wins)) S.srMem.wins = [];
+  return S.srMem;
+}
+const now = () => ({y: S.year | 0, ph: S.phase});
+function who(id){
+  const s = (S.students || []).find(x => x && x.id === id);
+  if(s) return {n: s.name, job: s.job};
+  const g = (S.graduates || []).find(x => x && x.sid === id);
+  return g ? {n: g.raw || g.name, job: g.job} : null;
+}
+const ksOf = ids => (ids || []).map(who).filter(Boolean).slice(0, 5);
+/* B — PC 판 화면 찍기 (한 판에 이름마다 한 장 · 웹은 없음) */
+function deskOk(){ return !!((window.hsDesk && window.hsDesk.shot) || location.protocol === "app:"); }
+function shot(k, wait, ok){                                                     // 찍으면 m._sh[k] = 이름 · 그 기록이 이미 있으면 거기에도
+  const m = M(); if(!m || !deskOk()) return;
+  setTimeout(() => {
+    try{
+      if(ok && !ok()) return;
+      const key = m.id + "-" + k;
+      const p = window.hsDesk && window.hsDesk.shot ? window.hsDesk.shot(key) : fetch("/__desk/shot?k=" + encodeURIComponent(key)).then(r => r.json());
+      Promise.resolve(p).then(r => { if(!(r && r.ok)) return; const X = M(); if(!X) return; X._sh = X._sh || {}; X._sh[k] = key; if(X[k]) X[k].shot = key; }).catch(() => {});
+    }catch(e){}
+  }, wait || 0);
+}
+function memoUrl(key){
+  if(!key) return Promise.resolve(null);
+  if(window.hsDesk && window.hsDesk.memo) return Promise.resolve(window.hsDesk.memo(key)).catch(() => null);
+  if(location.protocol === "app:") return Promise.resolve("/__desk/memo?k=" + encodeURIComponent(key));
+  return Promise.resolve(null);
+}
+let prize = null, gt0 = null;
+try{ const f0 = relicTourPrize; relicTourPrize = function(){ const r = f0.apply(this, arguments); prize = r; return r; }; }catch(e){}
+/* 대회 우승 — 대진 · 상품 · 명성 · 자금 */
+try{ const f0 = finishLadder; finishLadder = function(t){
+  let pre = null; prize = null;
+  try{ if(t && t.cfg && t.cfg.kind === "cup" && t.advanced) pre = Object.assign(now(), {step: t.step, title: t.title, ks: ksOf((t.myTeams && t.myTeams[0]) || []),
+    rounds: (t.results || []).map(r => [r.label, r.score, r.vs]).slice(-5)}); }catch(e){}
+  const out = f0.apply(this, arguments);
+  try{ if(pre){ const L = S.lastTour || {}, m = M(); pre.fame = L.fame | 0; pre.gold = L.gold | 0; if(prize) pre.relic = prize.kind; m.wins.push(pre); if(m.wins.length > 16) m.wins.splice(0, m.wins.length - 16); } }catch(e){}
+  return out; }; }catch(e){}
+/* 첫 친선전 — 결과 · 경기 중 화면(B) */
+try{ const f0 = friendlyRun; friendlyRun = function(t, quick){
+  const m = M(), first = m && !m.fr && !m._frShot && !quick;
+  const out = f0.apply(this, arguments);
+  if(first){ m._frShot = 1; shot("fr", 5200, () => !!document.getElementById("btscroll")); }   // 경기 중 화면 — 결과는 끝나고 적는다
+  return out; }; }catch(e){}
+try{ const f0 = finishFriendly; finishFriendly = function(t){
+  try{ const m = M(); if(m && !m.fr && t){ const ids = []; (t.results || []).forEach(r => (r.myIds || []).forEach(id => { if(ids.indexOf(id) < 0) ids.push(id); }));
+    m.fr = Object.assign(now(), {ks: ksOf(ids), vs: t.foe && t.foe.name, w: t.w | 0, l: t.l | 0}); if(m._sh && m._sh.fr) m.fr.shot = m._sh.fr; } }catch(e){}
+  return f0.apply(this, arguments); }; }catch(e){}
+/* 첫 원정 완주(보스) */
+["expedFinish", "beltFinish"].forEach(nm => { try{ const f0 = nm === "expedFinish" ? expedFinish : beltFinish, g = function(E){
+  const out = f0.apply(this, arguments);
+  try{ const m = M(), dg = E && E.dg, res = E && E.res; if(m && !m.boss && dg && res && (res.reached | 0) >= (dg.secs || 3)) m.boss = Object.assign(now(), {dg: dg.id, ks: ksOf((E.team || []).map(s => s && s.id))}); }catch(e){}
+  return out; };
+  if(nm === "expedFinish") expedFinish = g; else beltFinish = g; }catch(e){} });
+/* 첫 여름 합숙 — 시작 화면(B) */
+try{ const f0 = campCeremony; campCeremony = function(c){
+  const out = f0.apply(this, arguments);
+  try{ const m = M(); if(m && !m.camp){ m.camp = Object.assign(now(), {ks: ksOf((S.students || []).slice(0, 4).map(s => s.id))}); shot("camp", 900); } }catch(e){}
+  return out; }; }catch(e){}
+/* 여신의 눈물을 처음 받은 때 — 저장할 때 바뀐 것을 본다 */
+try{ const f0 = save; save = function(){
+  try{ const g = S && S.story && S.story.gtear, d = !!(g && g.done); if(gt0 === false && d){ const m = M(); if(m && !m.gt) m.gt = now(); } if(S) gt0 = d; }catch(e){}
+  return f0.apply(this, arguments); }; }catch(e){}
+/* ── 카드 자료 ── */
+function founders(){
+  const c = S.rvst && S.rvst.cast, L = (S.students || []).concat(S.graduates || []);
+  const by = f => { const s = L.find(f); return s ? {n: s.raw || s.name, job: s.job} : null; };
+  return [c && by(s => s && (s.id === c.paladin || s.sid === c.paladin)), c && by(s => s && (s.id === c.wizard || s.sid === c.wizard)), by(s => s && s.uniq === "dp1")].filter(Boolean);
+}
+const when = o => o && o.y ? `${yrName(o.y)} ${PHASES[o.ph] ? PHASES[o.ph].n : ""}`.trim() : "";
+const stepName = st => (typeof LADDER !== "undefined" && LADDER[st] && LADDER[st].n) || "";
+function mems(){
+  const m = M() || {wins: []}, out = {}, F = founders();
+  out.open = {when: `${yrName(1)} ${PHASES.spring.n}`, what: "학원을 다시 열다", ks: F};
+  if(m.fr) out.fr = {when: when(m.fr), what: "첫 친선전", ks: m.fr.ks, shot: m.fr.shot, line: m.fr.vs ? `vs ${m.fr.vs} · ${m.fr.w}:${m.fr.l}` : ""};
+  if(m.boss){ const dg = DUNGEONS.find(d => d.id === m.boss.dg); out.boss = {when: when(m.boss), what: `첫 원정 완주 — ${dg ? dg.n : ""}`, ks: m.boss.ks}; }
+  if(m.camp) out.camp = {when: when(m.camp), what: "첫 여름 합숙", ks: m.camp.ks, shot: m.camp.shot};
+  let W = m.wins.slice();
+  if(!W.length){   // 예전 세이브 — 대회 출전 기록의 우승
+    const L = (S.tourHist && S.tourHist.list) || [];
+    W = L.filter(e => e && e.champ).map(e => ({y: e.y, ph: "fall", step: e.step, title: stepName(e.step), ks: ksOf(e.ids)}));
+  }
+  const used = new Set(), take = f => { const i = W.findIndex((w, j) => !used.has(j) && f(w)); if(i < 0) return null; used.add(i); return W[i]; };
+  const wc = w => w && {when: when(w), what: `${stepName(w.step) || w.title} 우승`, ks: w.ks, res: w};
+  out.win0 = wc(take(w => w.step === "city") || take(() => true));
+  out.win1 = wc(take(w => w.step === "final") || take(() => true));
+  out.win2 = wc(take(() => true));
+  if(m.gt){ const d = (S.students || []).concat(S.graduates || []).find(s => s && s.uniq === "dp1"); out.gt = {when: when(m.gt), what: "여신의 눈물 — 처음 열린 마음", ks: d ? [{n: d.raw || d.name, job: d.job}] : []}; }
+  const G = (S.graduates || []).filter(g => g && g.job);
+  if(G.length){ const y0 = Math.min(...G.map(g => g.year | 0)), L = G.filter(g => (g.year | 0) === y0).slice(0, 5);
+    out.grad = {when: `${yrName(y0)} ${PHASES.winter.n}`, what: "첫 졸업식", ks: L.map(g => ({n: g.raw || g.name, job: g.job})), cert: L.map(g => `<div>${H(JOBS[g.job] ? JOBS[g.job].name : "")}</div><div>Lv.${g.lv | 0}</div><div>${H(g.career || "")}</div>`)}; }
+  return out;
+}
+
+/* ── 쪽 ── */
+const blk = (role, inner) => `<div class="sr-blk"><div class="sr-role">${role}</div>${inner}</div>`;
+const names = L => L.map(n => `<div class="sr-nm sm">${H(n)}</div>`).join("");
+const face = j => `assets/fst_faces/${j}-smile.png`;
+const relicIc = k => (typeof RELIC_ICON !== "undefined" && (RELIC_ICON[k] || RELIC_ICON.legacy)) || "";
+const relicNm = k => { try{ const K = RELIC_GEN.find(x => x.id === k); return K ? K.n : ""; }catch(e){ return ""; } };
+function pages(sk){
+  const P = html => ({html});
+  const trk = L => P(blk("Music", L.map(([n, w]) => `<div class="sr-nm sm">${H(n)}</div>` + (w ? `<div class="sr-note">${H(w)}</div>` : "")).join("")));
+  const F = founders(), G = (S.graduates || []).filter(g => g && g.job), ys = [...new Set(G.map(g => g.year | 0))].sort((a, b) => a - b);
+  const gradPages = [];
+  let cur = [], cnt = 0;
+  ys.forEach((y, i) => { const L = G.filter(g => (g.year | 0) === y).map(g => g.raw || g.name);
+    if(cnt && cnt + L.length > 14){ gradPages.push(cur); cur = []; cnt = 0; }
+    cur.push([`제 ${i + 1}회 · ${yrName(y)}`, L]); cnt += L.length + 1; });
+  if(cur.length) gradPages.push(cur);
+  const TH = GRAD_CRED_THANKS, h = Math.ceil(TH.length / 2);
+  return {
+    theme: P(blk("Ending Theme", `<div class="sr-title">Hero School Forever!</div><div class="sr-sub">${SONG[sk].ver}</div>`) + blk("Lyrics", `<div class="sr-nm">Baramut</div>`)
+      + blk("Music · Vocals", `<div class="sr-nm sm">Suno</div><div class="sr-note">arranged from the in-game graduation theme</div>`)),
+    staff: P(GRAD_CRED_ROLES.map(([r, n]) => blk(H(r), `<div class="sr-nm">${H(n)}</div>`)).join("")),
+    mus1: trk(GRAD_CRED_MUSIC.slice(0, 8)), mus2: trk(GRAD_CRED_MUSIC.slice(8, 16)), mus3: trk(GRAD_CRED_MUSIC.slice(16)),
+    sound: P(GRAD_CRED_SOUND.map(([r, n, w]) => blk(H(r), `<div class="sr-nm sm">${H(n)}</div><div class="sr-note">${H(w)}</div>`)).join("")),
+    icon: P(blk("Icons", GRAD_CRED_ICONS.map(([n, p]) => `<div class="sr-nm sm">${H(n)}</div><div class="sr-note">${H(p)}</div>`).join(""))),
+    font: P(blk("Fonts", names(GRAD_CRED_FONTS))),
+    tech: P(GRAD_CRED_TECH.map(([r, n, w]) => blk(H(r), `<div class="sr-nm sm">${H(n)}</div><div class="sr-note">${H(w)}</div>`)).join("")),
+    thx1: P(blk("Special Thanks", `<div class="sr-cols">${names(TH.slice(0, h))}</div>`)), thx2: P(blk("Special Thanks", `<div class="sr-cols">${names(TH.slice(h))}</div>`)),
+    acad: P(blk("Academy", `<div class="sr-title" style="font-size:28px">${H(S.acadName || "")}</div>`)
+      + (F.length ? blk("First Students", `<div class="sr-nm sm">${F.map(f => H(f.n)).join(" · ")}</div><div class="sr-note">${yrName(1)} ${PHASES.spring.n} 입학</div>`) : "")),
+    grads: gradPages.map(pg => P(blk("Graduates", pg.map(([y, L]) => `<div class="sr-note sr-gy">${y}</div><div class="sr-cols">${names(L)}</div>`).join("")))),
+    head: P(blk("Headmaster", `<div class="sr-nm">${H(S.acadName || "")}</div><div class="sr-nm sm">${H((S.master && S.master.name) || "마스터")}</div>`))
+  };
+}
+let N = 0;
+function card(m, url){
+  const R = m.res, ks = m.ks || [], faces = ks.map(k => `<img src="${face(k.job)}" alt="" onerror="this.style.visibility='hidden'">`).join("");
+  let pic, tag = url ? "PC · 그날의 화면" : "기록";
+  if(m.cert){
+    const n = ks.length;
+    pic = `<div class="sr-certs">${ks.map((k, i) => `<div class="sr-cert" style="left:${n === 1 ? 34 : 2.5 + i * (63 / Math.max(1, n - 1))}%;transform:rotate(${(i - (n - 1) / 2) * 4}deg);z-index:${i}"><div class="ct">졸업 증서</div><img src="${face(k.job)}" alt=""><div class="cn">${H(k.n)}</div><div class="cj">${m.cert[i] || ""}</div><div class="st">印</div></div>`).join("")}</div>`;
+    tag = "졸업 증서";
+  } else if(url) pic = `<img class="sr-ph" src="${H(url)}" alt="">`;
+  else if(R && R.rounds && R.rounds.length) pic = `<div class="sr-res"><div class="fc" style="--n:${Math.max(1, ks.length)}"><b>CHAMPION</b>${faces}</div><div class="rd">${R.rounds.map((r, i) => `<div class="${i === R.rounds.length - 1 ? "fin" : ""}"><span>${H(r[0])}</span><span>${H(r[2])}</span><i>${H(r[1])}</i></div>`).join("")}</div></div>`;
+  else pic = `<div class="sr-draw" style="--n:${Math.max(1, ks.length)}">${faces}</div>`;
+  const bits = [];
+  if(m.line) bits.push(`<span>${H(m.line)}</span>`);
+  if(R && R.relic && relicIc(R.relic)) bits.push(`<img src="${H(relicIc(R.relic))}" alt=""><span>${H(relicNm(R.relic))}</span>`);
+  if(R && (R.fame || R.gold)) bits.push(`<span>· 명성 +${fmt(R.fame | 0)} · ${fmt(R.gold | 0)} G</span>`);
+  return `<div class="sr-mem" style="--rot:${N++ % 2 ? 1.6 : -1.8}deg"><span class="sr-tag">${tag}</span>${pic}<div class="sr-when">${H(m.when)}</div><div class="sr-what">${H(m.what)}</div><div class="sr-who">${ks.map(k => H(k.n)).join(" · ")}</div>${bits.length ? `<div class="sr-rline">${bits.join("")}</div>` : ""}</div>`;
+}
+
+/* ── 무대 ── */
+let RUN = null;
+const sm = x => x * x * (3 - 2 * x), cl = x => Math.max(0, Math.min(1, x));
+function play(o, done){
+  o = o || {};
+  if(RUN) try{ RUN.close(true); }catch(e){}
+  const sk = o.lang && SONG[o.lang] ? o.lang : songKey(), song = SONG[sk];
+  const me = mems(), P = pages(sk);
+  const SC = [
+    ["hands", [P.theme], "L"], ["gate", [me.open], "L"], ["guild2", [P.staff], "L"], ["guild3", [me.fr], "L"],
+    ["summer", [me.boss], "R"], ["sparkler1", [me.camp], "R"], ["sparkler2", [P.mus1, P.mus2], "R"], ["fall-px", [me.win0], "R"],
+    ["winter", [me.win1], "L"], ["valentine1", [P.mus3, P.sound], "L"], ["valentine2", [me.gt], "L"], ["valentine3", [me.win2], "L"],
+    ["winter3", [me.grad], "L"], ["s1-lure", [P.icon, P.font], "R"], ["s2-reveal", [P.tech], "R"], ["s4-founders", [P.thx1], "R"], ["s3-aak", [P.thx2], "R"]
+  ];
+  const MEMS = ["mont-a", "mont-b", "mont-c"], LAST = ["spring", [P.acad], "L"], GRAVE = ["grave", P.grads.concat([P.head]), "R"];
+  const root = document.createElement("div");
+  root.className = "sroll";
+  const seen = o.preview || (S && S.srSeen) || (() => { try{ return localStorage.getItem("hs_sroll_seen") === "1"; }catch(e){ return false; } })();
+  root.innerHTML = `<div class="sr-stage"></div>
+    <div class="sr-end"><img src="assets/title-art/shield-staff-woodcut.webp" alt=""><div class="sr-nm">and You</div><div class="sr-sub">플레이해 주셔서 감사합니다</div>
+      <div class="sr-sub sr-cont">용사들의 이야기는 계속됩니다.</div>
+      <div class="sr-soc"><a data-l="discord" title="Discord"><img src="assets/social/discord-white.svg" alt="Discord"></a><a data-l="x" title="X"><img src="assets/social/x-logo.svg" alt="X"></a></div>
+      ${window.COMM && !window.hsDesk && location.protocol !== "app:" ? `<div class="sr-wish">${COMM.wishBtn("staffroll", "sr-wbtn")}</div>` : ""}
+      <div class="sr-go">▶</div></div>
+    ${seen ? `<button class="sr-skip" type="button">건너뛰기</button>` : ""}`;
+  document.body.appendChild(root);
+  const stage = root.querySelector(".sr-stage"), endEl = root.querySelector(".sr-end");
+  root.querySelectorAll(".sr-wish a").forEach(a => a.addEventListener("click", e => e.stopPropagation()));   /* 찜하기 — 누르면 끝 화면이 닫히지 않게 (웹판만 · COMM.wishBtn) */
+  root.querySelectorAll(".sr-soc a").forEach(a => { const u = LINKS[a.dataset.l]; a.onclick = e => { e.stopPropagation(); if(u) window.open(u, "_blank", "noopener"); }; });
+  try{ audFadeOut(1.2); }catch(e){}
+  const au = new Audio(); au.preload = "auto";
+  const vol = () => { try{ return Math.min(1, audGain() * .95); }catch(e){ return .6; } };
+  const st = {t0: 0, clock: false, dur: song.dur, ended: false, closing: false, plan: []};
+  RUN = {close: quiet => close(quiet)};
+  const scenes = [];
+  function addScene(src, crs, side, urls){
+    const g = document.createElement("div"); g.className = "sr-cg " + side + (/^s\d-/.test(src) ? " sepia" : "");
+    g.innerHTML = `<img src="${DIR}${src}.webp" alt="">`; stage.append(g);
+    const cs = (crs || []).filter(Boolean).map((x, i) => { const c = document.createElement("div"); c.className = "sr-cr" + (side === "R" ? " L" : ""); c.innerHTML = x.html || card(x, urls[i]); stage.append(c); return c; });
+    scenes.push({g, cs});
+  }
+  function build(){
+    const dur = st.dur, A = {bridge: song.bridge, fin: song.fin}, step = A.bridge / SC.length;
+    st.plan = [];
+    SC.forEach((_, i) => st.plan.push({s: scenes[i], a: i * step, b: (i + 1) * step}));
+    const ms = Math.max(9, (A.fin - A.bridge) / MEMS.length);
+    MEMS.forEach((_, i) => st.plan.push({s: scenes[SC.length + i], a: A.bridge + i * ms, b: A.bridge + (i + 1) * ms}));
+    const f0 = A.bridge + MEMS.length * ms, g0 = Math.max(f0 + 12, dur - END_HOLD - GRAVE_SEC);
+    st.plan.push({s: scenes[scenes.length - 2], a: f0, b: g0}); st.plan.push({s: scenes[scenes.length - 1], a: g0, b: dur - END_HOLD});
+  }
+  const tNow = () => st.clock ? (performance.now() - st.t0) / 1000 : (au.currentTime || 0);
+  function frame(){
+    if(!document.body.contains(root) || st.closing) return;
+    const t = tNow(), dur = st.dur;
+    for(const p of st.plan){
+      let op = 0;
+      if(t >= p.a - XF / 2 && t <= p.b + XF / 2) op = Math.min(sm(cl((t - (p.a - XF / 2)) / XF)), sm(cl(((p.b + XF / 2) - t) / XF)));
+      const k = cl((t - p.a) / Math.max(1, p.b - p.a));
+      p.s.g.style.opacity = op.toFixed(3); p.s.g.style.transform = `scale(${(1 + .04 * k).toFixed(4)})`;
+      const n = p.s.cs.length, w = (p.b - p.a) / Math.max(1, n), F = .9;
+      p.s.cs.forEach((c, i) => {
+        const a = p.a + i * w, b = a + w;
+        const fin = i === 0 ? sm(cl((t - p.a + XF / 2 - .4) / XF)) : sm(cl((t - (a - F / 2)) / F));
+        const fout = i === n - 1 ? 1 : sm(cl(((b + F / 2) - t) / F));
+        const oc = Math.max(0, Math.min(op, fin, fout)); c.style.opacity = oc.toFixed(3); c.style.transform = `translateY(${((1 - oc) * 14).toFixed(1)}px)`;
+      });
+    }
+    endEl.style.opacity = cl((t - (dur - END_HOLD)) / 1.6).toFixed(3);
+    root.classList.toggle("soc", t >= dur - END_HOLD + 3);
+    if(t >= dur - .05 && !st.ended){ st.ended = true; finished(); }
+    setTimeout(frame, 33);   // rAF 는 가려진 창에서 멈춘다 — 타이머로
+  }
+  function finished(){
+    root.classList.add("done");
+    try{ if(S && !o.preview){ S.srSeen = 1; save(); } localStorage.setItem("hs_sroll_seen", "1"); }catch(e){}
+  }
+  function close(quiet){
+    if(st.closing) return; st.closing = true;
+    try{ au.pause(); }catch(e){}
+    if(au._url) try{ URL.revokeObjectURL(au._url); }catch(e){}
+    RUN = null;
+    const end = () => { root.remove(); try{ audOver(null); }catch(e){} if(!quiet) try{ done && done(); }catch(e){ if(typeof errPush === "function") errPush("sroll", e.message, e.stack); } };
+    if(quiet){ end(); return; }
+    root.classList.add("out"); setTimeout(end, 1300);
+  }
+  root.addEventListener("click", e => {
+    if(e.target.closest(".sr-skip")){ e.stopPropagation(); st.clock = true; st.t0 = performance.now() - (st.dur - END_HOLD) * 1000; try{ au.pause(); }catch(er){} root.querySelector(".sr-skip").remove(); if(!st.ended){ st.ended = true; finished(); } return; }
+    if(st.ended) close(false);
+  });
+  /* B 화면 · 그림을 먼저 받고 곡을 튼다 (1.6초까지만 기다린다) */
+  const memList = SC.map(s => s[1]);
+  const want = [];
+  memList.forEach(L => L.forEach(x => { if(x && !x.html && x.shot) want.push(x); }));
+  const urlOf = new Map();
+  Promise.race([Promise.all(want.map(x => memoUrl(x.shot).then(u => { if(u) urlOf.set(x, u); }))), new Promise(r => setTimeout(r, 1600))]).then(() => {
+    SC.forEach(([s, crs, side]) => addScene(s, crs, side, (crs || []).filter(Boolean).map(x => urlOf.get(x) || null)));
+    MEMS.forEach(s => addScene(s, null, "C", []));
+    addScene(...LAST, []); addScene(...GRAVE, []);
+    const start = () => {
+      build(); root.classList.add("on");
+      if(st.started) return; st.started = true;
+      if(o.at){ try{ au.currentTime = o.at; }catch(e){} }
+      au.volume = vol();
+      const p = vol() > 0 ? au.play() : Promise.reject(0);
+      Promise.resolve(p).catch(() => { st.clock = true; st.t0 = performance.now() - (o.at || 0) * 1000; });
+      frame();
+    };
+    au.onloadedmetadata = () => { if(au.duration && isFinite(au.duration)) st.dur = au.duration; start(); };
+    au.onerror = () => { st.clock = true; st.t0 = performance.now() - (o.at || 0) * 1000; if(!st.started){ st.started = true; build(); root.classList.add("on"); frame(); } };
+    au.onended = () => { if(!st.ended){ st.ended = true; finished(); } };
+    /* 시험 서버(python http.server)는 Range 를 받지 않아 탐색이 안 된다 — 통째로 받아 blob 으로 (app:// · https 는 그대로도 되지만 같은 길로) */
+    if(location.protocol === "file:"){ au.src = song.f; au.load(); }
+    else fetch(song.f).then(r => { if(!r.ok) throw 0; return r.blob(); }).then(b => { au._url = au.src = URL.createObjectURL(b); au.load(); }).catch(() => { au.src = song.f; au.load(); });
+    setTimeout(() => { if(!st.started) au.onerror(); }, 8000);
+  });
+}
+window.SROLL = {play, preview: (lang, at) => play({preview: true, lang, at}, () => {}), mems, M, songs: SONG};
+})();
+/* SROLL_END */
 /* WKGR_START — 경과 보고 골드 · 이번 주 성장 (1120 목업 · apply_wkgr.py · mockups/weekly-growth)
    사용자 1120: '경과보고에서 골드는 우측 상단에 표시해놓고 변동되는 부분을 매 스케쥴 진행할 때 마다 실시간으로 차감/증강되는 형식으로 보여주고
      이번 주 자금 상황 표시하는 창에서는 골드를 보여주기보다는 각 학생들이 해당 주간 얼마나 성장했는지 한눈에 보여주고싶은데' ·
@@ -68718,16 +69120,11 @@ function titleSettingsOpen(){
 
 function askAcademyName(){
   let nm = (window.FFOP && FFOP.acadName()) || (pick(ACAD)+" 용사 학원");   // 1026 (FFOP) — 결승 장면의 아버지 학원 이름 (사용자 '처음에 이름 정할 때 보여 주는 랜덤 학원 이름')
-  UI.newDiff = UI.newDiff && DIFFS[UI.newDiff] ? UI.newDiff : "normal";
   const draw = ()=> showModal(`<div class="cerhead"><div class="eyebrow">새 시나리오</div>
       <h2 style="font-size:24px;margin-top:2px">학원의 이름</h2>
       <p style="color:var(--muted);font-size:13px;margin-top:6px">아버지가 세운 학원의 간판을 다시 건다. 이름은 언제든 바꿀 수 있다.</p></div>
     <input id="nsName" value="${esc(nm)}" maxlength="24"
       style="width:100%;margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:10px;font-size:15px">
-    <div class="eyebrow" style="margin-top:16px">난이도</div>
-    <div class="nsdiff" role="radiogroup" aria-label="난이도">${Object.keys(DIFFS).map(k=>`<button type="button" class="opt nsd ${UI.newDiff===k?"on":""}" data-nsd="${k}" role="radio" aria-checked="${UI.newDiff===k}">
-        <div class="on">${UI.newDiff===k?"✓ ":""}${DIFFS[k].n}</div><div class="od">${esc(DIFFS[k].d)}</div>
-        <div class="od nsdebt">시작 빚 <b class="num">${fmt(DIFFS[k].debt)} G</b></div></button>`).join("")}</div>
     <div class="btnrow" style="margin-top:12px">
       <button class="btn primary" id="nsOk">이 이름으로 시작</button>
       <button class="btn" id="nsRand">다른 이름 제안</button>
@@ -68735,17 +69132,16 @@ function askAcademyName(){
     </div>`, ()=>{
     $("#nsOk").onclick = ()=>{ const v=$("#nsName").value.trim(); newScenarioStart(v||nm); };
     $("#nsRand").onclick = ()=>{ nm = pick(ACAD)+" 용사 학원"; draw(); };
-    $("#modalRoot").querySelectorAll("[data-nsd]").forEach(b=> b.onclick = ()=>{ nm = $("#nsName").value.trim() || nm; UI.newDiff = b.dataset.nsd; draw(); });
     $("#nsBack").onclick = ()=> showPrologue(PROLOGUE.length-1);   // 프롤로그 마지막 장으로 (1003)
   });
   draw();
 }
-/* 새 시나리오를 연다 — 프롤로그 끝의 학원 이름 · 난이도에서 (1003) */
+/* 새 시나리오를 연다 — 프롤로그 끝의 학원 이름에서 (1003) */
 function newScenarioStart(name){
   if(!(window.PRST && PRST.live())) audOver(null);   // 1024 — 프롤로그 00 (PRST) 이 이어지면 아버지 곡을 PR22 까지
   opVeil(false);          // 이름을 정했다 — 푸른 빛이 걷히며 게임 화면 (1003)
-  newGame(name); S.diff = UI.newDiff || "normal"; S.mission = newMission(); S.pingOk = true;
-  S.debt = S.debt0 = diffOf().debt;   // 시작 빚 — 난이도마다 (1011 · 보통 3만 · 어려움 4만 · 악몽 5만)
+  newGame(name); S.diff = "normal"; S.mission = newMission(); S.pingOk = true;
+  S.debt = S.debt0 = diffOf().debt;   // 시작 빚 3만 (1011 · 1210 난이도는 보통 하나)
   { const pal = UI.openPal && S.students.find(s=> s.job === "paladin");   // 오프닝에서 이름이 불린 팔라딘 (1003)
     if(pal) pal.name = UI.openPal; UI.openPal = null; }
   { const wiz = UI.openWiz && S.students.find(s=> s.job === "wizard");    // 오프닝에서 이름이 불린 마법사 (1003)
@@ -68754,7 +69150,6 @@ function newScenarioStart(name){
     if(dp) dp.name = UI.openDp; UI.openDp = null; }
   try{ pingLS(PING_RUNS_KEY, (+pingLS(PING_RUNS_KEY)||0) + 1); }catch(e){}
   save(); try{ playerPing(true); }catch(e){}
-  if(S.diff !== "normal") logE(`난이도 <b>${DIFFS[S.diff].n}</b> — ${DIFFS[S.diff].d}.`, "");
   closeModal(); UI.view="home"; UI.sel=null; render();
   const afterStart = ()=>{ render(); toast("새 학기가 시작되었다."); if(tryMarkTut()) showCeremony(); };
   /* 1022 — 첫 시간표 튜토리얼(FSTUT)이 시작한다 · 예전 운영 안내(1 · 3 · 4장)는 처음에 띄우지 않고 운영 안내 목록에만

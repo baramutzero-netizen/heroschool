@@ -2,6 +2,7 @@
 //   hsDesk.get()            → {mode, size:{w,h}, sizes:[{k,w,h,fits,on}], display:{w,h,scale}, max, version}
 //   hsDesk.set({mode|size}) → 바뀐 상태   mode: "window" | "fullscreen" | "borderless" · size: "1600x900"
 //   hsDesk.quit()           → 게임 끝 (저장은 게임이 먼저)
+//   hsDesk.shot(k) · memo(k) → 화면 찍기 · 다시 읽기 (진엔딩 스텝롤 추억 카드 — 게임 블록 SROLL)
 //   hsDesk.on(fn)           → 상태가 바뀌면 fn(state) (Alt+Enter · F11 · 창 끌기 · 모니터 바뀜)
 const {contextBridge, ipcRenderer} = require("electron");
 
@@ -10,5 +11,7 @@ contextBridge.exposeInMainWorld("hsDesk", {
   get: () => ipcRenderer.invoke("desk:get"),
   set: o => ipcRenderer.invoke("desk:set", o),
   quit: () => ipcRenderer.invoke("desk:quit"),
+  shot: k => ipcRenderer.invoke("desk:shot", k),                              // 1210 — 진엔딩 스텝롤 추억 카드: 지금 화면을 찍어 둔다 → {ok}
+  memo: k => ipcRenderer.invoke("desk:memo", k),                              //   찍어 둔 화면 → data: 주소 (없으면 null)
   on: fn => { if(typeof fn === "function") ipcRenderer.on("desk:changed", (e, st) => fn(st)); }
 });

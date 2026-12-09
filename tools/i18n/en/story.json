@@ -6106,5 +6106,19 @@
  "‘두 번째 잔’을 본 뒤에 열 수 있다.": "Opens after you've seen ‘The Second Cup’.",
  "그 아이의 기록이 없다.": "There's no record of that child.",
  "그 아이": "that child",
- "두 번의 여름 사이 — ‘마지막 한 사람’. 값: 15 − 유적 단서 {0} − {1}의 신뢰 {2}": "Between Two Summers — ‘The Last One’. Cost: 15 − ruin clues {0} − {1}'s trust {2}"
+ "두 번의 여름 사이 — ‘마지막 한 사람’. 값: 15 − 유적 단서 {0} − {1}의 신뢰 {2}": "Between Two Summers — ‘The Last One’. Cost: 15 − ruin clues {0} − {1}'s trust {2}",
+ "학원을 다시 열다": "The Academy Reopens",
+ "첫 원정 완주 — {0}": "First Expedition Cleared — {0}",
+ "첫 여름 합숙": "First Summer Camp",
+ "여신의 눈물 — 처음 열린 마음": "Goddess Tear — A Heart First Opened",
+ "첫 졸업식": "First Graduation",
+ "제 {0}회 · {1}": "Class {0} · {1}",
+ "{0} {1} 입학": "Enrolled {1}, {0}",
+ "PC · 그날의 화면": "PC · That Day's Screen",
+ "졸업 증서": "Diploma",
+ "· 명성 +{0} · {1} G": "· Fame +{0} · {1} G",
+ "커뮤니티": "Community",
+ "소식 · 패치 노트 · 버그 제보는 디스코드와 X 에서 전한다.": "News, patch notes and bug reports live on Discord and X.",
+ "정식판 소식은 디스코드와 X 에서 전한다.": "Follow Discord and X for news about the full game.",
+ "Steam에서 찜하기": "Wishlist on Steam"
 }

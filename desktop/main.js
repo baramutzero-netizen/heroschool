@@ -111,13 +111,20 @@ function tell(){                                                              //
   try{ win.webContents.mainFrame.framesInSubtree.forEach(f => { try{ f.send("desk:changed", st); }catch(e){} }); }catch(e){}
 }
 
+/* 1210 — 바깥 링크. 스팀이 띄운 판(스팀이 SteamAppId · SteamGameId 를 넣어 준다)이면 스팀 상점 링크를 스팀 클라이언트로 (steam://store/<AppID> — 로그인된 채로 바로 찜하기)
+   게임은 늘 https 상점 링크(UTM 포함 — HS_LINKS.steam · comm_block.js)를 연다 — 스토브 · 웹판은 그대로 브라우저 */
+function openExt(url){
+  const m = /^https:\/\/store\.steampowered\.com\/app\/(\d+)/i.exec(url);
+  if(m && (process.env.SteamAppId || process.env.SteamGameId)) return shell.openExternal("steam://store/" + m[1]).catch(() => shell.openExternal(url));
+  return shell.openExternal(url);
+}
 function open(){
   const base = {title: TITLE, backgroundColor: "#F6F3E9", show: false, autoHideMenuBar: true, icon: path.join(__dirname, "build", "icon.png"),
     webPreferences: {preload: process.env.HS_NO_PRELOAD ? undefined : path.join(__dirname, "preload.js"),   // HS_NO_PRELOAD — 시험용 (preload 없이 __desk 다리만)
       contextIsolation: true, sandbox: true, nodeIntegrationInSubFrames: true, backgroundThrottling: false, spellcheck: false}};
   const w = new BrowserWindow(D.windowOptions(S, base));
-  w.webContents.setWindowOpenHandler(({url}) => { if(/^https?:/i.test(url)) shell.openExternal(url); return {action: "deny"}; });
-  w.webContents.on("will-navigate", (e, url) => { if(!url.startsWith("app://")){ e.preventDefault(); if(/^https?:/i.test(url)) shell.openExternal(url); } });
+  w.webContents.setWindowOpenHandler(({url}) => { if(/^https?:/i.test(url)) openExt(url); return {action: "deny"}; });
+  w.webContents.on("will-navigate", (e, url) => { if(!url.startsWith("app://")){ e.preventDefault(); if(/^https?:/i.test(url)) openExt(url); } });
   w.webContents.on("before-input-event", (e, input) => {
     if(input.type !== "keyDown") return;
     if(input.key === "F11" || (input.alt && input.key === "Enter")){ e.preventDefault(); setMode(S.mode === "window" ? "fullscreen" : "window"); }
@@ -185,10 +192,31 @@ function deskHttp(u){
   try{
     if(op === "get") return J(deskGet(u.searchParams.get("first") === "1"));
     if(op === "set"){ let o = {}; try{ o = JSON.parse(u.searchParams.get("o") || "{}"); }catch(e){} return J(deskSet(o)); }
+    if(op === "shot") return memoShot(u.searchParams.get("k")).then(J);
+    if(op === "memo"){ const b = memoBytes(u.searchParams.get("k")); return b ? new Response(b, {headers: {"content-type": "image/jpeg", "cache-control": "no-store"}}) : new Response("not found", {status: 404}); }
     if(op === "quit"){ log("quit-by-game"); quitting = true; setTimeout(() => app.quit(), 50); return J({ok: true}); }
   }catch(e){ return J({error: String(e && e.message || e)}); }
   return new Response("not found", {status: 404});
 }
+/* 1210 — 진엔딩 스텝롤의 추억 카드 B (게임 블록 SROLL): 그날의 화면을 찍어 %APPDATA%\HeroSchool\memories\<이름>.jpg 로 (가로 960 · JPEG) ·
+   이름은 게임이 준다(판 id-장면) · 같은 이름은 덮어쓴다. 스텝롤이 memo 로 다시 읽는다 (IPC 는 data: 주소 · __desk/memo 는 그림 그대로) */
+const MEMO = () => path.join(app.getPath("userData"), "memories");
+const memoKey = k => String(k || "").replace(/[^a-z0-9_-]/gi, "").slice(0, 64);
+async function memoShot(k){
+  k = memoKey(k);
+  if(!k || !win || win.isDestroyed()) return {ok: false};
+  try{
+    let img = await win.webContents.capturePage();
+    if(img.isEmpty()) return {ok: false};
+    if(img.getSize().width > 960) img = img.resize({width: 960, quality: "good"});
+    fs.mkdirSync(MEMO(), {recursive: true});
+    fs.writeFileSync(path.join(MEMO(), k + ".jpg"), img.toJPEG(82));
+    return {ok: true};
+  }catch(e){ log("memo-shot-failed", String(e && e.message || e)); return {ok: false}; }
+}
+function memoBytes(k){ k = memoKey(k); if(!k) return null; try{ return fs.readFileSync(path.join(MEMO(), k + ".jpg")); }catch(e){ return null; } }
+ipcMain.handle("desk:shot", (e, k) => memoShot(k));
+ipcMain.handle("desk:memo", (e, k) => { const b = memoBytes(k); return b ? "data:image/jpeg;base64," + b.toString("base64") : null; });
 ipcMain.handle("desk:get", e => deskGet(!!(win && e.sender === win.webContents)));
 ipcMain.handle("desk:set", (e, o) => deskSet(o));
 ipcMain.handle("desk:quit", () => { log("quit-by-game"); quitting = true; app.quit(); });
