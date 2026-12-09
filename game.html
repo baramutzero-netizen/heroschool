@@ -2559,6 +2559,9 @@ html.ffop-pack.ffop-reveal #modalRoot [data-mon="mon_goddess"] img.monspr{
 .demo-end .hs-comm{margin:0 0 14px}
 .hs-wish{text-decoration:none!important}
 /* COMM_CSS_END */
+/* CGETCH_CSS_START — 동판화 CG (1210 · apply_cgetch.py) ─ 점 그대로 그리던 무대에서 동판화만 부드럽게 */
+.prst[data-cg="2"] .rv-img,.prst[data-tre="now2"] .rv-img,.spst .rv-img{image-rendering:auto}
+/* CGETCH_CSS_END */
 /* SROLL_CSS_START — 진엔딩 스텝롤 (1210 · apply_sroll.py · 목업 mockups/ending-song/staffroll.html 의 CSS 를 .sroll 아래로) */
 .sroll{position:fixed;inset:0;z-index:960;background:#120d0a;color:#efe3cf;font-family:"Gowun Batang","Nanum Myeongjo",Batang,serif;overflow:hidden;opacity:0;transition:opacity 1.6s ease;cursor:default;user-select:none;-webkit-user-select:none}
 .sroll.on{opacity:1}.sroll.out{opacity:0;transition:opacity 1.2s ease}
@@ -7606,7 +7609,7 @@ const TUT_ICON=(typeof I18N!=="undefined"&&(I18N.lang==="en"||((I18N.lang==="ja"
 const TUT_IMG={"1":"assets/tut_img/1.webp?v=5c18ef9f","2":"assets/tut_img/2.webp?v=726ab4c7","3":"assets/tut_img/3.webp?v=7e63bf9a","4":"assets/tut_img/4.webp?v=263eec4a","5":"assets/tut_img/5.webp?v=720735dc","6":"assets/tut_img/6.webp?v=847cc25b","7":"assets/tut_img/7.webp?v=8fd0914b","8":"assets/tut_img/8.webp?v=a946cebf","9":"assets/tut_img/9.webp?v=30bfee6f","10":"assets/tut_img/10.webp?v=d2617b1e","11":"assets/tut_img/11.webp?v=bc305587","12":"assets/tut_img/12.webp?v=42850253"};
 const PROL_IMG={"1":"assets/prol_img/1.webp?v=f8ddf596","2":"assets/prol_img/2.webp?v=83c67738","3":"assets/prol_img/3.webp?v=d4affae4"};
 const VICT_IMG={"paladin":"assets/vict_img/paladin.webp?v=59b9ae54","rogue":"assets/vict_img/rogue.webp?v=9d21f67b","forcemage":"assets/vict_img/forcemage.webp?v=974e6141","ninja":"assets/vict_img/ninja.webp?v=697d2112","spellsword":"assets/vict_img/spellsword.webp?v=c61cea2c","druid":"assets/vict_img/druid.webp?v=bf940093","sword":"assets/vict_img/sword.webp?v=8410e9aa","gunner":"assets/vict_img/gunner.webp?v=e9318d49","darkpriest":"assets/vict_img/darkpriest.webp?v=e72d0c97","priest":"assets/vict_img/priest.webp?v=e145e946","monk":"assets/vict_img/monk.webp?v=07b36c81","wizard":"assets/vict_img/wizard.webp?v=3a13afae","archer":"assets/vict_img/archer.webp?v=e2f0f613","bard":"assets/vict_img/bard.webp?v=450f51ce","enchanter":"assets/vict_img/enchanter.webp?v=2d160b78","timemage":"assets/vict_img/timemage.webp?v=f6dc5b3f"};
-const POPUP_IMG={"spring":"assets/popup_img/spring.webp?v=bba45307","summer":"assets/popup_img/summer.webp?v=ea1ab5c6","fall":"assets/popup_img/fall-px.webp?v=f556e743","winter":"assets/popup_img/winter.webp?v=b7486f9c","winter3":"assets/popup_img/winter3.webp?v=58d3a2d3"};
+const POPUP_IMG={"spring":"assets/cg_etch/spring.webp?v=f1a26901","summer":"assets/cg_etch/summer.webp?v=c6872abf","fall":"assets/cg_etch/fall.webp?v=ed8e51be","winter":"assets/cg_etch/winter.webp?v=f5037d37","winter3":"assets/cg_etch/winter3.webp?v=eed89204"};
 const FACE_IMG={"paladin":"assets/student-portraits-v2/paladin-512.png?v=8e3f93cb","sword":"assets/student-portraits-v2/sword-512.png?v=8bbd6faa","monk":"assets/student-portraits-v2/monk-512.png?v=a43ac2e1","druid":"assets/student-portraits-v2/druid-512.png?v=609f0371","archer":"assets/student-portraits-v2/archer-512.png?v=b1afe9ea","rogue":"assets/student-portraits-v2/rogue-512.png?v=bc69eeb7","wizard":"assets/student-portraits-v2/wizard-512.png?v=08c7849c","forcemage":"assets/student-portraits-v2/forcemage-512.png?v=0f98a196","spellsword":"assets/student-portraits-v2/spellsword-512.png?v=29b9058d","gunner":"assets/student-portraits-v2/gunner-512.png?v=46486a21","ninja":"assets/student-portraits-v2/ninja-512.png?v=f6b8c86b","priest":"assets/student-portraits-v2/priest-512.png?v=298ef897","darkpriest":"assets/student-portraits-v2/darkpriest-512.png?v=a1bcd703","timemage":"assets/student-portraits-v2/timemage-512.png?v=ecda001f","enchanter":"assets/student-portraits-v2/enchanter-512.png?v=2590b526","bard":"assets/student-portraits-v2/bard-512.png?v=835281ed"};
 const MON_IMG={"mon_brine":{"w":192,"h":102,"k":2.6667,"w0":512,"src":"assets/mon_img/mon_brine-pixel.webp?v=b84bf21f","a":{"w":192,"h":89,"s":1.2,"x":-51,"y":-5,"src":"assets/mon_img/mon_brine-attack.webp?v=985535c1"}},"mon_dummy":{"w":192,"h":157,"k":1.3333,"w0":256,"src":"assets/mon_img/mon_dummy-pixel.webp?v=a9ad9933","a":{"w":192,"h":129,"s":1.18,"x":-45,"y":5,"src":"assets/mon_img/mon_dummy-attack.webp?v=5c3bee9b"}},"mon_gargoyle":{"w":192,"h":112,"k":2.6667,"w0":512,"src":"assets/mon_img/mon_gargoyle-pixel.webp?v=1d3412b3","a":{"w":192,"h":99,"s":1.0,"x":-8,"y":13,"src":"assets/mon_img/mon_gargoyle-attack.webp?v=1a41fb10"}},"mon_guardian":{"w":192,"h":102,"k":2.6667,"w0":512,"src":"assets/mon_img/mon_guardian-pixel.webp?v=e2ca37eb","a":{"w":192,"h":92,"s":1.08,"x":-3,"y":3,"src":"assets/mon_img/mon_guardian-attack.webp?v=f97773c7"}},"mon_wraith":{"w":192,"h":160,"k":1.3333,"w0":256,"src":"assets/mon_img/mon_wraith-pixel.webp?v=412f3f71","a":{"w":192,"h":145,"s":1.15,"x":-31,"y":-5,"src":"assets/mon_img/mon_wraith-attack.webp?v=9d63b644"}},"mon_wood":{"w":192,"h":146,"k":1.3333,"w0":256,"src":"assets/mon_img/mon_wood-pixel.webp?v=5fa44f5d","a":{"w":192,"h":135,"s":1.02,"x":-22,"y":8,"src":"assets/mon_img/mon_wood-attack.webp?v=f88c7815"}},"mon_target":{"w":192,"h":162,"k":1.3333,"w0":256,"src":"assets/mon_img/mon_target-pixel.webp?v=e8bf7bcc","a":{"w":192,"h":170,"s":0.9,"x":7,"y":-7,"src":"assets/mon_img/mon_target-attack.webp?v=bb1eff27"}},"mon_sentry":{"w":192,"h":179,"k":1.3333,"w0":256,"src":"assets/mon_img/mon_sentry-pixel.webp?v=3b0f1b0f","a":{"w":192,"h":124,"s":1.29,"x":-56,"y":21,"src":"assets/mon_img/mon_sentry-attack.webp?v=cde58e28"}},"mon_foghound":{"w":192,"h":102,"k":1.3333,"w0":256,"src":"assets/mon_img/mon_foghound-pixel.webp?v=40666b94","a":{"w":192,"h":98,"s":0.95,"x":3,"y":9,"src":"assets/mon_img/mon_foghound-attack.webp?v=32d8220f"}},"mon_lantern":{"w":192,"h":173,"k":1.3333,"w0":256,"src":"assets/mon_img/mon_lantern-pixel.webp?v=d7eb083a","a":{"w":192,"h":165,"s":1.05,"x":-19,"y":-3,"src":"assets/mon_img/mon_lantern-attack.webp?v=7bf598c0"}},"mon_bellcrab":{"w":192,"h":125,"k":1.3333,"w0":256,"src":"assets/mon_img/mon_bellcrab-pixel.webp?v=7496473a","a":{"w":192,"h":127,"s":1.0,"x":1,"y":-2,"src":"assets/mon_img/mon_bellcrab-attack.webp?v=63bdc475"}},"mon_clockcrow":{"w":192,"h":129,"k":1.3333,"w0":256,"src":"assets/mon_img/mon_clockcrow-pixel.webp?v=84842b02","a":{"w":192,"h":141,"s":1.1,"x":-12,"y":-26,"src":"assets/mon_img/mon_clockcrow-attack.webp?v=6373f3a1"}},"mon_choir":{"w":192,"h":183,"k":1.3333,"w0":256,"src":"assets/mon_img/mon_choir-pixel.webp?v=4f254061","a":{"w":192,"h":168,"s":1.08,"x":9,"y":2,"src":"assets/mon_img/mon_choir-attack.webp?v=a58b8199"}},"mon_saltcrab":{"w":192,"h":126,"k":1.3333,"w0":256,"src":"assets/mon_img/mon_saltcrab-pixel.webp?v=e142fab3","a":{"w":192,"h":125,"s":1.07,"x":-22,"y":-8,"src":"assets/mon_img/mon_saltcrab-attack.webp?v=64e4ef79"}},"mon_jelly":{"w":192,"h":182,"k":1.3333,"w0":256,"src":"assets/mon_img/mon_jelly-pixel.webp?v=58dc0f82","a":{"w":192,"h":155,"s":1.08,"x":-34,"y":5,"src":"assets/mon_img/mon_jelly-attack.webp?v=ea61079f"}},"mon_diver":{"w":192,"h":152,"k":1.3333,"w0":256,"src":"assets/mon_img/mon_diver-pixel.webp?v=fa0b38e1","a":{"w":192,"h":107,"s":1.3,"x":-50,"y":13,"src":"assets/mon_img/mon_diver-attack.webp?v=949296b2"}},"mon_oath":{"w":192,"h":171,"k":1.3333,"w0":256,"src":"assets/mon_img/mon_oath-pixel.webp?v=97e42310","a":{"w":192,"h":150,"s":1.18,"x":-10,"y":-6,"src":"assets/mon_img/mon_oath-attack.webp?v=0539418c"}},"mon_scribe":{"w":192,"h":170,"k":1.3333,"w0":256,"src":"assets/mon_img/mon_scribe-pixel.webp?v=d21d589a","a":{"w":192,"h":162,"s":1.04,"x":-26,"y":2,"src":"assets/mon_img/mon_scribe-attack.webp?v=dafd81cc"}},"mon_blade":{"w":192,"h":177,"k":1.3333,"w0":256,"src":"assets/mon_img/mon_blade-pixel.webp?v=3a1371df","a":{"w":192,"h":193,"s":0.88,"x":-9,"y":5,"src":"assets/mon_img/mon_blade-attack.webp?v=e5007006"}},"mon_muscle":{"w":192,"h":130,"k":1.3333,"w0":256,"src":"assets/mon_img/mon_muscle-pixel.webp?v=07de3fd7","a":{"w":192,"h":99,"s":1.08,"x":-31,"y":23,"src":"assets/mon_img/mon_muscle-attack.webp?v=6299b9f9"}}};
 /* ── 마왕 다크네스 — 전용 시트 한 장 (256px 칸 6×5, 기준점은 다른 직업과 같다).
@@ -29337,7 +29340,7 @@ function evolveCeremony(c){
    편지가 오면 시설 탭의 ??? 가 차원 포탈로 드러난다 */
 /* 직접 의뢰를 받다 (0926) — 처음 맞는 봄의 7주차를 마치면 (1003 — 전에는 가을 1주차). 와이번 토벌 5,000G + 학생들의 잡일 300G, 개인 행동에 의뢰가 열린다 */
 /* STORY_ART_START */
-const STORY_ART = {"guild1": "assets/story_art/guild1-spring.webp?v=f2da1d2b", "guild2": "assets/story_art/guild2-spring-px.webp?v=591e3409", "guild3": "assets/story_art/guild3-spring-px.webp?v=c40eba16", "guild4": "assets/story_art/guild4-spring.webp?v=2288dbbb", "rival1": "assets/story_art/rival1.webp?v=ed0bcf51", "rival2": "assets/story_art/rival2.webp?v=52a372a1"};
+const STORY_ART = {"guild1": "assets/story_art/guild1-spring.webp?v=f2da1d2b", "guild2": "assets/cg_etch/guild2.webp?v=3dadc086", "guild3": "assets/cg_etch/guild3.webp?v=6653eae4", "guild4": "assets/story_art/guild4-spring.webp?v=2288dbbb", "rival1": "assets/story_art/rival1.webp?v=ed0bcf51", "rival2": "assets/story_art/rival2.webp?v=52a372a1"};
 /* STORY_ART_END */
 /* 1010 영어판 — 편지 글만 영어로 다시 쓴 판 (STORY_ART 블록은 sprites/story.py 가 쓰므로 밖에 둔다) */
 const STORY_ART_EN = {"guild4": "assets/story_art/guild4-spring-en.webp?v=127079db"};
@@ -29420,7 +29423,7 @@ function tryPortalLetter(){
    주간 훅은 S.week++ 전에 돌므로 S.week+1 = 방금 끝난 주차.
    팝업 셋: 상자 → 초콜릿과 편지 → 성격대로 쓴 감사 인사. 이명은 빼고 이름만 적는다 */
 /* VALENTINE_ART_START */
-const VALENTINE_ART = {"1": "assets/valentine_art/1.webp?v=6596248a", "2": "assets/valentine_art/2.webp?v=e5e833d7", "3": "assets/valentine_art/3.webp?v=fe4f278a"};
+const VALENTINE_ART = {"1": "assets/cg_etch/valentine1.webp?v=7c47b3e3", "2": "assets/cg_etch/valentine2.webp?v=b9aefdb6", "3": "assets/cg_etch/valentine3.webp?v=c6fcc33b"};
 /* VALENTINE_ART_END */
 const VALENTINE_WEEK = 4;
 const VALENTINE_MSG = {
@@ -29444,7 +29447,7 @@ const VALENTINE_MSG = {
            "재능은 타고났다지만, 그것을 어디에 쓸지는 여기서 배웠습니다. 3년 동안 감사했습니다."]
 };
 /* SPARKLER_ART_START */
-const SPARKLER_ART = {"1": "assets/sparkler_art/1-px.webp?v=a5be4e7a", "2": "assets/sparkler_art/2-px.webp?v=5ea30bb7"};
+const SPARKLER_ART = {"1": "assets/cg_etch/sparkler1.webp?v=b4544d27", "2": "assets/cg_etch/sparkler2.webp?v=516255f3"};
 /* SPARKLER_ART_END */
 /* ── 학원제 개막식의 밤 — 1년차 여름 5주를 마치면, 멀리서 터지는 학원제 폭죽을 보다가 학생 하나가 작은 폭죽을 사 온다 ── */
 const SPARKLER_WEEK = 5;   // 표시 주차 (S.week+1)
@@ -44494,7 +44497,7 @@ window.RVST = {pick: rvPick, queue: rvQueue, play: rvPlay, after: rvAfter, previ
    · 자동화(navigator.webdriver)에서는 고르지 않는다 (예전 다섯 쪽) — 시험은 window.__rqstForce = true */
 (() => {
 const RQ_FACE = {"paladin":{"joy":"assets/fst_faces/paladin-joy.png?v=c9da63fb","smile":"assets/fst_faces/paladin-smile.png?v=8da3ff3a","surprised":"assets/fst_faces/paladin-surprised.png?v=2cfa23da","flustered":"assets/fst_faces/paladin-flustered.png?v=9b84dc29","motivated":"assets/fst_faces/paladin-motivated.png?v=08a8abc1","sad":"assets/fst_faces/paladin-sad.png?v=693ef721","heroic-confidence":"assets/fst_faces/paladin-heroic-confidence.png?v=a0368baf"},"darkpriest":{"cold-empty":"assets/fst_faces/darkpriest-cold-empty.png?v=f69aa9fd","smile":"assets/fst_faces/darkpriest-smile.png?v=51f67484","motivated":"assets/fst_faces/darkpriest-motivated.png?v=20951f88","sad":"assets/fst_faces/darkpriest-sad.png?v=36bef770","impish":"assets/fst_faces/darkpriest-impish.png?v=a470ecdb"},"wizard":{"sleepy-cat":"assets/fst_faces/wizard-sleepy-cat.png?v=02b87b13","surprised":"assets/fst_faces/wizard-surprised.png?v=79818b69","flustered":"assets/fst_faces/wizard-flustered.png?v=ca94f433","tired":"assets/fst_faces/wizard-tired.png?v=8c795a66"}};   // apply_rqst.py — {직업: {표정: 표정 그림 + ?v=}} (학생 얼굴 — WebP 로 바꾸지 않는다)
-const RQ_ART = {"guild":"assets/story_art/guild2-spring-px.webp?v=591e3409","gate":"assets/story_art/guild3-spring-px.webp?v=c40eba16"};     // apply_rqst.py — 도트화한 길드 삽화 2 · 정문 삽화 3 {guild, gate} (1022 사용자 '와이번 삽화하고 마을 정문 삽화 픽셀화' — mockups/request-story/src/pixelize.py)
+const RQ_ART = {"guild":"assets/cg_etch/guild2.webp?v=3dadc086","gate":"assets/cg_etch/guild3.webp?v=6653eae4"};     // apply_rqst.py — 도트화한 길드 삽화 2 · 정문 삽화 3 {guild, gate} (1022 사용자 '와이번 삽화하고 마을 정문 삽화 픽셀화' — mockups/request-story/src/pixelize.py)
 const RQ_ID = "request-unlock-v1";
 const RQ_JOBS = ["wizard", "paladin", "darkpriest"];
 const RQ_ALL = ["wizard", "paladin", "darkpriest", "bank"];                  // 초상화 — 왼쪽부터 (나와 있는 것만 가운데로 모은다)
@@ -44518,9 +44521,9 @@ const RQ_BG = {
   desk:  {px: 1, z: 1, f: [.42, .46], src: () => (typeof MDESK_ART !== "undefined" && MDESK_ART.ext) || ""},
   town:  {px: 1, z: 2.5, f: [.45, .57], src: () => (typeof TOWN_IMG !== "undefined" && (TOWN_IMG[townSeason() + "_lv" + townStage()] || TOWN_IMG.spring_lv1)) || ""},
   bank:  {px: 1, z: 1, f: [.5, .52], src: () => (typeof TIN_ART !== "undefined" && TIN_ART.room && TIN_ART.room.bank) || ""},
-  guild: {px: 1, z: 1, f: [.58, .42], src: () => RQ_ART.guild || ""},
-  gate:  {px: 1, z: 1, f: [.42, .6], src: () => RQ_ART.gate || "",
-          views: {crop: {z: 2.7, f: [.34, .1]}, full: {z: 1, f: [.42, .6]}}}   // crop — 노을 하늘 · 해 · 언덕 위 성만 (마스터 두건 꼭대기가 그림 36% 높이 — 어느 화면이든 대화창 위로 안 보이게 2.7배 · 위쪽에 붙인다 · 숨은 세 학생은 오른쪽 밖)
+  guild: {px: 0, z: 1, f: [.58, .42], src: () => RQ_ART.guild || ""},
+  gate:  {px: 0, z: 1, f: [.42, .6], src: () => RQ_ART.gate || "",
+          views: {crop: {z: 3, f: [.74, .12]}, full: {z: 1, f: [.42, .6]}}}   // crop — 노을 하늘 · 해 · 언덕 위 성만 (마스터 두건 꼭대기가 그림 36% 높이 — 어느 화면이든 대화창 위로 안 보이게 2.7배 · 위쪽에 붙인다 · 숨은 세 학생은 오른쪽 밖)
 };
 /* 장면 — bg 배경 · z · f 배경 맞춤(배경 기본값 대신) · tone past 회상 / late 저녁 / morn 아침 · cap 자막 · cast 나와 있는 초상화 · faces 처음 표정 · view 정문 삽화 보기 */
 const RQ_SCENES = {
@@ -62337,7 +62340,7 @@ window.SMST = {snap: smSnap, play: smPlay, after: smAfter, replay: smReplay, pre
    · 자동화(navigator.webdriver)에서는 띄우지 않는다 (예전 네 쪽) — 시험은 window.__spstForce = true */
 (() => {
 const SP_FACE = {"paladin":{"joy":"assets/fst_faces/paladin-joy.png?v=c9da63fb","smile":"assets/fst_faces/paladin-smile.png?v=8da3ff3a","motivated":"assets/fst_faces/paladin-motivated.png?v=08a8abc1","surprised":"assets/fst_faces/paladin-surprised.png?v=2cfa23da"}};   // apply_spst.py — {paladin: {표정: 표정 그림 + ?v=}} (학생 얼굴 — WebP 로 바꾸지 않는다)
-const SP_ART = {"1":"assets/sparkler_art/1-px.webp?v=a5be4e7a","2":"assets/sparkler_art/2-px.webp?v=5ea30bb7"};     // apply_spst.py — 도트 삽화 {"1" · "2": 경로?v=} (사용자 1023 '원화 2개 다른 그림들과 마찬가지로 픽셀화' — mockups/sparkler-night/src/pixelize.py · 게임은 assets/sparkler_art/1-px · 2-px.webp)
+const SP_ART = {"1":"assets/cg_etch/sparkler1.webp?v=b4544d27","2":"assets/cg_etch/sparkler2.webp?v=516255f3"};     // apply_spst.py — 도트 삽화 {"1" · "2": 경로?v=} (사용자 1023 '원화 2개 다른 그림들과 마찬가지로 픽셀화' — mockups/sparkler-night/src/pixelize.py · 게임은 assets/sparkler_art/1-px · 2-px.webp)
 const SP_ID = "sparkler-night-v1";
 const SP_LK = window.HS_LANG === "en" ? 1.6 : 1;
 const SP_CPS = 30 * SP_LK;
@@ -63373,7 +63376,7 @@ window.PRTK = {start, stop, pick, band, sitOf, lines: {sit: PK_SIT, mood: PK_MOO
    · 자동화(navigator.webdriver)에서는 띄우지 않는다 (예전 두 쪽) — 시험은 window.__prstForce = true */
 (() => {
 const PR_FACE = {"paladin":{"joy":"assets/fst_faces/paladin-joy.png?v=c9da63fb","motivated":"assets/fst_faces/paladin-motivated.png?v=08a8abc1","smile":"assets/fst_faces/paladin-smile.png?v=8da3ff3a"},"wizard":{"smile":"assets/fst_faces/wizard-smile.png?v=d2ae512d","joy":"assets/fst_faces/wizard-joy.png?v=a1a0733e"},"darkpriest":{"smile":"assets/fst_faces/darkpriest-smile.png?v=51f67484","joy":"assets/fst_faces/darkpriest-joy.png?v=775cc84f"}};   // apply_prst.py — {직업: {표정: 표정 그림 + ?v=}} (학생 얼굴 — WebP 로 바꾸지 않는다)
-const PR_ART = {"2":"assets/prol_img/2-px.webp?v=b2449711","3":"assets/prol_img/3-px.webp?v=b078a7a9"};     // apply_prst.py — 도트 CG {"2" · "3": 경로?v=} (사용자 1024 '2 CG 픽셀화 진행하고 1번 CG는 여기만 쓰고' — mockups/prologue/src/pixelize.py · 정문은 문 사이 마을만 · 게임은 assets/prol_img/2-px · 3-px.webp)
+const PR_ART = {"2":"assets/cg_etch/gate.webp?v=765053cc","3":"assets/prol_img/3-px.webp?v=b078a7a9"};     // apply_prst.py — 도트 CG {"2" · "3": 경로?v=} (사용자 1024 '2 CG 픽셀화 진행하고 1번 CG는 여기만 쓰고' — mockups/prologue/src/pixelize.py · 정문은 문 사이 마을만 · 게임은 assets/prol_img/2-px · 3-px.webp)
 const PR_VER = 2;
 const PR_LK = window.HS_LANG === "en" ? 1.6 : 1;
 const PR_CPS = 30 * PR_LK;
@@ -66185,8 +66188,8 @@ const OPENING = {
   date: {ms:4700, tail:300},                   // '—왕국력 230년, 가을' — 빛이 다 덮이고 시간 리와인드 소리가 끝난 뒤
   typer: {ms:5950, tail:300},                  // '용사 학원 키우기 / 학원이 망했다' 타자기 — 위 글이 사라지고 0.5초 뒤, 끝나면 아버지의 마지막 (1004 · 1005)
   /* 아버지의 마지막 (1005) — 그림 둘(사용자 원본 1536x1024 PNG → WebP q78) · 글 넷은 캔버스 글자 (OPTX · 1010 전엔 APNG) */
-  hands: "assets/opening/father-hands.webp?v=ed41aae8",                 // 맞잡은 손 — 손을 잡을 때부터 대화창 위에
-  grave: "assets/opening/father-grave.webp?v=8c23de1d",                 // 무덤 — '—왕국력 230년, 겨울' 뒤
+  hands: "assets/cg_etch/hands.webp?v=0902bb4d",                 // 맞잡은 손 — 손을 잡을 때부터 대화창 위에
+  grave: "assets/cg_etch/grave.webp?v=483ebeac",                 // 무덤 — '—왕국력 230년, 겨울' 뒤
   dontsay: {ms:5050, tail:300},                // '그런 말 하지마.'
   dream: {ms:5050, tail:300},                  // '내 꿈은...'
   hero: {ms:5100, tail:300},                   // '자랑스러운 아빠 같은 영웅이 되고 싶은 거니까......'
