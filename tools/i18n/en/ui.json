@@ -2767,5 +2767,9 @@
  "정식판에서 이어서 하려면 세이브 파일을 저장해 두자. 정식판의 설정 › 게임 › 이어하기에서 <b>파일에서 불러오기</b>로 이 학원을 그대로 이어 갈 수 있다.": "To keep playing in the full game, save your save file now. In the full game, go to Settings › Game › Continue Elsewhere and use <b>Import from File</b> to pick up this academy right where you left off.",
  "세이브 파일 저장": "Save File",
  "세이브 파일을 내려받았다.": "Save file downloaded.",
- "세이브 파일을 만들지 못했다.": "Couldn't create the save file."
+ "세이브 파일을 만들지 못했다.": "Couldn't create the save file.",
+ "아이들이 학원을 돕겠다고 의뢰까지 나서겠다니…": "The kids want to take on errands just to help the academy…",
+ "마음은 고맙지만, 무리하지 않게 내가 정해 줘야겠지.": "I appreciate it, but I should be the one deciding so they don't overdo it.",
+ "개인 행동을 의뢰로 바꾸면, 훈련 대신 의뢰를 나가서 보수를 벌어 올 거야.": "If I switch their Afternoon Activity to Errands, they'll head out on errands instead of training and bring back pay.",
+ "학생의 개인 행동을 눌러 의뢰로 바꿔 보세요.": "Tap a student's Afternoon Activity to switch it to Errands."
 }

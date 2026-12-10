@@ -45335,6 +45335,158 @@ window.RQST = {start: rqStart, play: rqPlay, after: rqAfter, preview: rqPreview,
   state: R, cues: RQ_CUES, scenes: RQ_SCENES, face: RQ_FACE, npcFace: rqNpcFace, trio: rqTrio, pay: rqPay, letter: RQ_LETTER, T: RQ_T, bgmAt: rqBgmAt, stateAt: rqState};
 })();
 /* RQST_END */
+/* RQGD_START — 1210 초반 스토리 03 '저희도 학원을 지키고 싶어요'(RQST) 뒤 — 마스터 독백 · 개인 행동을 의뢰로 바꾸는 안내 (tools/gen/patch/apply_rqgd.py)
+   사용자 1210: '저희도 학원을 지키고 싶어요 시나리오 이후 여기서 의뢰로 전환 가능하다는 튜토리얼을 추가해야할듯' (스케줄 화면 개인 행동 칸).
+   · 언제 — 이야기가 끝나고(S.rqst.step 2) 의뢰 안내(운영 안내 13)를 본 뒤 · 1년차 봄 · 아직 안 봤으면(S.rqgd) · 화면이 비어 있을 때 (팝업 · 의식 · 주 진행 · 전투 없음)
+   · 무엇 — 02 의 '마스터 독백 · 개인 행동 칸 안내'(RVST rvMono)와 같은 모양: .fst 생각 창에 독백 세 줄(넘기기만) → 금색 원 · 손가락 · 보조 문구가 이야기의 팔라딘
+     개인 행동 칸을 가리킨다 (넓은 화면 — 스케줄의 [data-sk-act] · 좁은 화면 — 명부의 #focusSel). 그 칸을 누르면 그 학생의 개인 행동이 의뢰로 바뀌고 끝 · 주를 진행해도 끝
+   · 옛 저장 — 이미 지난 학원(1년차 봄이 아니거나 S.rqgd)은 띄우지 않는다 */
+(() => {
+const RQGD_MONO = ["아이들이 학원을 돕겠다고 의뢰까지 나서겠다니…",
+  "마음은 고맙지만, 무리하지 않게 내가 정해 줘야겠지.",
+  "개인 행동을 의뢰로 바꾸면, 훈련 대신 의뢰를 나가서 보수를 벌어 올 거야."];
+const RQGD_TIP = "학생의 개인 행동을 눌러 의뢰로 바꿔 보세요.";
+const G = {on: false, sess: 0, root: null, typing: null, wait: null, guide: false, raf: 0, sid: null, narrow: false};
+const gq = s => G.root ? G.root.querySelector(s) : null;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const quiet = /[\s….‥]/, cps = 32 * (window.HS_LANG === "en" ? 1.6 : 1);
+function cast(){
+  const ids = (S && S.rqst && S.rqst.cast) || {}, L = (S && S.students) || [];
+  for(const k of ["paladin", "darkpriest", "wizard"]){ const st = L.find(s => s && String(s.id) === String(ids[k])); if(st) return st; }
+  return L[0] || null;
+}
+function due(){
+  if(!S || G.on || S.rqgd || !S.rqst || (S.rqst.step | 0) < 2) return false;
+  if((S.year | 0) !== 1 || S.phase !== "spring") return false;
+  if(typeof tutSeen !== "function" || !tutSeen("13") || !actUnlocked() || !jobOpen()) return false;
+  const mr = document.getElementById("modalRoot");
+  return !(UI.wrun || UI.battle || UI.pendingTour || (UI.ceremonies || []).length || (mr && mr.innerHTML.trim()) || document.getElementById("bootLoader")
+    || (typeof OP !== "undefined" && OP) || (window.FST && FST.state && FST.state.on) || document.documentElement.classList.contains("modal-open")
+    || document.getElementById("rvmRoot") || (window.RBK && RBK.isOpen && RBK.isOpen()));
+}
+function target(){
+  if(!G.sid) return null;
+  const e = G.narrow ? (UI.view === "roster" && UI.sel === G.sid ? document.getElementById("focusSel") : null)
+                     : (UI.view === "plan" ? document.querySelector(`#view .skstage [data-sk-act="${CSS.escape(String(G.sid))}"]`) : null);
+  if(!e) return null;
+  const r = e.getBoundingClientRect();
+  return r.width > 0 && r.height > 0 ? e : null;
+}
+function build(){
+  if(G.root) return;
+  const r = document.createElement("div");
+  r.id = "rqgdRoot"; r.className = "fst rvm";
+  r.innerHTML = `<div class="fst-hit"></div>
+    <div class="fst-guide" hidden><i class="fst-ring"></i><i class="fst-ring2"></i><i class="fst-finger"></i><div class="fst-tip">${esc(RQGD_TIP)}</div></div>
+    <div class="fst-think"><div class="fst-tx"></div><div class="fst-nx">▼</div></div>`;
+  document.body.appendChild(r);
+  G.root = r;
+  const hit = r.querySelector(".fst-hit");
+  hit.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); advance(); });
+  hit.addEventListener("wheel", e => e.preventDefault(), {passive: false});
+  hit.addEventListener("touchmove", e => e.preventDefault(), {passive: false});
+  const I = (typeof TIN_ART !== "undefined" && TIN_ART && TIN_ART.icons) || null, at = I && I.at && I.at.hand;   // 손가락 — 첫 시간표와 같은 아이콘
+  if(I && at){ const f = r.querySelector(".fst-finger"); f.style.setProperty("--fi", `url("${I.src}")`); f.style.setProperty("--fax", at[0]); f.style.setProperty("--fay", at[1]);
+    f.style.setProperty("--fiw", I.size[0]); f.style.setProperty("--fih", I.size[1]); }
+}
+function teardown(){ cancelAnimationFrame(G.raf); G.raf = 0; if(G.root) G.root.remove(); G.root = null; }
+document.addEventListener("keydown", e => {
+  if(!G.on || G.guide || !G.root) return;
+  if(e.key === " " || e.key === "Enter"){ e.preventDefault(); e.stopPropagation(); advance(); }
+}, true);
+/* 안내 중 — 그 칸을 누르면 그 학생의 개인 행동이 의뢰로 바뀌고 끝. 다시 그린 자리의 같은 칸에 떨어질 뒤따르는 클릭은 삼킨다 (의뢰 → 다음으로 넘어가지 않게) */
+let EAT = 0;
+document.addEventListener("pointerdown", e => {
+  if(!G.on || !G.guide) return;
+  const t = target();
+  if(!t || !(e.target === t || t.contains(e.target))) return;
+  e.preventDefault(); e.stopPropagation();
+  const st = S && (S.students || []).find(s => s && String(s.id) === String(G.sid));
+  if(st && st.focus !== "job"){ st.focus = "job"; delete st._prevFocus; try{ toast(`${dn(st)}의 개인 행동 — ${actName("job")}`); }catch(x){} }
+  EAT = performance.now() + 700;
+  done();
+}, true);
+document.addEventListener("click", e => { if(EAT && performance.now() < EAT){ EAT = 0; e.preventDefault(); e.stopPropagation(); } }, true);
+function advance(){
+  if(!G.on || G.guide) return;
+  if(G.typing){ G.typing(); return; }
+  if(G.wait){ const r = G.wait; G.wait = null; G.root && G.root.querySelectorAll(".fst-nx").forEach(e => e.classList.remove("on")); r(); }
+}
+function type(el, text, sess){
+  return new Promise(res => {
+    const ch = [...String(text || "")]; let n = 0, tm = 0;
+    const fin = () => { clearTimeout(tm); if(G.typing === fin) G.typing = null; el.textContent = text; res(); };
+    const step = () => {
+      if(sess !== G.sess){ if(G.typing === fin) G.typing = null; res(); return; }
+      n++; el.textContent = ch.slice(0, n).join("");
+      if(!quiet.test(ch[n - 1]) && typeof cwBlip === "function") cwBlip("csl_mst");
+      if(n >= ch.length){ fin(); return; }
+      let d = 1000 / cps;
+      if(ch[n - 1] === "…" && ch[n] !== "…") d += 300;
+      tm = setTimeout(step, d);
+    };
+    el.textContent = ""; G.typing = fin;
+    tm = setTimeout(step, 1000 / cps);
+  });
+}
+function loop(){
+  const g = gq(".fst-guide");
+  if(!G.on || !G.guide || !g){ G.raf = 0; if(g) g.hidden = true; return; }
+  if(UI.wrun){ done(); return; }                                              // 주를 진행했다 — 안내는 끝
+  const busy = document.documentElement.classList.contains("modal-open") || !!(window.RBK && RBK.isOpen && RBK.isOpen());
+  const t = busy ? null : target();
+  if(!t) g.hidden = true;
+  else {
+    const r = t.getBoundingClientRect(), pad = 5, W = innerWidth;
+    const box = [r.left - pad, r.top - pad, r.width + pad * 2, r.height + pad * 2];
+    g.querySelectorAll(".fst-ring, .fst-ring2").forEach(e => { e.style.left = box[0] + "px"; e.style.top = box[1] + "px"; e.style.width = box[2] + "px"; e.style.height = box[3] + "px"; });
+    const f = g.querySelector(".fst-finger"), fs = f.offsetWidth || 48, leftSide = r.left >= fs + 16;
+    f.classList.toggle("l", !leftSide);
+    f.style.left = (leftSide ? r.left - fs - 10 : r.right + 10) + "px"; f.style.top = (r.top + r.height / 2 - fs / 2) + "px";
+    const tp = g.querySelector(".fst-tip"); g.hidden = false;
+    const tw = tp.offsetWidth, th = tp.offsetHeight, up = r.top - th - 18 >= 4;
+    tp.classList.toggle("dn", !up);
+    const cx = r.left + r.width / 2, left = Math.min(W - 8 - tw, Math.max(8, cx - tw / 2));
+    tp.style.left = left + "px"; tp.style.top = (up ? r.top - th - 16 : r.bottom + 16) + "px"; tp.style.setProperty("--ax", (cx - left) + "px");
+  }
+  G.raf = requestAnimationFrame(loop);
+}
+async function start(force){
+  const st = cast();
+  if(!st || G.on || (!force && !due())) return false;
+  G.on = true; G.guide = false; G.sid = st.id; const sess = ++G.sess;
+  try{ closeModal(); }catch(e){}
+  G.narrow = !townMode();
+  if(G.narrow){ UI.view = "roster"; UI.sel = st.id; } else { UI.view = "plan"; UI.skPage = 0; }
+  render();
+  if(G.narrow){ const el = document.getElementById("focusSel"); if(el) el.scrollIntoView({block: "center"}); }
+  build();
+  G.root.classList.add("on");
+  await sleep(260); if(sess !== G.sess) return true;
+  const box = gq(".fst-think"), tx = gq(".fst-think .fst-tx");
+  box.classList.add("show");
+  for(const t of RQGD_MONO){
+    await type(tx, t, sess); if(sess !== G.sess) return true;
+    G.root.querySelectorAll(".fst-nx").forEach(e => e.classList.add("on"));
+    await new Promise(r => { G.wait = r; }); if(sess !== G.sess) return true;
+  }
+  box.classList.remove("show");
+  G.root.classList.remove("on");                                              // 화면을 평소처럼 (원 · 손가락 · 문구만)
+  G.guide = true;
+  if(!G.raf) G.raf = requestAnimationFrame(loop);
+  return true;
+}
+function done(){
+  if(!G.on) return;
+  G.on = false; G.guide = false; G.sess++; G.typing = null; G.wait = null;
+  teardown();
+  if(S){ S.rqgd = 1; try{ save(); }catch(e){} }
+  try{ render(); }catch(e){}
+}
+setInterval(() => { try{ if(typeof S !== "undefined" && S && !G.on && due()) start(); }catch(e){} }, 900);
+window.RQGD = {start: () => start(true), state: G};                           // 시험 · 목업 조작판
+})();
+/* RQGD_END */
 /* SCEN_START — 시나리오 다시 보기 (1023 · apply_scen.py) ─ 사용자 1023: '처음 볼 때는 무조건 건너뛰기를 안보여주고 마스터 화면의 모래시계를 시나리오 팝업으로 하고
    처음으로 시나리오 완료 시 해당 모래 시계를 클릭하면 나오는 팝업에 버튼으로 등록하도록 하자. 거기서 재생을 하면 건너뛰기 가능하게 하고'.
    · 시나리오 — 00 '그래서, 검을 내려놓았다'(PRST · 1024 프롤로그) · 01 '첫 번째 시간표'(FST) · 01B '한 장씩 알아가는 중'(RSTO · 1023) · 02 '한 번만 더'(RVST) · 03 '저희도 학원을 지키고 싶어요'(RQST) · 06 '석양을 향해서!'(SMST · 1023) · 07 '작은 불꽃'(SPST · 1023). 블록이 있고 replay 가 있는 것만.
