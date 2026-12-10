@@ -742,6 +742,23 @@ html[data-ui-concept="journal"] .npcname{color:#8a6a45}
 .dr-top h3{min-inline-size:0;margin:0;font-size:clamp(11px,1.6cqw,18px);overflow-wrap:anywhere}
 .dr-time{flex:none;width:clamp(38px,7.5cqw,54px);height:auto;filter:drop-shadow(0 2px 1px #29192380)}
 .dr-time .afternoon,.dr-stage[data-phase="pm"] + .dr-top .morning{display:none}
+/* DAYICON_CSS_START — 경과 보고 시간 아이콘 도트 원판 (1210 · apply_dayicon.py) ─ SVG 그림은 숨기고 시트 한 칸을 바탕으로 · 도트가 고르게 40px 고정 */
+.dr-time.dayicon{width:40px!important;height:40px!important;image-rendering:pixelated;background-repeat:no-repeat;filter:drop-shadow(0 2px 1px #29192380)}
+.dr-time.dayicon>:not(title){display:none!important}
+/* DAYICON_CSS_END */
+/* MTHL_CSS_START — 멘탈리티 연관 자리 밝히기 (1210 · apply_mthl.py) ─ 요소 모양대로 금빛 번짐 · 같은 줄의 나머지는 어둡게 · 정보 창 줄은 바탕색 */
+.lv-info .mt > div{cursor:help;border-radius:2px;transition:background .15s}
+.lv-info .mt > div.mthl-row{background:rgba(255,224,138,.2);box-shadow:inset 0 0 0 1px #ffe08a}
+.lv-info .mt > div.mthl-pin{background:rgba(255,224,138,.32)}
+.bf-stage.mthl-on .nsf-order .oc,.bf-stage.mthl-on .lv-hud .cp-box{transition:filter .15s}
+.bf-stage.mthl-on .nsf-order .oc:not(.mthl),.bf-stage.mthl-on .lv-hud .cp-box:not(.mthl){filter:brightness(.5) saturate(.6)!important}
+.bf-stage.mthl-on .mthl:not(.bf-unit):not(.bth-hp):not(.bth-sh):not(.kv > div){filter:drop-shadow(0 0 1px #fff3c4) drop-shadow(0 0 4px #ffd36e) drop-shadow(0 0 9px rgba(255,200,90,.85)) brightness(1.12)!important}
+.bf-stage.mthl-on .bf-unit.mthl .sprwrap{filter:drop-shadow(0 0 1px #fff3c4) drop-shadow(0 0 5px #ffd36e) drop-shadow(0 0 10px rgba(255,200,90,.8))}
+.lv-info .bth-hp.mthl,.lv-info .bth-sh.mthl,.lv-info .kv > div.mthl{background:rgba(255,224,138,.18);box-shadow:inset 0 0 0 1px #ffe08a;border-radius:2px}
+.lv-info .mthl-cap{margin-top:6px;padding:6px 8px;border-top:1px solid rgba(255,224,138,.45);font-size:11.5px;line-height:1.5}
+.lv-info .mthl-cap b{display:block;color:#ffe08a;font-weight:400}
+.lv-info .mthl-cap span{color:#e9dcc6}
+/* MTHL_CSS_END */
 .dr-stage[data-phase="pm"] + .dr-top .afternoon{display:inline}
 @container report-field (max-width:400px){
   .dr-stage[data-corner-seats] + .dr-top{position:static;order:-1;align-items:center;padding:2px 4px 5px}
@@ -4686,7 +4703,7 @@ html[data-ui-concept="journal"] .prepbar .pb-t{color:#4a3a2a}
 .rdrop-puff{position:absolute;left:-36px;top:-36px;width:72px;height:72px;border-radius:50%;border:4px solid #fff7d6;box-shadow:0 0 14px 2px #ffe9a0,inset 0 0 10px #ffe9a0;opacity:0;
   animation:rdPuff .46s ease-out var(--rd-d) both}
 @keyframes rdPuff{0%{opacity:0;transform:scale(.15)}25%{opacity:1}100%{opacity:0;transform:scale(1.6);border-width:1px}}
-.rdrop-it{position:absolute;left:calc(var(--rx,0px) - 32px);top:-46px;width:64px;height:64px;opacity:0;animation:rdPop .55s cubic-bezier(.2,1.6,.45,1) var(--rd-d) both}
+.rdrop-it{position:absolute;left:calc(var(--rx,0px) - 32px);top:-46px;width:64px;height:64px;opacity:0;pointer-events:auto;cursor:pointer;animation:rdPop .55s cubic-bezier(.2,1.6,.45,1) var(--rd-d) both}
 .rdrop-it::before{content:"";position:absolute;inset:-16px;border-radius:50%;background:radial-gradient(circle,var(--rg) 0,transparent 66%);opacity:.6}
 .rdrop-it img{position:relative;display:block;width:64px;height:64px;image-rendering:pixelated;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 8px var(--rg));
   animation:rdBob 1.6s ease-in-out calc(var(--rd-d) + .55s) infinite}
@@ -9671,19 +9688,23 @@ let RDP_TIP = null;                                               // {host, box,
 function relicDropTip(el, r){
   const T0 = RDP_TIP;
   if(!el){ if(T0){ T0.host.hidden = true; T0.at = null; } return; }
-  const ov = el.closest(".rdp-ov");
+  const ov = el.closest(".rdp-ov") || el.closest("#modalRoot .modal[data-bt]");   // 1210 — 전투 중 떨어진 유물(.rdrop-it)도 같은 상자로
   if(!ov || !window.RBK || !RBK.relicTip) return;
   let T = T0;
-  if(!T || !T.host.isConnected){
+  const inBt = !ov.classList.contains("rdp-ov");   // 1210 — 전투 창: 상자는 body 에 (VICTORY 배너 z 85 위 · 알림 z 90 아래) · 창이 닫히면 같이 숨긴다
+  if(!T || !T.host.isConnected || T.owner !== ov){
+    if(T && T.host.isConnected && T.owner !== ov && T.inBt) T.host.remove();
     const host = document.createElement("div");
-    host.className = "rdp-tiphost"; host.hidden = true; ov.append(host);
+    host.className = "rdp-tiphost"; host.hidden = true;
+    if(inBt){ host.style.zIndex = "88"; document.body.append(host); } else ov.append(host);
     const sr = host.attachShadow({mode: "open"});
     sr.innerHTML = `<style>${RBK.css}
 #fitIn.rdp-fit{position:relative;left:auto;top:auto;width:auto;height:auto;transform:none}
 #fitIn.rdp-fit .vtip{position:relative;left:0;top:0}
 .rdp-tn{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px}.rdp-tn .g{color:var(--ink3)}.rdp-tn .why{width:100%;color:var(--brass)}</style>`
       + `<div id="fitIn" class="rdp-fit"><div class="vtip" role="tooltip"></div></div>`;
-    T = RDP_TIP = {host, box: sr.querySelector(".vtip"), at: null};
+    T = RDP_TIP = {host, box: sr.querySelector(".vtip"), at: null, owner: ov, inBt};
+    if(inBt){ const iv = setInterval(()=>{ if(!ov.isConnected){ clearInterval(iv); host.remove(); } }, 300); }
   }
   if(T.at !== el){
     const why = relicDropWhy(r);
@@ -9699,6 +9720,15 @@ function relicDropTip(el, r){
   T.host.style.left = Math.round(x) + "px";
   T.host.style.top = Math.round(Math.max(8, Math.min(H - hh - 8, y))) + "px";
 }
+/* 1210 사용자 (플레이어 제보 '전투 중 떨어진 유물을 누르니 유물이 아니라 뒤의 몬스터 정보가 뜬다') — 떨어진 유물(.rdrop-it)을 누르거나(터치) 마우스를 올리면
+   획득 창과 같은 능력 상자(relicDropTip). 누르기는 창(window) 잡기 단계에서 막아 뒤 유닛의 정보 창(LVSLOT unitInfo — document 잡기)으로 가지 않게 */
+function rdropAt(e){ const it = e.target && e.target.closest && e.target.closest("#modalRoot .modal[data-bt] .rdrop-it"); if(!it) return null;
+  const M = it.closest(".modal[data-bt]"), r = M && M.__drops && M.__drops[+it.dataset.rd]; return r ? {it, r} : null; }
+addEventListener("click", e=>{ const h = rdropAt(e); if(!h) return; e.stopPropagation(); e.preventDefault();
+  relicDropTip(h.it, h.r); }, true);   // 누르면 늘 연다 (닫기 — 바깥을 누르거나 마우스가 나가면)
+addEventListener("pointerover", e=>{ if(e.pointerType !== "mouse") return; const h = rdropAt(e); if(h) relicDropTip(h.it, h.r); }, true);
+addEventListener("pointerout", e=>{ if(e.pointerType !== "mouse") return; const h = rdropAt(e); if(h && !(e.relatedTarget && h.it.contains(e.relatedTarget))) relicDropTip(null); }, true);
+addEventListener("pointerdown", e=>{ if(RDP_TIP && RDP_TIP.inBt && RDP_TIP.host.isConnected && !RDP_TIP.host.hidden && !(e.target.closest && e.target.closest(".rdrop-it"))) relicDropTip(null); }, true);
 function relicDropPopup(list, head, onOk){
   let body = null;
   try{
@@ -13742,6 +13772,7 @@ function reportSceneBind(records, opt){
     if(s.facility==="fireside" && !s.job){ $("#drFacility").textContent="난롯가"; $("#drRoom").alt="난롯가"; }   /* 1203 PXMAP */
     if(s.facility==="snowclimb" && !s.job){ $("#drFacility").textContent="설산 등반 코스"; $("#drRoom").alt="설산 등반 코스"; }   /* 1203 PXMAP */
     $("#drTimeLabel").textContent=s.phase==="pm"?"오후":"오전";
+    try{ const l=scenes.filter(x=>x.day===s.day); dayIcon(l.indexOf(s)/l.length); }catch(e){}   /* DAYICON — 장면이 바뀌면 */
     $("#drChain").textContent=s.bonus?`+${Math.round(s.bonus*100)}% 체인`:"";
     $("#drChain").hidden=!s.bonus;
     root.querySelectorAll("[data-dr-day]").forEach(b=>{const d=+b.dataset.drDay;b.classList.toggle("current",d===s.day);b.classList.toggle("done",d<s.day);b.setAttribute("aria-current",d===s.day?"step":"false");b.querySelector("i").textContent=d<s.day?"✓":"";});
@@ -13840,7 +13871,7 @@ function reportSceneBind(records, opt){
       }
     }
   }
-  function progress(){const s=scenes[at], list=scenes.filter(x=>x.day===s.day), local=list.indexOf(s);const p=(local+Math.min(1,elapsed/duration))/list.length;root.querySelector(`[data-dr-day="${s.day}"]`).style.setProperty("--progress",`${p*100}%`);$("#drProgress").textContent=`${at+1} / ${scenes.length} 장면`;}
+  function progress(){const s=scenes[at], list=scenes.filter(x=>x.day===s.day), local=list.indexOf(s);const p=(local+Math.min(1,elapsed/duration))/list.length;try{dayIcon(p);}catch(e){}root.querySelector(`[data-dr-day="${s.day}"]`).style.setProperty("--progress",`${p*100}%`);$("#drProgress").textContent=`${at+1} / ${scenes.length} 장면`;}
   function seek(index){at=Math.max(0,Math.min(scenes.length-1,index));elapsed=0;last=performance.now();root.querySelectorAll("[data-dr-day]").forEach(b=>b.style.removeProperty("--progress"));draw();}
   $("#drPlay").onclick=()=>{if(elapsed>=duration&&at===scenes.length-1){seek(0);paused=false;}else paused=!paused;last=performance.now();sync();};
   $("#drPrev").onclick=()=>seek(at-1);$("#drNext").onclick=()=>seek(at+1);
@@ -14987,10 +15018,12 @@ function beltCompute(E, sim){
     }else if(e.t === "battle"){
       stam = Math.max(0, stam - C.enc);
       const ex = stam <= 0, sec = e.sec, st0 = stam;
-      const mon = genMonster(dg, sec);
+      let mon = genMonster(dg, sec);
       const act = mem.filter(s=> alive[s.id]);
       const hpA = {}; act.forEach(s=> hpA[s.id] = hp[s.id]);
-      const b = runBattle(act, mon, Object.assign({titleA:"원정대", titleB:monLabel(mon), hpA, rowsB:mon.rows || null, slotsB:mon.slots || null, sim:!!sim,
+      const OV = E.beltOv && E.beltOv[sec];                         // 1210 — 이미 화면에서 치른 전투(레버로 다시 셈한 결과)는 그대로 (beltResync)
+      if(OV) mon = OV.mon;
+      const b = OV ? OV.b : runBattle(act, mon, Object.assign({titleA:"원정대", titleB:monLabel(mon), hpA, rowsB:mon.rows || null, slotsB:mon.slots || null, sim:!!sim,
         stam:{v:stam, max:stam0, drain:C.fight, per:STAM_PER, n:sn}}, E.TM ? teamBattleOpt(E.TM) : {}));   // 지구력 — 전투 중에도 6행동마다 −fight (1021 넷째) · 0 이면 탈진으로
       if(b.stam){ stam = b.stam.v; sn = b.stam.n; }
       const exB = ex || !!(b.stam && b.stam.ex);                   // 마주칠 때 · 싸우는 중에 바닥나 탈진
@@ -15071,10 +15104,42 @@ function beltFinish(E, R){
   return res;
 }
 const BELT_ITEMS_ORDER = ["cookie", "water", "book", "exoticFan", "oath"];
+/* 1210 사용자 '첫 원정 첫 전투에서 성기사가 살아 있었는데 전투에서 나오니 기절해 있다' —
+   벨트 원정은 출발할 때 원정 전체(전투 결과 · 체력 · 기절)를 미리 셈해 둔다. 그런데 전투 화면에서 레버를 당겨 고르면 그 전투를 다시 셈한다(lvResim) —
+   화면에서 본 결과와 미리 셈한 원정 기록이 어긋났다. 이제: 같은 씨앗으로 셈하고(beltSeedInit) · 처음 상태(결과 · 가진 유물 · 직업 유물 승수)를 남겨 두었다가 ·
+   전투 화면을 닫은 뒤 실제 결과가 미리 셈한 것과 다르면 그 전투부터 다시 셈해 남은 일들을 바꾼다 (beltResync) */
+function beltSeedInit(E){
+  if(E.beltSeed) return;
+  E.beltSeed = "belt-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  E.beltOv = {};
+  const wins = [];
+  (E.team || []).forEach(st=> (st.relics || []).forEach(r=>{ if(r) wins.push([r, r.wins | 0]); }));
+  E.beltBase = {res: JSON.parse(JSON.stringify(E.res)), owned: Object.assign({}, E.owned || {}), wins};
+}
+function beltResync(e){
+  const E = BELT.E, R = BELT.R; if(!E || !R || !E.beltBase || !e || !e.b) return false;
+  const b = e.b, alive = {}, hp = {};
+  (b.A || []).forEach(u=>{ hp[u.ref] = u.alive ? Math.max(.01, u.hp / u.maxHp) : 0; alive[u.ref] = !!u.alive; });
+  const win = b.winner === "A";
+  const same = win === e.win && Object.keys(alive).every(k=> alive[k] === !!e.alive[k] && Math.abs(Math.round(hp[k] * 1000) / 1000 - (e.hp[k] || 0)) < .002);
+  E.beltOv[e.sec] = {b, mon: e.foes};                               // 화면에서 치른 전투는 모두 그대로 (바뀌지 않았어도 — 다시 셈할 때 다시 굴리지 않게)
+  if(same) return false;
+  /* 처음 상태로 되돌리고 같은 씨앗으로 다시 셈 */
+  E.res = JSON.parse(JSON.stringify(E.beltBase.res)); E.owned = Object.assign({}, E.beltBase.owned);
+  E.beltBase.wins.forEach(([r, w])=> { r.wins = w; });
+  let R2 = null;
+  try{ R2 = withSeed(E.beltSeed, ()=> beltCompute(E, false)); }catch(err){ errPush("belt", err.message, err.stack); return false; }
+  const i1 = R.ev.indexOf(e), i2 = R2.ev.findIndex(x=> x.t === "battle" && x.sec === e.sec);
+  if(i1 < 0 || i2 < 0) return false;
+  const e2 = R2.ev[i2]; ["win", "hp", "alive", "drops", "gold", "st1", "fight", "exB"].forEach(k=> { e[k] = e2[k]; });
+  R.ev.splice(i1 + 1, R.ev.length, ...R2.ev.slice(i2 + 1));        // 남은 일 — 걷는 중인 for…of 가 이어서 읽는다
+  ["stam0", "plan", "loot", "end", "why", "alive", "st"].forEach(k=> { R[k] = R2[k]; });
+  return true;
+}
 /* expedLoop 맨 앞에서 (apply_belt) — 빠르게 결과만이면 셈만, 아니면 띠 창 */
 function beltLoop(E, quick, done){
   let R = null;
-  try{ R = beltCompute(E, !!quick); }
+  try{ beltSeedInit(E); R = withSeed(E.beltSeed, ()=> beltCompute(E, !!quick)); }
   catch(e){                                                    // 셈이 깨지면 예전 구간 전투로 (원정이 멈추지 않게)
     errPush("belt", e.message, e.stack);
     const E2 = expedInit(E.dg, E.team, E.TM); E2.classic = true;
@@ -15714,6 +15779,7 @@ async function beltBattle(e){
   BELT.flash = BELT.clk.t + 220; BELT.flashCol = "#ffffff"; beltSfx("belt_battle");
   await beltWait(200);
   await beltOpenBattle(e);
+  try{ beltResync(e); }catch(err){ errPush("belt", err.message, err.stack); }   // 1210 — 레버로 다시 셈한 결과가 미리 셈한 것과 다르면 남은 원정을 다시 셈
   if(e.fight > 0){ beltHudStam(e.st1); beltStamPop(-e.fight); }   // 1021 넷째 — 전투 중에 줄어든 지구력
   /* 돌아와서 — 체력 그대로 (회복 없음) · 쓰러진 학생은 쓰러짐 → 넋 */
   for(const m of BELT.mem){
@@ -21107,6 +21173,115 @@ function load(){
     return true;
   }catch(e){ return false; }
 }
+/* STCLOUD_START — 스팀 클라우드 (1210 · apply_stcloud.py) ─ 사용자 1210 '스팀 클라우드 기능과 스팀 업적 기능을 차근차근'
+   · PC 판(window.hsDesk · app://)에서만 — 웹판은 아무것도 하지 않는다
+   · 저장할 때마다(save) 저장 열쇠들(KEYS)을 파일 하나로 → desktop/main.js 가 %APPDATA%\HeroSchool\saves\cloud.json 에 적는다 · 스팀 자동 클라우드가 이 파일을 옮긴다
+   · 켤 때(이 블록이 읽히는 때 — 게임이 세이브를 읽기 전) 그 파일이 이 PC 의 것(hs_cloud_ts)보다 새것이면 되살린다 — 다른 PC 에서 하던 것
+     되살리기 전 이 PC 의 세이브가 다르면 backup-<시각>.json 으로 남긴다 (클라우드 밖 · 최근 5개)
+   · 데모 · 본편이 같은 폴더(%APPDATA%\HeroSchool)를 쓰고 데모의 공유 클라우드 App ID = 본편 → 데모에서 하던 것이 본편으로 이어진다 (desktop/steam/CLOUD.md)
+   · 읽기는 동기 — preload 가 있으면 hsDesk.cloudGet(sendSync) · 없으면(preload 가 게임 프레임에 닿지 않는 PC) __desk/cloud 동기 XHR */
+(function(){
+"use strict";
+if(!(window.hsDesk || location.protocol === "app:")) return;
+const KEYS = [SAVE_KEY, "heroschool_pref_v1", "heroschool_audio_v1", "heroacademy_league_id", "hs_sroll_seen", "hs_lang"];   // 세이브 · 설정 · 소리 · 리그 표지 · 스텝롤 본 것 · 언어
+const TS = "hs_cloud_ts";
+const D = () => (window.hsDesk && typeof window.hsDesk.cloudGet === "function") ? window.hsDesk : null;
+function get(){
+  try{ const d = D(); if(d){ const o = d.cloudGet(); return o && o.v === 1 && o.keys ? o : null; } }catch(e){}
+  try{ const x = new XMLHttpRequest(); x.open("GET", "/__desk/cloud", false); x.send(); if(x.status === 200){ const o = JSON.parse(x.responseText); return o && o.v === 1 && o.keys ? o : null; } }catch(e){}
+  return null;
+}
+function snap(){ const k = {}; KEYS.forEach(n => { try{ const v = localStorage.getItem(n); if(v != null) k[n] = v; }catch(e){} }); return k; }
+function post(op, body){
+  try{ const d = D(); if(d) return op === "cloudput" ? d.cloudPut(body) : d.cloudBak(body); }catch(e){}
+  try{ return fetch("/__desk/" + op, {method: "POST", body, cache: "no-store"}).catch(() => {}); }catch(e){}
+}
+/* 켤 때 — 클라우드 파일이 더 새것이면 */
+let pulled = null;
+try{
+  const f = get(), lt = +(localStorage.getItem(TS) || 0);
+  if(f && f.ts > lt){
+    const cur = snap();
+    if(cur[SAVE_KEY] && cur[SAVE_KEY] !== f.keys[SAVE_KEY]) post("cloudbak", JSON.stringify({v: 1, ts: lt, keys: cur}));
+    KEYS.forEach(n => { try{ if(Object.prototype.hasOwnProperty.call(f.keys, n)) localStorage.setItem(n, f.keys[n]); }catch(e){} });
+    localStorage.setItem(TS, String(f.ts));
+    pulled = {ts: f.ts, build: f.build || ""};
+  }
+}catch(e){}
+/* 저장할 때 — 파일로 */
+function put(){
+  try{ const ts = Date.now(); localStorage.setItem(TS, String(ts)); post("cloudput", JSON.stringify({v: 1, ts, build: typeof BUILD !== "undefined" ? BUILD : "", keys: snap()})); }catch(e){}
+}
+const s0 = save;
+save = function(){ const r = s0.apply(this, arguments); put(); return r; };
+window.STCLOUD = {put, get, snap, keys: KEYS, pulled: () => pulled};
+})();
+/* STCLOUD_END */
+/* DAYICON_START — 경과 보고 시간 아이콘 (1210 · apply_dayicon.py) ─ 그 날 장면 진행도 p(0..1) → 시트 칸 (64단계 · 2박자 0.6초) */
+const DAYICON = {src: "assets/report_ui/dayicon.png?v=141bc96d", steps: 64};
+function dayIcon(p){
+  const el = document.querySelector(".dr-time"); if(!el) return;
+  if(!el.classList.contains("dayicon")){ el.classList.add("dayicon"); el.style.backgroundImage = `url(${DAYICON.src})`; el.style.backgroundSize = `${DAYICON.steps * 100}% 200%`; }
+  const d = .06 + .9 * Math.max(0, Math.min(1, p)), step = Math.round(d * (DAYICON.steps - 1)), beat = Math.floor(performance.now() / 600) % 2;
+  el.style.backgroundPosition = `${step / (DAYICON.steps - 1) * 100}% ${beat * 100}%`;
+}
+/* DAYICON_END */
+/* MTHL_START — 멘탈리티 연관 자리 밝히기 (1210 · apply_mthl.py · 목업 mockups/mentality-hover) ─ 사용자 1210 '레버 당기기 바로 전 내 캐릭터 정보 창의 멘탈리티 여섯 칸 —
+   마우스를 올리면 전투 창에서 연관된 자리를 밝게' · '전투에 관련된 내용만'
+   · 레버 블록의 정보 창(.lv-info — lvInfoOpen)은 그대로 두고 바깥에서 붙는다: 멘탈리티 칸(.mt > div · LV_MTN 차례)에 마우스를 올리면(터치는 누르면 고정)
+     그 칸이 닿는 실제 요소에 .mthl — 요소 모양대로 금빛 번짐(네모 테두리가 겹치지 않게 · 사용자 '네모 테두리끼리 겹친다') · 같은 줄의 나머지는 어둡게
+   · 정보 창 맨 아래에 그 멘탈리티의 전투 설명 한 줄 (.mthl-cap)
+   · 차례 띠 초상(.nsf-order .oc — a 우리 · b 상대 · now 지금) · 레버 기술 칸(.lv-hud .cp-box — basic 기본기 · 나머지는 출현 % 가 붙은 스킬) ·
+     정보 창 줄(치명 .kv 첫 둘 · 체력 .bth-hp · 보호막 .bth-sh) · 그 유닛(.bf-unit[data-uid]) */
+(function(){
+"use strict";
+const KEYS = ["team", "aggr", "calm", "will", "stam", "genius"];   // 정보 창 멘탈리티 칸 차례 (레버 블록 LV_MTN)
+const DESC = {
+  team: "팀원의 전체 능력치 증가",
+  aggr: "행동 선택 효율 · 공격력 · 행동 속도",
+  calm: "대상 선택 효율 · 방어력 · 명중 · 회피 · 스킬 성공률",
+  will: "위험 구간에서 피격 시 기절하는 확률 감소 · 공격력 · 스킬 저항률 · 받는 치명 피해 감소",
+  stam: "기절 위험 구간이 시작되는 체력선을 감소 · 체력 · 방어력",
+  genius: "스킬 출현 확률 · 크리 확률 · 크리 피해 · 필살 게이지 증가량"
+};
+let cur = null, pin = null, tick = 0, lastUid = "";
+document.addEventListener("click", e => { const u = e.target && e.target.closest && e.target.closest("#modalRoot .bf-unit[data-uid]"); if(u) lastUid = u.dataset.uid; }, true);   // 정보 창을 연 유닛 (레버 블록의 LV_INFO 는 블록 안이라 닿지 않는다)
+const Q = (r, s) => r ? [...r.querySelectorAll(s)] : [];
+function targets(k, info){
+  const st = info.closest(".bf-stage"), uid = lastUid, side = uid.charAt(0) === "B" ? "b" : "a", foe = side === "a" ? "b" : "a";
+  const unit = st && uid ? Q(st, `.bf-unit[data-uid="${uid}"]`) : [];
+  const cards = s => Q(st, `.nsf-order .oc.${s}`), boxes = Q(st, ".lv-hud .cp-box"), skills = Q(st, ".lv-hud .cp-box:not(.basic)");
+  const crit = Q(info, ".kv > div").slice(0, 2), hp = Q(info, ".bth-hp"), sh = Q(info, ".bth-sh");
+  return {team: [...cards(side), ...unit], aggr: [...boxes, ...Q(st, ".nsf-order .oc.now")], calm: [...cards(foe), ...skills],
+    will: [...hp, ...unit], stam: [...hp, ...sh, ...unit], genius: [...skills, ...crit]}[k] || [];
+}
+function clear(){
+  document.querySelectorAll(".mthl").forEach(e => e.classList.remove("mthl"));
+  document.querySelectorAll(".mthl-on").forEach(e => e.classList.remove("mthl-on"));
+  document.querySelectorAll(".mthl-cap").forEach(e => e.remove());
+  document.querySelectorAll(".lv-info .mt > div.mthl-row").forEach(e => e.classList.remove("mthl-row", "mthl-pin"));
+  cur = null; clearInterval(tick); tick = 0;
+}
+function show(row){
+  const info = row.closest(".lv-info"), i = [...row.parentElement.children].indexOf(row), k = KEYS[i];
+  if(!info || !k){ clear(); return; }
+  if(cur === row) return;
+  clear(); cur = row;
+  row.classList.add("mthl-row"); if(pin === row) row.classList.add("mthl-pin");
+  const st = info.closest(".bf-stage"); if(st) st.classList.add("mthl-on");
+  targets(k, info).forEach(e => e.classList.add("mthl"));
+  const nm = (row.firstChild && row.firstChild.nodeType === 3 ? row.firstChild.textContent : row.textContent).trim();
+  info.insertAdjacentHTML("beforeend", `<div class="mthl-cap"><b>${esc(nm)}</b><span>${esc(DESC[k])}</span></div>`);
+  tick = setInterval(() => { if(!info.isConnected || !info.classList.contains("open")){ pin = null; clear(); } }, 250);   // 정보 창이 닫히면 같이
+}
+const rowAt = e => e.target && e.target.closest ? e.target.closest(".lv-info .mt > div") : null;
+document.addEventListener("pointerover", e => { if(e.pointerType !== "mouse" || pin) return; const r = rowAt(e); if(r) show(r); }, true);
+document.addEventListener("pointerout", e => { if(e.pointerType !== "mouse" || pin) return; const r = rowAt(e); if(r && !(e.relatedTarget && r.contains(e.relatedTarget))) clear(); }, true);
+document.addEventListener("click", e => { const r = rowAt(e); if(!r) return;   // 누르면 고정 · 다시 누르면 풀기 (터치)
+  if(pin === r){ pin = null; clear(); return; } pin = null; clear(); pin = r; show(r); }, true);
+window.MTHL = {show, clear, desc: DESC};
+})();
+/* MTHL_END */
 function toast(msg){
   const r = $("#toastRoot");
   r.innerHTML = `<div class="toast">${esc(msg)}</div>`;
@@ -40172,8 +40347,30 @@ function openBattle(res, opt, onDone){ window.LV_SHOW_RES = res;   /* 레버 —
   sfxPreload();
   if(opt.cheer) setTimeout(()=> sfxPlay("cheer"), 260);
   /* 마지막 프레임에 닿으면 승패 팡파르를 한 번 틀어준다 */
+  /* 1210 사용자 — 끝난 뒤 아무것도 누르지 않으면 VICTORY · DEFEAT 배너가 걷힌 뒤 3초를 세고(끝 단추 옆 '…3 …2 …1') 닫는다.
+     전투 창 안을 누르거나 키를 누르면 멈춘다 (유닛 · 유물 정보를 보려는 것). 학원제 결승 뒷이야기(res.ffop) · 레버 튜토리얼(LVTUT) · 필드 실험실은 빼고 */
+  let ac = null;
+  const acM = ()=> document.querySelector(`#modalRoot .modal[data-bt="${btId}"]`);
+  const acStop = ()=>{ if(!ac) return; clearInterval(ac.iv); const M = ac.M; ac = null;
+    if(M){ M.removeEventListener("pointerdown", acStop, true); const b = M.querySelector("#bDone"); if(b && b.dataset.acBase){ b.textContent = b.dataset.acBase; delete b.dataset.acBase; } }
+    removeEventListener("keydown", acStop, true); };
+  const acStart = wait=>{
+    if(opt.lab || opt.noAutoClose || res.ffop || ac || (window.LVTUT && LVTUT.on)) return;
+    const M = acM(); if(!M) return;
+    ac = {M, t0: performance.now() + wait, iv: 0};
+    M.addEventListener("pointerdown", acStop, true); addEventListener("keydown", acStop, true);
+    ac.iv = setInterval(()=>{
+      if(!ac) return; const mm = acM(); if(!mm){ acStop(); return; }
+      const left = 3 - (performance.now() - ac.t0) / 1000; if(left > 3) return;
+      const b = mm.querySelector("#bDone"); if(!b || b.hidden) return;
+      if(!b.dataset.acBase) b.dataset.acBase = b.textContent;
+      if(left <= 0){ acStop(); b.click(); return; }
+      b.textContent = `${b.dataset.acBase} …${Math.ceil(left)}`;
+    }, 100);
+  };
   const bgmEnd = ()=>{
     if(ended) return; ended = true;
+    acStart((res.winner === "A" ? opt.victory : opt.defeat) ? 2500 : 900);   // 배너가 걷힌 뒤부터 3초
     if(res.winner==="A"){ if(opt.victory) battleBanner("victory", 2500); }   // VICTORY — 대회 · 친선전 승리 · 원정 마지막 구간 (1003)
     else if(opt.defeat) battleBanner("defeat", 2500);                     // DEFEAT — 대회 · 친선전 · 원정에서 졌을 때 (1003)
     if(!opt.jingle) return;
@@ -40256,7 +40453,7 @@ function openBattle(res, opt, onDone){ window.LV_SHOW_RES = res;   /* 레버 —
   const dropHtml = ()=>{
     const age = performance.now() - dropAt, n = DROP.list.length, t = ms=> `${Math.round(ms - age)}ms`, P = DROP.pos;
     return `<div class="rdrop-box" style="${P ? `left:${P.l}px;top:${P.t}px;` : ""}" aria-hidden="true"><i class="rdrop-puff" style="--rd-d:${t(RD_POP - 70)}"></i>${DROP.list.map((r, q)=>
-      `<span class="rdrop-it" style="--rx:${Math.round((q - (n - 1) / 2) * 60)}px;--rd-d:${t(RD_POP + q * RD_GAP)};--rg:${GRADE_COLOR[r.grade] || "#fff"}"><img src="${esc(relicIconOf(r))}" alt="" draggable="false"></span>`).join("")}</div>`;   // 1018 — 등급 표시 없이 (사용자: '옆에 등급 붙일 필요 없고')
+      `<span class="rdrop-it" data-rd="${q}" style="--rx:${Math.round((q - (n - 1) / 2) * 60)}px;--rd-d:${t(RD_POP + q * RD_GAP)};--rg:${GRADE_COLOR[r.grade] || "#fff"}"><img src="${esc(relicIconOf(r))}" alt="" draggable="false"></span>`).join("")}</div>`;   // 1018 — 등급 표시 없이 (사용자: '옆에 등급 붙일 필요 없고')
   };
   const dropPlace = ()=>{   // 시체 그림의 가운데 · 아래쪽 (마물 크기 · 쿼터뷰 배율 · 스타일리시 확대와 상관없이 그 유닛 칸 기준 px) — 처음 한 번만 잰다
     if(!DROP || !dropAt || DROP.pos) return;
@@ -40495,6 +40692,7 @@ function openBattle(res, opt, onDone){ window.LV_SHOW_RES = res;   /* 레버 —
     if(window.MTREE) MTREE.bfSee(btId, res, i);   // 1101 열여섯째 — 간파 컷인 (그 학생이 그 기술을 쓴 장 · 건너뛰어 지나쳤으면 바로 — MTREE)
     if(DROP && !dropAt && i >= res.frames.length-1){   // 1018 — 끝 장면을 처음 그린다: 유물 떨어뜨리기 시작 · 뿅 소리 (그새 전투 화면이 닫혔으면 울리지 않는다)
       dropAt = performance.now();
+      { const bm = document.querySelector(`#modalRoot .modal[data-bt="${btId}"]`); if(bm) bm.__drops = DROP.list; }   // 1210 — 떨어진 유물을 누르면 정보 (RDROP_TIP)
       DROP.list.forEach((r, q)=> setTimeout(()=>{ if(document.querySelector(`#modalRoot .modal[data-bt="${btId}"]`)) sfxPlay("relic_pop"); }, RD_POP + q * RD_GAP));
     }
     SPR_T0 = performance.now();
@@ -66326,18 +66524,19 @@ Object.assign(SFX, {
   belt_stam:{f:"belt_stam.ogg", v:.151}
 });
 const SFX_GAP = 55;      // 같은 소리가 이보다 짧은 간격으로 겹치지 않게 막는다 (ms)
-const SFX_VOICE = 8;     // 한꺼번에 울릴 수 있는 소리 개수
+const SFX_VOICE = 16;    // 한꺼번에 울릴 수 있는 소리 개수 (1210 사용자 '스킬 소리가 씹힌다' — 8 이면 대회의 중계 · 함성 · 레버 소리와 겹칠 때 기술 소리가 빠졌다)
 let ASG=null, ASBUF={}, ASBAD={}, ASLOAD={}, ASLAST={}, ASN=0, ASEL={};
 function sfxGain(){ const x = clamp((AUD.sfx|0)/100, 0, 1); return x*x; }
 function sfxLoad(f, then){
   if(ASBUF[f]){ then && then(); return; }
-  if(ASBAD[f] || ASLOAD[f]) return;
+  if(ASBAD[f]) return;
+  if(ASLOAD[f]){ if(then && Array.isArray(ASLOAD[f])) ASLOAD[f].push(then); return; }   // 1210 — 받는 중이면 기다렸다가 함께 (예전에는 받는 동안 부른 소리가 그냥 빠졌다)
   const ctx = audCtx(); if(!ctx) return;
-  ASLOAD[f] = 1;
+  ASLOAD[f] = then ? [then] : [];
   fetch(BGM_DIR + f).then(r=>{ if(!r.ok) throw 0; return r.arrayBuffer(); })
     .then(b=> new Promise((ok,no)=> ctx.decodeAudioData(b, ok, no)))
-    .then(buf=>{ ASBUF[f] = buf; then && then(); })
-    .catch(()=>{ ASBAD[f] = 1; });
+    .then(buf=>{ ASBUF[f] = buf; const L = Array.isArray(ASLOAD[f]) ? ASLOAD[f] : []; ASLOAD[f] = 1; L.slice(0, 4).forEach(fn=>{ try{ fn(); }catch(e){} }); })   // 몰린 것은 넷까지
+    .catch(()=>{ ASBAD[f] = 1; ASLOAD[f] = 1; });
 }
 /* 전투를 열 때 미리 받아 둔다 — 첫 타격이 소리 없이 지나가지 않게 */
 function sfxPreload(){
@@ -66348,15 +66547,16 @@ function sfxPlay(key, rate){   // rate — 재생 빠르기(음 높이 · 1013 �
   const t = SFX[key]; if(!t) return;
   const g = sfxGain(); if(g <= 0) return;
   const now = (typeof performance!=="undefined") ? performance.now() : Date.now();
-  if(now - (ASLAST[key]||0) < SFX_GAP) return;
-  ASLAST[key] = now;
+  const gk = rate > 0 && rate !== 1 ? key + "@" + rate.toFixed(3) : key;   // 1210 — 겹침 막기는 같은 소리 · 같은 높이끼리만 (삼연격처럼 높이를 올려 잇는 연타가 화면이 버벅여 한 장에 몰려도 빠지지 않게)
+  if(now - (ASLAST[gk]||0) < SFX_GAP) return;
+  ASLAST[gk] = now;
   const v = (t.v == null ? 1 : t.v);
   if(AWEB === false || ASBAD[t.f]) return sfxHtml(t, g*v, rate);
   const ctx = audCtx();
   if(!ctx){ AWEB = false; return sfxHtml(t, g*v, rate); }
   if(ctx.state === "suspended") ctx.resume().catch(()=>{});
   const buf = ASBUF[t.f];
-  if(!buf){ ASLAST[key] = 0; sfxLoad(t.f, ()=> sfxPlay(key, rate)); return; }   // 받자마자 한 번 울린다
+  if(!buf){ ASLAST[gk] = 0; sfxLoad(t.f, ()=> sfxPlay(key, rate)); return; }   // 받자마자 울린다
   if(ASN >= SFX_VOICE) return;
   if(!ASG){ ASG = ctx.createGain(); ASG.connect(ctx.destination); }
   ASG.gain.value = g;
@@ -73142,6 +73342,15 @@ const SAY = {   /* 학생 반응 — 성격별 (1209 사용자 '없는 성격 ·
     lively: "에이~ 이번엔 제 맘대로 할래요!", boast: "내 선택이 최고라고!", plain: "이번엔 제 생각대로 할게요.", genius: "그건 비효율적이에요.", master: "……내 방식대로 간다."}
 };
 const Pof = b => Math.min(.85, b.sk.proc || .25);
+/* 1210 사용자 '니어미스를 너무 남발하면 안 된다 — 확률적으로' — 예전: 마지막 칸이 드문 스킬이거나 앞 칸이 떴으면 60% (당김 대부분에서 났다).
+   이제: 마지막 칸이 실제로 빗나갈 때 LV_NEAR.miss · 뜰 때(뜸 들이기) LV_NEAR.hit · 바로 앞 당김에서 났으면 한 번 쉰다. 리치(REACH)는 그대로 늘 */
+const LV_NEAR = {miss: .15, hit: .08};
+let lvNearPrev = false;
+function lvNearRoll(b, landed){
+  if(!(Pof(b) < .35 || landed)){ lvNearPrev = false; return false; }
+  const on = !lvNearPrev && rnd() < (b.appear ? LV_NEAR.hit : LV_NEAR.miss);
+  lvNearPrev = on; return on;
+}
 
 /* 연출 시간 (ms · ×1) — 슬롯 · 하이라이트는 체크포인트 ① 기본 그대로 */
 const TM = {open: 260, inB: 90, inS: 60, reel: .26, spin: 520, stop: 300, after4: 200, laps: n => n >= 4 ? 2 : 3, hop0: 55, hop1: 300, pick: 380, wob: 380, resist: 620, ok: 360, go: 260};
@@ -73588,7 +73797,7 @@ async function lvLever(cx){
       const i = spinI[q], last = q === spinI.length - 1, b = boxes[i];
       /* 리치 (①) — 마지막 한 칸만 뜨면 잭팟 · 판 밖이 어두워지고 그 칸만 기어오른다 (니어미스 띠 그대로) */
       const reach = !calm && last && !jack && SK.length >= 2 && SK.every(k => k === i || boxes[k].appear);
-      /* 니어미스 — 마지막 칸이 덜컥덜컥 늦게 멈춘다 (확률 낮은 스킬 · 앞에서 하나라도 떴을 때 60% · '보기' 니어미스) */
+      /* 니어미스 — 마지막 칸이 덜컥덜컥 늦게 멈춘다 (확률 낮은 스킬 · 앞에서 하나라도 떴을 때 · 빗나감 15% · 뜸 8% · 이어서는 안 난다 — lvNearRoll · '보기' 니어미스) */
       const landed = SK.some(k => k !== i && boxes[k].appear);
       if(reach){
         clearInterval(spinT); BT.st.reach++;
@@ -73597,7 +73806,7 @@ async function lvLever(cx){
         if(!await nearMiss(i, nLand)){ hud.classList.remove("reach"); return; }
         hud.classList.remove("reach");
         r4.push(landBox(i, true, nLand));
-      } else if(!calm && last && (f === "near" || (rnd() < .6 && (Pof(b) < .35 || landed)))){
+      } else if(!calm && last && (f === "near" || lvNearRoll(b, landed))){
         clearInterval(spinT);
         if(!await nearMiss(i, nLand)) return;
         if(!b.appear) BT.st.near++;

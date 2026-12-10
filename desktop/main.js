@@ -72,7 +72,7 @@ app.on("quit", (e, code) => log("quit", {code}));
 function serve(){
   protocol.handle("app", req => {
     const u = new URL(req.url);
-    if(u.pathname.startsWith("/__desk/")) return deskHttp(u);
+    if(u.pathname.startsWith("/__desk/")) return deskHttp(u, req);
     const p = path.normalize(path.join(ROOT, decodeURIComponent(u.pathname)));
     if(!p.startsWith(ROOT + path.sep)) return new Response("not found", {status: 404});
     const mime = MEDIA[path.extname(p).toLowerCase()];
@@ -187,13 +187,16 @@ function deskSet(o){
   setTimeout(tell, 200);
   return D.state(win, S);
 }
-function deskHttp(u){
+function deskHttp(u, req){
   const op = u.pathname.slice("/__desk/".length), J = o => new Response(JSON.stringify(o), {headers: {"content-type": "application/json", "cache-control": "no-store"}});
   try{
     if(op === "get") return J(deskGet(u.searchParams.get("first") === "1"));
     if(op === "set"){ let o = {}; try{ o = JSON.parse(u.searchParams.get("o") || "{}"); }catch(e){} return J(deskSet(o)); }
     if(op === "shot") return memoShot(u.searchParams.get("k")).then(J);
     if(op === "memo"){ const b = memoBytes(u.searchParams.get("k")); return b ? new Response(b, {headers: {"content-type": "image/jpeg", "cache-control": "no-store"}}) : new Response("not found", {status: 404}); }
+    if(op === "cloud") return J(cloudRead() || {});                                                     // 스팀 클라우드 파일 읽기 (게임 블록 STCLOUD — 동기 XHR)
+    if(op === "cloudput" && req) return req.text().then(t => J(cloudWrite(t)));
+    if(op === "cloudbak" && req) return req.text().then(t => J(cloudBackup(t)));
     if(op === "quit"){ log("quit-by-game"); quitting = true; setTimeout(() => app.quit(), 50); return J({ok: true}); }
   }catch(e){ return J({error: String(e && e.message || e)}); }
   return new Response("not found", {status: 404});
@@ -215,6 +218,33 @@ async function memoShot(k){
   }catch(e){ log("memo-shot-failed", String(e && e.message || e)); return {ok: false}; }
 }
 function memoBytes(k){ k = memoKey(k); if(!k) return null; try{ return fs.readFileSync(path.join(MEMO(), k + ".jpg")); }catch(e){ return null; } }
+/* 1210 — 스팀 클라우드 (사용자 '스팀 클라우드 기능 차근차근'). 게임 저장은 localStorage(%APPDATA%\HeroSchool 의 LevelDB)라 스팀 자동 클라우드가 바로 못 옮긴다 →
+   게임 블록 STCLOUD 가 저장할 때마다 저장 열쇠들을 파일 하나로 %APPDATA%\HeroSchool\saves\cloud.json 에 적고, 켤 때 이 파일이 더 새것이면(다른 PC 에서 스팀이 받아 온 것) 되살린다.
+   스팀웍스 자동 클라우드: 루트 WinAppDataRoaming · 하위 폴더 HeroSchool/saves · 패턴 cloud.json (desktop/steam/CLOUD.md). 데모는 같은 폴더 + 공유 클라우드 App ID = 본편.
+   파일: {v:1, ts, build, keys:{열쇠: 글}} · 쓸 때는 .tmp 에 적고 바꿔 끼운다(쓰다 꺼져도 앞 파일이 남게) · 되살리기 전 이 PC 의 것은 backup-<시각>.json (클라우드 밖 · 최근 5개) */
+const SAVES = () => path.join(app.getPath("userData"), "saves");
+const CLOUD = () => path.join(SAVES(), "cloud.json");
+function cloudRead(){ try{ const o = JSON.parse(fs.readFileSync(CLOUD(), "utf8")); return o && o.v === 1 && o.keys ? o : null; }catch(e){ return null; } }
+function cloudWrite(t){
+  try{
+    const o = JSON.parse(t); if(!o || o.v !== 1 || !o.keys || !(o.ts > 0)) return {ok: false};
+    const cur = cloudRead(); if(cur && cur.ts > o.ts) return {ok: false, older: true};      // 더 새 파일을 덮지 않는다 (창이 둘이거나 늦게 온 쓰기)
+    fs.mkdirSync(SAVES(), {recursive: true});
+    const tmp = CLOUD() + ".tmp"; fs.writeFileSync(tmp, JSON.stringify(o)); fs.renameSync(tmp, CLOUD());
+    return {ok: true};
+  }catch(e){ log("cloud-write-failed", String(e && e.message || e)); return {ok: false}; }
+}
+function cloudBackup(t){
+  try{
+    fs.mkdirSync(SAVES(), {recursive: true});
+    fs.writeFileSync(path.join(SAVES(), "backup-" + new Date().toISOString().replace(/[:.]/g, "-") + ".json"), t);
+    const old = fs.readdirSync(SAVES()).filter(f => /^backup-.*\.json$/.test(f)).sort(); old.slice(0, Math.max(0, old.length - 5)).forEach(f => { try{ fs.unlinkSync(path.join(SAVES(), f)); }catch(e){} });
+    log("cloud-backup", {n: old.length}); return {ok: true};
+  }catch(e){ log("cloud-backup-failed", String(e && e.message || e)); return {ok: false}; }
+}
+ipcMain.on("desk:cloudGet", e => { e.returnValue = cloudRead(); });
+ipcMain.handle("desk:cloudPut", (e, t) => cloudWrite(t));
+ipcMain.handle("desk:cloudBak", (e, t) => cloudBackup(t));
 ipcMain.handle("desk:shot", (e, k) => memoShot(k));
 ipcMain.handle("desk:memo", (e, k) => { const b = memoBytes(k); return b ? "data:image/jpeg;base64," + b.toString("base64") : null; });
 ipcMain.handle("desk:get", e => deskGet(!!(win && e.sender === win.webContents)));

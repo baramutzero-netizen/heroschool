@@ -6120,5 +6120,11 @@
  "커뮤니티": "Community",
  "소식 · 패치 노트 · 버그 제보는 디스코드와 X 에서 전한다.": "News, patch notes and bug reports live on Discord and X.",
  "정식판 소식은 디스코드와 X 에서 전한다.": "Follow Discord and X for news about the full game.",
- "Steam에서 찜하기": "Wishlist on Steam"
+ "Steam에서 찜하기": "Wishlist on Steam",
+ "팀원의 전체 능력치 증가": "Raises every teammate's stats",
+ "행동 선택 효율 · 공격력 · 행동 속도": "Action choice · Attack · Action speed",
+ "대상 선택 효율 · 방어력 · 명중 · 회피 · 스킬 성공률": "Target choice · Defense · Accuracy · Evasion · Skill success",
+ "위험 구간에서 피격 시 기절하는 확률 감소 · 공격력 · 스킬 저항률 · 받는 치명 피해 감소": "Lower chance to faint when hit in the danger zone · Attack · Skill resistance · Less critical damage taken",
+ "기절 위험 구간이 시작되는 체력선을 감소 · 체력 · 방어력": "Lowers the HP line where the faint danger zone begins · HP · Defense",
+ "스킬 출현 확률 · 크리 확률 · 크리 피해 · 필살 게이지 증가량": "Skill appearance chance · Crit chance · Crit damage · Ultimate gauge gain"
 }

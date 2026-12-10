@@ -4,6 +4,7 @@
 //   hsDesk.quit()           → 게임 끝 (저장은 게임이 먼저)
 //   hsDesk.shot(k) · memo(k) → 화면 찍기 · 다시 읽기 (진엔딩 스텝롤 추억 카드 — 게임 블록 SROLL)
 //   hsDesk.on(fn)           → 상태가 바뀌면 fn(state) (Alt+Enter · F11 · 창 끌기 · 모니터 바뀜)
+//   hsDesk.cloudGet() · cloudPut(글) · cloudBak(글) → 스팀 클라우드 파일 (1210 · 게임 블록 STCLOUD · cloudGet 은 동기 — 게임이 세이브를 읽기 전에)
 const {contextBridge, ipcRenderer} = require("electron");
 
 contextBridge.exposeInMainWorld("hsDesk", {
@@ -13,5 +14,8 @@ contextBridge.exposeInMainWorld("hsDesk", {
   quit: () => ipcRenderer.invoke("desk:quit"),
   shot: k => ipcRenderer.invoke("desk:shot", k),                              // 1210 — 진엔딩 스텝롤 추억 카드: 지금 화면을 찍어 둔다 → {ok}
   memo: k => ipcRenderer.invoke("desk:memo", k),                              //   찍어 둔 화면 → data: 주소 (없으면 null)
+  cloudGet: () => ipcRenderer.sendSync("desk:cloudGet"),
+  cloudPut: t => ipcRenderer.invoke("desk:cloudPut", t),
+  cloudBak: t => ipcRenderer.invoke("desk:cloudBak", t),
   on: fn => { if(typeof fn === "function") ipcRenderer.on("desk:changed", (e, st) => fn(st)); }
 });
