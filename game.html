@@ -7507,6 +7507,99 @@ html[data-ui-finish="pixel"]:not(.pxb-off) .tcom-cap.an .tcom-body{--pxb-edge:#7
 .bf-cam>canvas.jz-marks{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated;z-index:0}
 @media (prefers-reduced-motion:reduce){.bf-stage .bf-cam,.modal.btm .bf-stage::before,.bf-stage>.pfx-layer{translate:none}}
 /* JUICE_CSS_END */
+/* GTOWER_CSS_START — 시련의 탑 · 계절 소식지 (1210 · apply_gtower.py) */
+.gt-wrap{display:grid;grid-template-columns:230px 1fr;gap:14px;align-items:start}
+@media (max-width:760px){.gt-wrap{grid-template-columns:1fr}.gt-flist{max-height:220px!important}}
+.gt-flist{max-height:620px;overflow:auto;border:2px solid var(--text);background:#2a2433;padding:3px 0;scrollbar-width:thin}
+.gt-fl{display:flex;align-items:center;gap:6px;padding:1px 8px;font-size:12px;color:#c9c3d6;border-left:6px solid transparent;line-height:20px}
+.gt-fl .n{width:28px;text-align:right}.gt-fl .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gt-fl .r{color:#8f8aa6;letter-spacing:-1px}.gt-fl .s{width:26px;text-align:right;color:#a9a5f0}
+.gt-fl.b1{border-left-color:#4f6d8c}.gt-fl.b2{border-left-color:#7a5aa8}.gt-fl.b3{border-left-color:#a8573f}.gt-fl.b4{border-left-color:#d6a73a}
+.gt-fl.boss .t{color:#e8c46a}
+.gt-fl.done{color:#6f6a80}.gt-fl.done .s{color:#56526a;text-decoration:line-through}
+.gt-fl.rng{background:#352e44}
+.gt-fl.cur{background:#4a4064;color:#fff;outline:2px solid #e0bb64;outline-offset:-2px}
+.gt-teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.gt-team{border:2px solid var(--line);background:var(--surface);padding:6px;cursor:pointer}
+.gt-team.need{border-color:var(--indigo)}
+.gt-team.on{box-shadow:0 0 0 2px var(--brass-b)}
+.gt-th{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px}
+.gt-slots{display:flex;gap:4px}
+.gt-slot{flex:1;min-width:0;height:62px;border:1px dashed var(--dim);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:var(--dim);background:var(--bg);padding:2px;font:inherit;font-size:11px}
+.gt-slot.f{border:2px solid var(--text);color:var(--text);background:#fff;cursor:pointer}
+.gt-slot span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.gt-face{width:32px;height:32px;object-fit:cover;object-position:top;image-rendering:pixelated;flex:none}
+.gt-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px}
+.gt-gc{display:flex;gap:6px;align-items:center;border:2px solid var(--line);background:var(--surface);padding:4px 6px;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.gt-gc:hover{border-color:var(--text)}
+.gt-gc.in{border-color:var(--indigo);background:var(--indigo-soft)}
+.gt-gc.no{opacity:.45;cursor:not-allowed}
+.gt-gcb{display:flex;flex-direction:column;min-width:0}
+.gt-gcn{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gt-gcn .tag{font-size:10px}
+.gt-banner{text-align:center;font-size:18px;padding:8px;border:2px solid var(--text);margin:10px 0}
+.gt-banner.w{background:#e7f3ec;color:var(--ok)}.gt-banner.l{background:#f6e6e3;color:var(--bad)}
+.gt-lines{font-size:12px;color:var(--muted);padding:0 10px 6px}
+/* 소식지 */
+.gt-paper{background:#fbf6e9}
+.gt-head{border-left:4px solid var(--brass-b);background:var(--brass-soft);padding:6px 10px;margin:6px 0;font-size:13px}
+.gt-q{display:block;margin-top:3px;color:var(--muted);font-size:12px}.gt-q b{font-weight:normal;color:var(--text)}
+.gt-sum{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px;margin:10px 0}
+.gt-sum div{border:1px solid var(--line);background:#fff;padding:4px 8px}.gt-sum small{display:block;color:var(--muted);font-size:11px}
+.gt-nrow{display:grid;grid-template-columns:32px 150px 1fr 120px;gap:8px;align-items:center;width:100%;border:none;border-bottom:1px dotted var(--line);background:none;padding:6px 2px;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.gt-nrow:hover{background:#fff}
+@media (max-width:760px){.gt-nrow{grid-template-columns:32px 1fr}.gt-acts,.gt-gain{grid-column:1/-1}}
+.gt-nn{font-size:12px;line-height:1.35}
+.gt-acts{display:flex;flex-wrap:wrap;gap:3px}
+.gt-act{font-size:11px;border:1px solid var(--line);background:#fff;padding:0 5px;white-space:nowrap}
+.gt-act.t{border-color:var(--tank);color:var(--tank)}.gt-act.a{border-color:var(--dps);color:var(--dps)}.gt-act.w{border-color:var(--brass-b);color:var(--brass)}
+.gt-act.v{border-color:var(--supp);color:var(--supp)}.gt-act.r{color:var(--muted)}.gt-act.tw{border-color:var(--indigo);color:var(--indigo);background:var(--indigo-soft)}
+.gt-act.f{background:var(--dps);border-color:var(--dps);color:#fff}.gt-act.d{background:#3a2f3f;border-color:#3a2f3f;color:#f3e6cf}.gt-act.h{background:var(--ok);border-color:var(--ok);color:#fff}
+.gt-act.p{border-color:var(--ex);color:var(--ex);background:#fbeef4}.gt-act.x{border-color:var(--bad);color:var(--bad);background:#f6e6e3}.gt-act.rl{white-space:normal}
+.gt-gain{font-size:12px;text-align:right}
+/* 상세 창 */
+.gt-det{display:grid;grid-template-columns:300px 1fr;gap:16px}
+@media (max-width:760px){.gt-det{grid-template-columns:1fr}}
+.gt-port{width:72px;height:72px;object-fit:cover;object-position:top;image-rendering:pixelated;border:2px solid var(--text);background:var(--surface2)}
+.gt-bar{flex:1;height:6px;background:var(--surface2);border:1px solid var(--line);position:relative;align-self:center;min-width:60px}.gt-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--indigo)}
+.gt-lvh{display:flex;align-items:flex-end;gap:3px;height:80px;border-bottom:2px solid var(--text);padding:14px 2px 0}
+.gt-lvh i{flex:1;background:var(--indigo);position:relative;min-width:8px}.gt-lvh i span{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:10px;font-style:normal;color:var(--muted)}
+.gt-rs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.gt-rc{border:2px solid var(--line);background:#fff;padding:5px 7px;font-size:12px;min-height:54px}
+.gt-rc.empty{border-style:dashed;color:var(--dim);display:flex;align-items:center;justify-content:center}
+.gt-tl{max-height:220px;overflow:auto;border:1px solid var(--line);background:#fff;padding:4px 8px;font-size:12px}
+.gt-tl div{border-bottom:1px dotted var(--line-soft);padding:2px 0}
+.modal .gt-rc{background:transparent;border-color:currentColor;border-color:rgba(127,127,127,.45)}
+.modal .gt-rc.empty{border-color:rgba(127,127,127,.35)}
+.modal .gt-tl{background:transparent;border-color:rgba(127,127,127,.45)}
+.modal .gt-tl div{border-bottom-color:rgba(127,127,127,.25)}
+.modal .gt-tl .hint{margin-right:4px}
+.modal .gt-banner{border-width:2px}
+.modal .gt-banner.w{background:rgba(92,178,135,.16);color:#a8f0c4;border-color:#5cb287}
+.modal .gt-banner.l{background:rgba(217,96,79,.16);color:#ffb4a6;border-color:#d9604f}
+.gt-forms{display:flex;flex-wrap:wrap;gap:3px;margin:0 0 5px}
+.gt-fm{font:inherit;font-size:11px;padding:1px 6px;border:1px solid var(--line);background:var(--bg);color:var(--muted);cursor:pointer}
+.gt-fm.on{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.gt-rowl{font-size:10px;color:var(--dim);margin:3px 0 2px}
+button.gt-slot{cursor:pointer}
+.gt-slot.sel{outline:2px solid var(--brass-b);outline-offset:-2px;color:var(--brass)}
+.condrow .gt-tf{color:var(--brass)}
+/* pixelfx — 층 카드 횃불 · 돌파 리본 */
+.gt-spr{display:block;background-repeat:no-repeat;image-rendering:pixelated}
+.opt.gt-gate{position:relative;padding-left:78px;padding-right:78px;min-height:104px;background:radial-gradient(ellipse at 50% 120%,#3a2c22,#1f1820 70%) !important;border-color:#4a3d2a !important;color:#e9dcc0;overflow:hidden}
+.opt.gt-gate .on{color:#f3e2b8}
+.opt.gt-gate .od{color:#b9ab90}
+.gt-torch{position:absolute;top:-16px;width:72px;height:120px;pointer-events:none}
+.gt-torch.l{left:2px}
+.gt-torch.r{right:2px;transform:scaleX(-1)}
+.gt-rib{position:relative;width:408px;height:184px;margin:-30px auto -40px;max-width:100%}
+.gt-rib .gt-spr{width:408px;height:184px;background-size:2448px 2576px}
+.gt-rib-t,.gt-rib-s{position:absolute;left:0;right:24px;text-align:center;color:#fff4dc;text-shadow:0 1px 0 #45101a,0 0 3px #45101a;opacity:0;transition:opacity .25s}
+.gt-rib-t{top:81px;font-size:13px;letter-spacing:1px}
+.gt-rib-s{top:112px;font-size:12px;color:#ffde5e}
+.gt-rib.on .gt-rib-t,.gt-rib.on .gt-rib-s{opacity:1}
+.opt.gt-gate .price{color:#ffcf6b !important}
+.gt-dmrank [data-rktab="trio"],.gt-dmrank [data-rktab="five"],.gt-dment [data-lgetab="trio"],.gt-dment [data-lgetab="five"],.gt-dment #lgSync,.gt-dment .lgbar,.gt-dment > .panel > .panel-h:first-child{display:none}
+/* GTOWER_CSS_END */
 </style>
 
 <link rel="stylesheet" href="assets/title-art/title-screen.css?v=7">
@@ -8767,7 +8860,7 @@ function slotRow(id){ return id.charAt(0)==="f" ? "front" : "back"; }
 const TEAM_NAMES = ["A","B","C"];
 function newTeams(){ return TEAM_NAMES.map(n=>({n, form:"wedge", slots:{}})); }
 /* 편성 가능한 팀 수 — 총원 3명당 1팀. 한 번 늘어난 상한은 인원이 줄어도 내려가지 않는다 */
-const TEAM_MAX = TEAM_NAMES.length;
+let TEAM_MAX = TEAM_NAMES.length;   // 1210 — 졸업생 명부 책이 책을 여는 동안 탑 4팀으로 바꿔 끼운다 (GBOOK)
 function teamCapNow(){ return clamp(Math.floor(S.students.length/3), 1, TEAM_MAX); }
 function teamCap(){
   const now = teamCapNow();
@@ -13180,7 +13273,7 @@ function demoEndShow(){
   UI.demoShown = true;
   showModal(`<div class="demo-end"><h2 style="font-size:20px;margin:0 0 10px">체험판은 여기까지</h2>`
     + `<p style="margin:0 0 10px;line-height:1.6">2년차 겨울 6주차를 마쳤다 — 체험판이 여기서 끝난다. 함께해 주어서 고맙다!</p>`
-    + `<p style="margin:0 0 14px;line-height:1.6;color:var(--muted)">정식판에서는 3년 동안 학생을 길러 졸업시키고, 졸업생 리그와 마왕 대항전까지 이어진다.</p>`
+    + `<p style="margin:0 0 14px;line-height:1.6;color:var(--muted)">정식판에서는 3년 동안 학생을 길러 졸업시키고, 시련의 탑과 마왕 대항전까지 이어진다.</p>`
     + `<div class="btnrow"><button class="btn primary" id="demoNew">새 학원으로 다시 하기</button><button class="btn" data-close>학원 둘러보기</button></div></div>`,
     ()=>{ const b = $("#demoNew"); if(b) b.onclick = ()=>{ closeModal(); if(window.TRE && typeof TRE.name === "function") TRE.name(); else openingPlay(); }; });   // 1124 — 새 게임 흐름 (TRE)
 }
@@ -21113,7 +21206,7 @@ function subTabsOpen(g){   // 리그 등록은 4년차 봄부터 · 졸업생 �
 /* 1010 — 졸업생 리그(리그 · 등록 · SP 상점 · 순위)는 첫 졸업생이 나온 뒤에 연다. 그 전에는 메뉴 단추에 자물쇠 + 흐리게,
    누르면 안내 토스트만 (render 가 tabs 에 lock 을 단다 · 모양은 NAV_LOCK CSS). SP 도 졸업생으로만 생기니 그 전에는 쓸 곳이 없다.
    잠금 안내는 문장 하나로 둔다 — 토스트 · 단추 title 에 그대로 쓴다 (메뉴 이름 + 조사 + 조각을 이어 붙이면 영어판에서 어순을 못 바꾼다) */
-const LG_LOCK_MSG = "졸업생 리그는 첫 졸업생이 나오면 열린다.";
+const LG_LOCK_MSG = "시련의 탑은 첫 졸업생이 나오면 열린다.";   // 1210 — 졸업생 리그 → 시련의 탑 (GTOWER)
 const TOWN_LOCK_MSG = "마을은 1년차 봄 7주를 마치면 열린다.";   // 1022 — 초반 스토리 03 (RQST) 이 끝나기 전에는 마을 메뉴를 잠근다 (새 게임부터 · S.townLock)
 function lgUnlocked(){ return !!(S && (S.graduates||[]).length); }
 const LOCK_ICO = `<i class="lki" aria-hidden="true"><svg viewBox="0 0 7 8" shape-rendering="crispEdges"><path fill="currentColor" fill-rule="evenodd" d="M2 0h3v1H2zM1 1h1v2H1zM5 1h1v2H5zM0 3h7v5H0zM3 5h1v2H3z"/></svg></i>`;
@@ -21308,6 +21401,7 @@ function render(){
   else if(UI.view==="record") v.innerHTML = viewRecord();
   else if(UI.view==="league") v.innerHTML = viewLeague();
   else if(UI.view==="lgentry") v.innerHTML = viewLgEntry();
+  else if(UI.view==="gnews") v.innerHTML = GT.viewNews();   // 1210 — 시련의 탑 › 계절 소식지 (GTOWER)
   else if(UI.view==="rank") v.innerHTML = viewRank();
   else if(UI.view==="spshop") v.innerHTML = viewSpShop();
   else if(UI.view==="opt"){ v.innerHTML = viewOpt(); if(window.OPTAB) OPTAB.apply(v); }   // 1029 열셋째 — 설정 갈래 탭 (OPTAB — 지금 탭의 판만)
@@ -26809,8 +26903,8 @@ function viewDemon(){
       <div class="lgstat"><span>출전</span><b class="num">${mem.length} / ${cap}명</b></div>
     </div>
     <p class="opthint">모든 학원이 같은 시각에 <b>${demonEveryTxt()}</b> 한 판씩 싸운다. 게임이 열려 있으면 저절로 출전하고,
-      관전하지 않아도 입힌 피해량만큼 SP가 들어온다. 편성은 <b>리그 등록</b> 탭의 마왕 대항전에서 바꾼다.</p>
-    ${mem.length? "" : `<div class="empty">마왕 대항전 편성이 비어 있다 — 리그의 등록 탭에서 졸업생을 한 명 이상 넣으면 바로 이번 판부터 싸운다.</div>`}
+      관전하지 않아도 입힌 피해량만큼 SP가 들어온다. 편성은 <b>마왕 편성</b> 탭에서 바꾼다.</p>
+    ${mem.length? "" : `<div class="empty">마왕 대항전 편성이 비어 있다 — 마왕 편성 탭에서 졸업생을 한 명 이상 넣으면 바로 이번 판부터 싸운다.</div>`}
     ${L? `<div class="rule"></div><div class="eyebrow" style="margin-bottom:6px">지난 마왕전 <span style="color:var(--dim)">— 다음 판이 열리기 전까지 관전할 수 있다</span></div>
       <div class="dmlast">
         <div class="dmlast-v"><b class="num">${fmtHp(L.dmg)}</b><span>피해</span></div>
@@ -37159,7 +37253,7 @@ function tutGuideData(k){
     6:{title:"원정에서 얻고, 장착해요",tag:"원정 · 유물",job:"spellsword",lead:"원정 파견 카드를 쓰면 원정지와 팀을 골라 자동 전투를 진행합니다.",visual:"expedition",steps:[["원정지와 팀 선택", "난이도와 팀 상태를 보고 출발하세요. 한 번 이긴 전투는 결과로 건너뛰기를 눌러 결과를 바로 볼 수도 있어요."],["얻은 유물은 장착까지", "원정 보상으로 얻은 유물은 유물 · 스킬 화면에서 확인하고 학생에게 장착하세요."]],tip:"원정에서는 자금·유물·진로 평가와 함께 업보도 얻습니다. 반복 파견 전에 학생의 상태를 확인하세요."},
     7:{title:"친선전 신청 편지가 왔어요",tag:"봄 · 겨울 · 친선전",job:"darkpriest",lead:"학원마다 한 통씩, 친선전을 청하는 편지가 마스터 노트에 놓입니다.",visual:"friendly",steps:[["요청 주와 방식 확인", "편지마다 학원이 청한 주와 방식(단판 · 3판 2선승제), 이기고 질 때의 명성 변화가 적혀 있어요."],["회신하거나 거절", "회신하면 그 주 일과를 마친 뒤 친선전을 치릅니다. 편지는 나중에 읽어도 되지만, 요청한 주가 지나면 사라져요."]],tip:"마스터 노트의 편지나 메뉴의 편지 표식을 누르면 다시 열려요."},
     8:{title:"전투 전, 학생들에게 한마디",tag:"전투 준비 · 라커룸",job:"darkpriest",lead:"우리 팀과 상대의 전력, 학생들의 성격을 보고 말을 고릅니다.",visual:"speech",steps:[["한마디만 선택", "상황에 맞는 말을 고르면 학생의 기분과 신뢰에 도움이 됩니다."],["모두에게 같은 반응은 아니에요", "동기부여는 특히 성격을 살펴보세요. 맞지 않는 말은 기분을 떨어뜨릴 수도 있습니다."]],tip:"예시 수치가 항상 보장되는 보상은 아닙니다. 현재 학생들의 반응을 확인하세요."},
-    9:{title:"졸업 뒤에도, 함께하는 리그",tag:"졸업생 리그 · 리그 등록",job:"paladin",lead:"졸업생이 생기면 더 넓은 무대에서 다른 학원과 모의 대전을 펼칠 수 있어요.",visual:"league",steps:[["졸업생으로 팀 구성", "리그의 등록 탭에서 출전할 졸업생과 진형을 확인하고 등록합니다."],["리그와 SP 상점 이용", "리그를 진행하며 SP를 얻고 리그의 SP 상점 탭에서 사용하세요. 폰에서는 더보기 메뉴의 리그에서 찾을 수 있어요."]],tip:"리그는 온라인 기능입니다. 등록·시즌 정산 조건과 결과는 해당 화면에서 확인하세요."},
+    9:{title:"졸업 뒤에도, 시련의 탑",tag:"시련의 탑 · 계절 소식지",job:"paladin",lead:"졸업생이 생기면 99층 시련의 탑에 함께 오를 수 있어요. 졸업생은 계절마다 스스로 자랍니다.",visual:"league",steps:[["졸업생으로 탑 오르기", "탑 메뉴에서 팀과 진형을 정하고 한 층씩 도전하세요. 처음 넘은 층마다 SP를 받습니다."],["계절 소식지와 SP 상점", "계절이 끝나면 졸업생들이 훈련 · 모험 · 의뢰 · 후배 방문을 하고 소식지로 알려 줍니다. SP는 SP 상점에서 쓰세요."]],tip:"탑은 행동력 없이 몇 번이든 도전할 수 있어요. 다친 졸업생은 그 계절에 탑에 오지 못합니다."},   // 1210 — 졸업생 리그 → 시련의 탑 (GTOWER)
     10:{title:"부지를 넓히고 시설을 들여요",tag:"마을 → 학원 증축",job:"enchanter",lead:"명성에 따른 인가와 학원 증축은 별개의 단계입니다.",visual:"expand",steps:[["첫 증축은 시내 대회 참가 뒤", "현재 규칙에서는 첫 시내 대회를 치른 뒤 마을과 첫 증축이 열립니다."],["이후에는 인가와 자금 확인", "증축 단계마다 필요한 학원 등급과 비용이 다릅니다. 조건을 채우고 증축하면 추가 시설·물품이 열려요."]],tip:"인가를 받았다고 모든 시설이 바로 열리지는 않습니다. 각 시설에 표시된 증축 조건을 확인하세요."},
     11:{title:"3학년의 겨울은 진로 준비",tag:"겨울 · 졸업 준비",job:"forcemage",lead:"3학년은 겨울 동안 졸업 이후의 진로를 준비합니다.",visual:"winter",steps:[["겨울 스케줄에서 빠져요", "3학년 학생들이 훈련에 보이지 않아도 오류가 아닙니다. 남은 재학생 중심으로 일정을 준비하세요."],["겨울이 끝나면 졸업식", "그동안 쌓아 온 성장과 기록으로 진로 발표와 졸업을 맞이합니다."]],tip:"학생들의 마지막 가을을 미리 준비해 주세요. 겨울에는 신입생을 맞을 다음 해도 계획할 수 있어요."},
     12:{title:"카드의 작은 표식을 확인해요",tag:"진행 · 카드 표식",job:"timemage",lead:"같은 훈련 카드라도 표식에 따라 사용하는 날의 효과가 달라집니다.",visual:"marks",steps:[["사용하는 날에 적용", "표식은 카드를 들고 있는 동안이 아니라, 해당 요일에 사용했을 때 적용됩니다."]],tip:"카드 왼쪽 위 남은 기간도 확인하세요. 이번 주까지인 카드는 사용하지 않으면 주가 끝날 때 사라집니다."},
@@ -71479,6 +71573,664 @@ function dust(lay, fx, fy, H, seed){
 }
 })();
 /* HUNT_END */
+/* GTOWER_START — 시련의 탑 · 계절 소식지 · 졸업생 자율 행동 (1210 · tools/gen/patch/apply_gtower.py 가 넣는다 · 손으로 고치지 않는다)
+   기획 mockups/grad-tower/PLAN.md · 목업 mockups/grad-tower. 3인 · 5인 졸업생 리그 · LP · LP 순위표 대신:
+   · 리그 메뉴 묶음 → 탑(viewLeague) · 계절 소식지(viewLgEntry) · 마왕 대항전(viewRank — 마왕 대항전 + 그 순위만) · SP 상점
+   · 졸업생 기록(S.graduates[i])에 g.gt = {ap, xr[4], stance, tl, lvh, gLv, exp, rest, inj, hurt, rec, rival, soul, earned, donated} 를 단다
+   · 탑 S.gtower = {floor, best, teams[4] {form, slots}} — 한 번에 한 층 · 레버 전투(openBattle) · 팀 릴레이(hpA · hpB) · 행동력 없이 무제한
+   · 계절이 끝날 때(payUpkeep 뒤) 남은 행동력을 굴려 소식지(S.gnews)를 만든다 */
+(function(){
+"use strict";
+const GT = window.GT = {};
+const P = GT.P = {
+  AP:3,
+  W0:{train:30, adv:25, work:25, visit:10, rest:10},
+  ROLE:{tank:{train:10}, dps:{adv:10}, heal:{work:5, visit:5}, supp:{visit:10}},
+  PERS:{hot:{adv:15, rest:-5}, intro:{train:10, visit:-5}, stone:{train:5, adv:5}, dilig:{work:10, rest:-5}, tsun:{train:5, visit:5},
+        lively:{visit:15}, boast:{adv:20, work:-5}, genius:{train:-5, adv:10}, plain:{}},
+  CAREER:{tutor:{visit:20}, adv:{adv:15}, escort:{work:15}, watch:{work:15}, knight:{train:10}, guard:{train:10}, hero:{adv:10, work:5}, grand:{adv:10, work:5}},
+  TRAIN:[.30,.40], ADV:[.15,.25], ADV_RELIC:.35, WORK_EXP:.05, WORK_PCT:.08, WORK_MIN:60, DONATE:.40, VISIT:.10, REST_MUL:1.5,
+  DROP:{C:50, B:120, A:300, S:600},
+  STANCE:{atk:{off:1.4, def:.7, n:"공격"}, def:{off:.7, def:1.4, n:"방어"}, bal:{off:1, def:1, n:"균형"}},
+  DUEL_W:3, DUEL_PERS:{hot:3, boast:3, tsun:2}, PAIR_P:.30, PAIR_MUL:1.5,
+  HUNT_W:1, HUNT_CAREER:{knight:2, guard:2, hero:2, grand:2},
+  DARK_TIER:{
+    hostile:{n:"적대", w:{raid:10, loot:50, train:30, rest:10}, give:0, tower:0, d:"학원 사람에게도 시비를 건다. 번 돈은 혼자 쓴다."},
+    distant:{n:"거리 둠", w:{loot:50, train:35, rest:15}, give:.2, tower:0, d:"학원 사람은 건드리지 않는다. 가끔 돈을 보낸다."},
+    loyal:  {n:"의리", w:{loot:45, train:40, rest:15}, give:.4, tower:1, d:"부르면 탑에 온다. 번 돈의 일부를 보낸다."},
+    patron: {n:"숨은 후원자", w:{loot:40, train:30, visit:15, rest:15}, give:.5, tower:1, d:"탑에도 오고 돈도 보낸다. 후배들도 챙긴다."}},
+  LORD_RAID:5, LORD_FIGHT:2.6, LORD_PARTY:[3,5], LORD_PARTY_INJ:.4,
+  FIGHT_MAX:0, FIGHT_EXTRA:.5, INJ_FIGHT:.6, INJ_DUEL:.25, INJ_ADV:.05, STEAL:.2,
+  FAME:{huntWin:10, raidWin:-10, raidLose:5, lordWin:25, lordLose:-5},
+  EN_A:900, EN_B:40
+};
+const ACT_N = {train:"훈련", adv:"모험", work:"의뢰", visit:"후배 방문", rest:"휴식", tower:"탑 등반", duel:"라이벌 결투", pair:"소울메이트와", raid:"시비", loot:"뒷일", hunt:"토벌", heal:"부상"};
+const PER = {atk:1.16, def:.62, hp:.114, spd:2.45, crit:149, critDmg:47.2, acc:386, eva:310, skAcc:32.1, skRes:21.9, critRes:104, ultGain:178, leech:149};
+const OFF = new Set(["atk","spd","crit","critDmg","acc","skAcc","ultGain"]);
+const DARKC = new Set(["thug","boss","demon","lord"]);
+const TRUST_N = t => t>=9?"운명" : t>=7?"유대" : t>=5?"의지" : t>=3?"관심" : t>=1?"면식" : "타인";
+
+/* ── 작은 도구 ── */
+const R = ()=> Math.random(), rr = (a,b)=> a + R()*(b-a), pk = a=> a[Math.floor(R()*a.length)];
+function wch(o){ const ks = Object.keys(o).filter(k=> o[k]>0), t = ks.reduce((a,k)=> a+o[k], 0); let r = R()*t; for(const k of ks){ r -= o[k]; if(r<0) return k; } return ks[ks.length-1]; }
+const nm = g=> g.raw || g.name;
+const role = g=> (JOBS[g.job]||{}).role || "dps";
+const isDark = g=> !!g.dark || DARKC.has(g.careerId);
+const careerN = g=> ({lord:"마왕", demon:"마왕군", boss:"암흑가 보스", thug:"불량배"})[g.careerId] || g.career || "";
+const when = ()=> `${yrName(S.year)} ${PHASES[S.phase].n}`;
+const grads = ()=> (S.graduates||[]).filter(gradCanFight);
+const byId = sid=> (S.graduates||[]).find(g=> g.sid===sid);
+const mentAvg = g=> { const m = g.ment||{}, k = Object.keys(m).filter(x=> x!=="pot"); return k.length? Math.round(k.reduce((a,x)=> a+m[x], 0)/k.length) : 0; };
+function gtOf(g){
+  if(!g.gt) g.gt = {ap:P.AP, xr:[null,null,null,null], stance:"bal", tl:[{w:`${yrName(g.year)} 겨울`, t:`졸업. 진로는 ${g.career}, Lv.${g.lv}`}], lvh:[], gLv:g.lv|0, exp:0, rest:0, inj:0, hurt:0, rec:{}, rival:null, soul:null, earned:0, donated:0};
+  return g.gt;
+}
+GT.gtOf = gtOf;
+function darkTier(g){ if(!isDark(g)) return null; const t = g.trust|0; return t>=7?"patron" : t>=5?"loyal" : t>=3?"distant" : "hostile"; }
+const hostile = g=> darkTier(g)==="hostile";
+const canTower = g=> g.careerId!=="lord" && (!isDark(g) || P.DARK_TIER[darkTier(g)].tower);
+const canFight = g=> g && !gtOf(g).hurt;
+
+/* ── 전투력 — 게임 power() 그대로 (새 유물 칸을 끼운 유닛) ── */
+function unitOf(g){ const u = gradUnit(g); if(!u) return null; const T = gtOf(g); u.relics = (u.relics||[]).concat(T.xr.filter(Boolean).map(r=> Object.assign({}, r))); return u; }
+let PWC = {};
+function pw(g){ const k = g.sid + ":" + g.lv + ":" + gtOf(g).xr.map(r=> r? r.id : "-").join(); if(PWC[k] == null){ const u = unitOf(g); PWC[k] = u? Math.round(power(u) * (g.careerId==="lord"? 1.25 : 1)) : 0; } return PWC[k]; }
+const fightPow = g=> pw(g) * (g.careerId==="lord"? P.LORD_FIGHT : 1);
+function relicScore(r, g){ const st = P.STANCE[gtOf(g).stance], ro = role(g);
+  return r.aff.reduce((a,x)=>{ const o = OFF.has(x.k), m = ro==="tank"? (o?.8:1.3) : ro==="dps"? (o?1.3:.8) : 1; return a + (PER[x.k]||0)*x.v*m*(o? st.off : st.def); }, 0); }
+
+/* ── 탑 ── */
+/* 팀 = 게임 팀과 같은 모양 {form, slots:{자리: sid}} — 진형(FORMS)의 자리 차례가 곧 배치 (1210 사용자 '팀별 진형 설정') */
+const newTeam = (form)=> ({form: form || "wedge", slots:{}});
+function tw(){
+  S.gtower = S.gtower || {floor:1, best:0, teams:[], pick:0, pickSlot:null};
+  const T = S.gtower;
+  T.teams = (T.teams||[]).map(t=> Array.isArray(t)? (()=>{ const o = newTeam(); formSlots(o.form).forEach((k,i)=>{ if(t[i]) o.slots[k] = t[i]; }); return o; })() : t);
+  while(T.teams.length < 4) T.teams.push(newTeam());
+  T.teams.forEach(t=>{ if(!FORMS[t.form]) t.form = "wedge"; const live = formSlots(t.form); Object.keys(t.slots).forEach(k=>{ if(!live.includes(k) || !byId(t.slots[k])) delete t.slots[k]; }); });
+  return T;
+}
+const tSlots = t=> formSlots(t.form);
+const tMembers = t=> tSlots(t).map(k=> t.slots[k] && byId(t.slots[k])).filter(Boolean);
+const tFind = sid=> tw().teams.findIndex(t=> Object.values(t.slots).includes(sid));
+const isTank = g=> (JOBS[g.job]||{}).role === "tank";
+/* 진형 자리에 채운다 — 탱커는 전열부터, 나머지는 후열부터 · 넘치면 남은 자리 */
+function arrange(t, members){
+  t.slots = {}; const F = formOf(t.form), free = F.front.concat(F.back);
+  const put = (g, pref)=>{ const k = free.find(x=> slotRow(x) === pref) || free[0]; if(!k) return; t.slots[k] = g.sid; free.splice(free.indexOf(k), 1); };
+  members.filter(isTank).forEach(g=> put(g, "front")); members.filter(g=> !isTank(g)).forEach(g=> put(g, "back"));
+}
+const teamsReq = f=> f>=99?4 : f>=60?3 : f>=30?2 : 1;
+const isBoss = f=> f===99 || f%10===0;
+const band = f=> teamsReq(f);
+const waveSize = f=> Math.min(5, 3 + Math.floor(f/30));
+const spOfFloor = f=> f===99? 100 : isBoss(f)? [0,20,30,40][band(f)] : [0,4,6,8][band(f)];
+const climbEnd = f=> Math.min(99, Math.ceil(f/10)*10);
+const teamMax = ()=> formPlusOn()? 5 : 3;   /* 진형 강화의 서가 있으면 5명 */
+const n2txt = n=> n > 1? `${n}무리를 차례로 상대한다.` : "";
+function wavePow(f, i, n){ let w = waveSize(f)*(P.EN_A + P.EN_B*f); if(isBoss(f) && i===n-1) w *= (f===99? 1.15 : 1.2); return Math.round(w); }
+const ENEMY_N = ["떠돌이 용사단","검은 깃발 학원","북부 기사 견습","유랑 모험가 패","탑의 문지기","은빛 사냥꾼"], BOSS_N = ["거대 종게","심연의 칼날","소금 군주","잿빛 기사","폭풍 까마귀","녹슨 거인","밤의 사서","뼈 왕관","붉은 용"];
+const floorEnemy = f=> f===99? "탑의 주인" : isBoss(f)? BOSS_N[f/10-1] : ENEMY_N[(f*7)%ENEMY_N.length];
+const towerOk = g=> canTower(g) && !gtOf(g).hurt;
+const teamList = ()=> tw().teams.map(tMembers).filter(t=> t.length);
+const teamsUsed = ()=> tw().teams.filter(t=> tMembers(t).length);
+const teamPow = t=> t.reduce((a,g)=> a + pw(g)*(gtOf(g).soul && t.some(x=> x.sid===gtOf(g).soul)? 1.06 : 1), 0);
+/* 적 — 층 시드로 정한 NPC 졸업생 무리 (누가 해도 같은 적). 한 명의 목표 전투력 = EN_A + EN_B × 층 (보스층 마지막 무리 ×1.2 · 99층 ×1.3) — 레벨을 올려 맞춘다 */
+const FOE_JOBS = ()=> Object.keys(JOBS).filter(k=> !JOBS[k].fixed);
+function foeWave(f, i, n){
+  const arr = withSeed(`tower:${f}:${i}`, ()=>{
+    const k = (isBoss(f) && i === n-1)? (f === 99? 1.15 : 1.2) : 1, target = (P.EN_A + P.EN_B*f)*k, J = FOE_JOBS(), m = Math.min(115, 40 + Math.round(f*.6));
+    return Array.from({length:waveSize(f)}, (_,j)=>{
+      const st = newStudent(3, f > 60? "A" : f > 30? "B" : "C", J[Math.floor(RNG()*J.length)]);
+      MENTAL.forEach(x=>{ if(x.k !== "pot") st.ment[x.k] = m; });
+      st.relics = f > 20? [makeRelic(f > 70? "S" : f > 45? "A" : "B")] : [];
+      st.level = Math.max(1, st.level); while(st.level < 99 && power(st) < target) levelUp(st, true);
+      st.id = `tw${f}_${i}_${j}`; st.cond = 100;
+      if(isBoss(f) && i === n-1 && j === 0) st.name = floorEnemy(f);
+      return st;
+    });
+  });
+  return withSeed(`towerform:${f}:${i}`, ()=> assignFoeForm(arr, FORM_KEYS[Math.floor(RNG()*FORM_KEYS.length)], arr.length > 3));   /* 상대도 진형 (강화 진형은 넷 이상일 때) */
+}
+/* 우리 팀 유닛 — 진형 자리 차례대로 · 줄은 자리에서 (게임 teamRows 와 같다) */
+function teamUnits(t){ return tSlots(t).filter(k=> t.slots[k] && byId(t.slots[k])).map(k=>{ const u = unitOf(byId(t.slots[k])); if(u) u._slot = k; return u; }).filter(Boolean); }
+/* 등반 — 한 번에 한 층. 무리마다 진짜 전투(레버)를 연다. 지면 다음 팀이 깎인 무리를 이어받는다 (체력은 hpA · hpB 로 넘긴다) */
+GT.climb = function(){
+  const T = tw(), TT = teamsUsed(), teams = TT.map(tMembers), f = T.floor;
+  if(T.best >= 99 || teams.length < teamsReq(f) || !teams.flat().every(towerOk)) return;
+  const n = teamsReq(f), waves = Array.from({length:n}, (_,i)=> foeWave(f, i, n));
+  const plus = (typeof formPlusOn === "function") && formPlusOn();
+  const R = {f, wi:0, ti:0, foeHP:{}, foeDead:new Set(), myHP:{}, myDead:new Set(), log:[], units:TT.map(teamUnits)};
+  teams.flat().forEach(g=>{ const G = gtOf(g); G.climbs = (G.climbs|0) + 1; });
+  const step = ()=>{
+    const t = TT[R.ti], W0 = waves[R.wi];
+    const my = R.units[R.ti].filter(u=> !R.myDead.has(u.id)), foe = W0.filter(u=> !R.foeDead.has(u.id));
+    const rowsA = {}; my.forEach(u=> rowsA[u.id] = slotRow(u._slot));
+    const b = runBattle(my, foe, {titleA:`${R.ti+1}팀`, titleB:`${f}층 ${floorEnemy(f)}`, formA:t.form, plusA:plus, rowsA, formB:W0.form, plusB:!!W0.plus, rowsB:W0.rows||{}, hpA:R.myHP, hpB:R.foeHP});
+    const head = `탑 ${f}층 — ${R.wi+1}번째 무리${n > 1? ` / ${n}` : ""} · ${R.ti+1}팀`;
+    openBattle(b, {titleA:`${R.ti+1}팀`, titleB:floorEnemy(f), field: isBoss(f)? "final" : "citytournament", bgm:"league", jingle:true, victory:true, defeat:true, head, doneLabel:"다음"}, ()=> after(b));
+  };
+  const after = b=>{
+    const win = b.winner === "A";
+    (b.A||[]).forEach(u=>{ if(u.alive) R.myHP[u.ref] = Math.max(.05, u.hp/u.maxHp); else R.myDead.add(u.ref); });
+    (b.B||[]).forEach(u=>{ if(u.alive) R.foeHP[u.ref] = Math.max(.05, u.hp/u.maxHp); else R.foeDead.add(u.ref); });
+    R.log.push(win? `${R.ti+1}팀이 ${R.wi+1}번째 무리를 쓰러뜨렸다.` : `${R.ti+1}팀이 쓰러졌다. ${R.wi+1}번째 무리 ${(b.B||[]).filter(u=> u.alive).length}명이 남았다.`);
+    if(win){ R.wi++; R.foeHP = {}; R.foeDead = new Set(); }
+    else { R.ti++; R.myHP = {}; }
+    if(R.wi >= n) return finish(true);
+    if(R.ti >= R.units.length) return finish(false);
+    step();
+  };
+  const finish = win=>{
+    let sp = 0;
+    if(win){ sp = f > T.best? spOfFloor(f) : 0; T.best = Math.max(T.best, f); T.floor = Math.min(99, f+1); S.sp = (S.sp|0) + sp;
+      if(isBoss(f)) (S.gtEvents = S.gtEvents||[]).push(`<b>탑 ${f}층</b> — ${floorEnemy(f)}${eulr(floorEnemy(f))} 처음 쓰러뜨렸다. SP +${sp}.`); }
+    S.gtSeason = S.gtSeason || {climbs:0, sp:0, to:0}; S.gtSeason.climbs++; S.gtSeason.sp += sp; S.gtSeason.to = Math.max(S.gtSeason.to, T.best);
+    logE(`탑 ${f}층 — ${win? `돌파했다. SP +${sp}` : "실패했다. 다시 도전할 수 있다"}`, win? "good" : "");
+    save(); render();
+    showModal(`<h3 style="margin:0 0 8px">탑 ${f}층 ${win? "돌파" : "실패"}</h3>
+      <div class="condbox">${R.log.map(l=> `<div class="condrow"><span class="ce">${l}</span></div>`).join("")}</div>
+      ${win? GT.ribbon(`${f}층 돌파`, sp? `SP +${sp}` : "") : `<div class="gt-banner l">${f}층에서 다시 도전한다</div>`}
+      <div class="btnrow"><span style="flex:1"></span><button class="btn primary" data-close>확인</button></div>`, null);
+  };
+  step();
+};
+/* pixelfx 시트 (D:/pixelfx — fire/torch · ui/quest-complete 를 --sheet 로 구움) — 한 타이머가 .gt-spr 를 30fps 로 넘긴다 */
+const FX = {torch:{src:"assets/grad-tower/torch.png", w:72, h:120, cols:10, n:60, loop:1}, ribbon:{src:"assets/grad-tower/quest-complete.png", w:204, h:92, cols:6, n:79, hold:57}};
+GT.torch = side=> `<span class="gt-spr gt-torch ${side}" data-fx="torch" data-f="${side==="r"? 23 : 0}"></span>`;
+GT.ribbon = (t, sub)=> `<div class="gt-rib"><span class="gt-spr" data-fx="ribbon" data-f="0"></span><span class="gt-rib-t">${t}</span>${sub? `<span class="gt-rib-s">${sub}</span>` : ""}</div>`;
+function fxTick(){
+  document.querySelectorAll(".gt-spr").forEach(el=>{
+    const F = FX[el.dataset.fx]; if(!F) return;
+    let f = +el.dataset.f || 0;
+    const k = el.closest(".gt-rib") ? 2 : 1; if(!el.style.backgroundImage){ el.style.backgroundImage = `url(${F.src})`; }
+    el.style.backgroundPosition = `${-(f % F.cols) * F.w * k}px ${-Math.floor(f / F.cols) * F.h * k}px`;
+    if(F.loop) f = (f + 1) % F.n; else if(f < F.hold) f++;
+    el.dataset.f = f;
+    if(!F.loop && f >= 9) el.parentNode.classList.add("on");
+  });
+}
+setInterval(fxTick, 1000/30);
+GT.auto = function(){
+  const T = tw(), need = Math.max(teamsReq(T.floor), 1), m = teamMax();
+  const av = grads().filter(towerOk).sort((a,b)=> pw(b) - pw(a));
+  T.teams.forEach(t=> t.slots = {});
+  for(let t=0; t<need; t++) arrange(T.teams[t], av.slice(t*m, t*m+m));
+};
+function viewTower(){
+  const T = tw(), f = T.floor, done = T.best >= 99, need = teamsReq(f), m = teamMax();
+  if(T.pick >= 4) T.pick = 0;
+  const floors = []; for(let x=99; x>=1; x--) floors.push(`<div class="gt-fl b${band(x)}${x<=T.best?" done":""}${x===f&&!done?" cur":""}${isBoss(x)?" boss":""}">
+    <span class="n num">${x}</span><span class="t">${isBoss(x)?"♛ ":""}${floorEnemy(x)}</span><span class="r">${"▮".repeat(teamsReq(x))}</span><span class="s num">${spOfFloor(x)}</span></div>`);
+  const waves = Array.from({length:need}, (_,i)=> `<span class="pill">${i+1}번째 무리 <b class="num">${fmt(wavePow(f,i,need))}</b></span>`).join(" ");
+  const tl = teamList(), ok = !done && tl.length >= need && tl.flat().every(towerOk);
+  const inTeam = tFind, plus = formPlusOn();
+  const face = g=> faceHas(g.job)? `<img class="gt-face" src="${FACE_IMG[g.job]}" alt="">` : "";
+  const teamsH = [0,1,2,3].map(t=>{ const TM = T.teams[t], L = tMembers(TM), req = t < need, F = formOf(TM.form);
+    const slot = k=>{ const g = TM.slots[k] && byId(TM.slots[k]), sel = T.pick === t && T.pickSlot === k;
+      return g? `<button class="gt-slot f${sel?" sel":""}" data-gtout="${t}:${k}" title="빼기">${face(g)}<span>${esc(nm(g))}</span></button>`
+              : `<button class="gt-slot${sel?" sel":""}" data-gtslot="${t}:${k}">빈 자리</button>`; };
+    return `<div class="gt-team${req?" need":""}${T.pick===t?" on":""}" data-gtteam="${t}">
+      <div class="gt-th"><span>${t+1}팀${req? "" : " <span class='hint'>예비</span>"}</span><span class="num">${L.length? fmt(teamPow(L)) : ""}</span></div>
+      <div class="gt-forms">${FORM_KEYS.map(k=> `<button class="gt-fm${TM.form===k?" on":""}" data-gtform="${t}:${k}" title="${esc(formData(k, plus).d)}">${esc(formData(k, plus).n)}</button>`).join("")}</div>
+      <div class="gt-rowl">전열</div><div class="gt-slots">${F.front.map(slot).join("")}</div>
+      ${F.back.length? `<div class="gt-rowl">후열</div><div class="gt-slots">${F.back.map(slot).join("")}</div>` : ""}</div>`; }).join("");
+  const pick = grads().slice().sort((a,b)=> pw(b) - pw(a)).map(g=>{ const t = inTeam(g.sid), G = gtOf(g), no = !towerOk(g) && t < 0;
+    return `<button class="gt-gc${t>=0?" in":""}${no?" no":""}" data-gtpick="${g.sid}" ${no?"disabled":""}>${face(g)}<span class="gt-gcb"><span class="gt-gcn">${esc(nm(g))} ${roleTag(g.job)}${t>=0? ` <b style="color:var(--indigo)">${t+1}팀</b>` : ""}</span>
+      <span class="hint">Lv.${g.lv} · <span class="num">${fmt(pw(g))}</span>${!canTower(g)? " · 탑에 오지 않는다" : G.hurt? " · 부상" : ""}</span></span></button>`; }).join("");
+  return `<section class="panel">
+    <div class="panel-h"><h2>시련의 탑</h2><span class="hint">최고 ${T.best}층</span><span class="btnpair"><span class="pill">보유 SP <b style="color:var(--indigo)">${fmt(S.sp|0)}</b></span></span></div>
+    <div class="gt-wrap"><div class="gt-flist">${floors.join("")}</div>
+    <div>
+      ${done? `<div class="gt-banner w">99층까지 모두 올랐다</div>` : `<div class="opt gt-gate" style="cursor:default">${GT.torch("l")}${GT.torch("r")}
+        <div class="on">${f}층 ${isBoss(f)? `<span style="color:var(--brass)">보스</span> ` : ""}${floorEnemy(f)}<span class="price" style="color:var(--indigo)">첫 돌파 SP ${spOfFloor(f)}</span></div>
+        ${need > 1? `<div class="od">${n2txt(need)}</div>` : ""}
+        <div class="od">${waves}</div></div>`}
+      <div class="eyebrow" style="margin:14px 0 6px;display:flex;justify-content:space-between"><span>팀 편성</span><span class="btnpair"><button class="btn sm" data-gtauto>자동 편성</button><button class="btn sm" data-gtclear>비우기</button></span></div>
+      ${bookOn()? `<div class="condbox">${T.teams.map((TM,t)=>{ const L = tMembers(TM), req = t < need; return `<div class="condrow"><span class="cn">${t+1}팀${req? "" : " <span class='hint'>예비</span>"}</span>
+          <span class="ce">${L.length? `<span class="gt-tf">${esc(formOf(TM.form).n)}</span><br>${L.map(g=> esc(nm(g))).join(", ")}` : `<span class="hint">-</span>`}</span><span class="cv num">${L.length? fmt(teamPow(L)) : ""}</span></div>`; }).join("")}</div>
+        <div class="btnrow" style="margin-top:6px"><button class="btn" data-gtbook>졸업생 명부에서 탑 편성</button></div>` : `<div class="gt-teams">${teamsH}</div>`}
+      <div class="btnrow" style="margin-top:10px"><button class="btn primary" data-gtgo ${ok?"":"disabled"}>${f}층 도전</button>
+        <span class="hint">${tl.length < need? `${f}층은 ${need}팀이 필요하다` : "앞 팀이 쓰러지면 다음 팀이 이어서 싸운다"}</span></div>
+      ${bookOn()? "" : `<div class="eyebrow" style="margin:14px 0 6px">졸업생</div>
+      <div class="gt-pick">${pick}</div>`}
+    </div></div>
+  </section>`;
+}
+
+/* ── 계절 끝 — 자율 행동 ── */
+function actW(g){
+  const G = gtOf(g); let w;
+  if(isDark(g)){ w = Object.assign({}, P.DARK_TIER[darkTier(g)].w); if(w.raid && g.careerId==="lord") w.raid += P.LORD_RAID; if(w.raid && !grads().some(x=> !isDark(x) && canFight(x))) w.raid = 0; }
+  else {
+    w = Object.assign({}, P.W0);
+    [P.ROLE[role(g)], P.PERS[g.pers||"plain"], P.CAREER[g.careerId]].forEach(o=>{ if(o) for(const k in o) w[k] = Math.max(0, w[k] + o[k]); });
+    if(grads().some(x=> hostile(x) && canFight(x))) w.hunt = P.HUNT_W + (P.HUNT_CAREER[g.careerId]||0);
+  }
+  const r = G.rival && byId(G.rival);
+  if(canFight(r)) w.duel = P.DUEL_W + (P.DUEL_PERS[g.pers]||0);
+  return w;
+}
+function addExp(g, x, ev){
+  const G = gtOf(g); G.exp += x; ev.exp += x;
+  while(g.lv < 99 && G.exp >= expNeed(g.lv)){ G.exp -= expNeed(g.lv); g.lv++; ev.lvUp = (ev.lvUp|0) + 1; }
+}
+function injure(g, p, ev, why){
+  if(R() >= p) return "";
+  const G = gtOf(g), n = R() < .35? 2 : 1, now = Math.min(n, G.ap);
+  G.ap -= now; G.inj += n-now; G.hurt = 1;
+  const t = now && n-now? `이번 계절 행동 −${now}, 다음 계절 −${n-now}` : now? `행동 −${now}` : `다음 계절 행동 −${n}`;
+  ev.inj = (ev.inj|0) + n; ev.acts.push({a:"heal", t:`${why}, ${t}`}); G.tl.push({w:when(), t:`부상 — ${why}. ${t}`});
+  return ` <b style="color:var(--bad)">${nm(g)}${eunn(nm(g))} 다쳤다. ${t}.</b>`;
+}
+function fight(a, b){ return fightPow(a)*rr(.85,1.15) >= fightPow(b)*rr(.85,1.15) ? [a,b] : [b,a]; }
+function gainRelic(g, ev){
+  const G = gtOf(g), s = (g.lv - 20) + tw().best/5;
+  const grade = wch(s<10? {C:60,B:30,A:9,S:1} : s<20? {C:40,B:38,A:18,S:4} : s<30? {C:25,B:40,A:27,S:8} : {C:15,B:35,A:35,S:15});
+  const r = makeRelic(grade), i = G.xr.findIndex(x=> !x);
+  if(i >= 0){ G.xr[i] = r; ev.rel.push({r, how:`${i+1}번 칸에 낌`, ok:1}); G.tl.push({w:when(), t:`유물 ${r.name}, ${i+1}번 칸`}); }
+  else {
+    let lo = 0; G.xr.forEach((x,k)=>{ if(relicScore(x,g) < relicScore(G.xr[lo],g)) lo = k; });
+    const out = relicScore(r,g) > relicScore(G.xr[lo],g) ? G.xr[lo] : r, gold = P.DROP[out.grade]||50;
+    if(out !== r){ G.xr[lo] = r; ev.rel.push({r, how:`${out.name} 대신 낌, 원래 것은 ${fmt(gold)} G에 팔아 학원에 보냄`, ok:1}); G.tl.push({w:when(), t:`유물 ${r.name}, ${out.name} 대신`}); }
+    else ev.rel.push({r, how:`안 맞아서 ${fmt(gold)} G에 팔아 학원에 보냄`, ok:0});
+    ev.don += gold; G.donated += gold; ev.sold = (ev.sold|0) + 1;
+  }
+  if(r.grade === "S") (S.gtEvents = S.gtEvents||[]).push(`<b>S 유물</b> — ${nm(g)}${iga(nm(g))} 모험에서 ${r.name}${eulr(r.name)} 찾았다.`);
+}
+/* 한마디 — 성격 말투 (PLAN B-7 · B-8) */
+const QUOTE = {
+  intro:{win:["어… 제가 이긴 거 맞죠?","운이 좋았어요.","아직 다리가 떨려요."], lose:["역시 무리였나 봐요.","조금만 더 버틸 걸 그랬어요.","괜찮아요. 좀 쉬면 돼요."]},
+  hot:{win:["봤지? 이게 실력이야!","한 판 더 해! 아직 안 끝났어!","{o}, 꽤 하던데? 또 붙자!"], lose:["아 진짜! 한 번만 더!","다음엔 내가 이긴다.","아파 죽겠네. 그래도 재밌었다!"]},
+  stone:{win:["생각한 대로 됐네요.","{o} 버릇은 예전 그대로네요.","이기긴 했는데 실수가 많았어요."], lose:["졌네요. 어디서 틀렸는지는 알아요.","다음엔 다르게 할게요.","{o}, 많이 늘었네요."]},
+  dilig:{win:["다친 사람 없죠? 그럼 됐어요.","연습한 대로 했어요.","{o}, 수고했어. 일어날 수 있어?"], lose:["제가 준비를 덜 했어요.","내일부터 더 일찍 일어날게요.","괜찮아요. 금방 나아요."]},
+  tsun:{win:["흥, 당연하지.","딱히 기쁘진 않거든.","{o}, 다음엔 제대로 해."], lose:["오늘은 봐준 거야.","마스터한테는 말하지 마.","{o}, 이거 안 잊는다."]},
+  lively:{win:["이겼다! 오늘 밥은 내가 살게!","방금 거 봤어? 봤지?","{o}, 끝나고 밥 먹자!"], lose:["아야… 그래도 재밌었다!","졌다! 뭐 어때!","{o} 진짜 세다. 비결 좀 알려 줘."]},
+  boast:{win:["내 이름 잘 기억해 둬.","이 정도는 몸풀기지.","{o}, 나랑 붙어 본 거 자랑해도 돼."], lose:["오늘은 컨디션이 좀… 아니다, 내가 졌다.","다음엔 내가 1면이다.","{o}, 다음엔 안 봐준다."]},
+  plain:{win:["이겼네요. 다행이다.","생각보다 쉽진 않았어요.","{o}, 고생했어요."], lose:["졌네요. 그런 날도 있죠.","크게 다친 데는 없어요.","오늘은 {o} 쪽이 더 잘했어요."]},
+  genius:{win:["끝나기 전에 이미 보였어요.","오랜만에 머리 좀 썼네요.","{o}, 마지막 그 동작 나중에 알려 줘요."], lose:["이런 수는 처음 봐요. 재밌네요.","계산을 하나 틀렸어요.","{o}, 대단하네요."]}};
+const QUOTE_DARK = {win:["학원 애들 아직 이 정도야?","다음엔 안 봐준다.","마스터한테 안부 전해."], lose:["쳇, 운 좋은 줄 알아.","이 빚은 꼭 갚는다.","마스터가 잘 가르쳤네."]};
+function quote(w, l){
+  const who = R() < .5? w : l, side = who===w? "win" : "lose", other = who===w? l : w, G = gtOf(who);
+  const pool = (hostile(who) && R() < .5)? QUOTE_DARK[side] : (QUOTE[who.pers]||QUOTE.plain)[side];
+  const left = pool.filter(x=> x !== G.lastQ), raw = pk(left.length? left : pool); G.lastQ = raw;
+  const line = raw.replace(/\{o\}/g, nm(other)); G.tl.push({w:when(), t:`"${line}"`});
+  return `<span class="gt-q"><b>${esc(nm(who))}</b>: "${esc(line)}"</span>`;
+}
+const FIGHTS = ["duel","raid","hunt"];
+function rollAct(g, a, ev, EV){
+  const G = gtOf(g), EVT = S.gtEvents = S.gtEvents || [];
+  if(FIGHTS.includes(a)){ if(GT.fightLeft > 0) GT.fightLeft--; else { const w = actW(g); FIGHTS.forEach(k=> delete w[k]); a = wch(w); } }
+  let mul = G.rest? P.REST_MUL : 1, t = "";
+  const sm = G.soul && byId(G.soul);
+  if(["train","adv","work"].includes(a) && canFight(sm) && gtOf(sm).ap > 0 && R() < P.PAIR_P){
+    gtOf(sm).ap--; mul *= P.PAIR_MUL;
+    const r0 = ev.rel.length + EV[sm.sid].rel.length;
+    const t2 = solo(sm, a, EV[sm.sid], P.PAIR_MUL, 2); t = solo(g, a, ev, mul, 2);
+    EV[sm.sid].acts.push({a:"pair", t:`${nm(g)}${gwa(nm(g))} ${ACT_N[a]}, ${t2}`}); ev.acts.push({a:"pair", t:`${nm(sm)}${gwa(nm(sm))} ${ACT_N[a]}, ${t}`});
+    if(ev.rel.length + EV[sm.sid].rel.length > r0) EVT.push(`<b>소울메이트</b> — ${nm(g)}${gwa(nm(g))} ${nm(sm)}${iga(nm(sm))} 같이 모험을 나갔다가 유물을 찾아왔다.`);
+    G.rest = 0; return;
+  }
+  if(a === "duel"){
+    const r = byId(G.rival), Gr = gtOf(r); if(Gr.ap > 0) Gr.ap--;
+    const [w,l] = fight(g, r), Gw = gtOf(w), Gl = gtOf(l);
+    Gw.rec[l.sid] = Gw.rec[l.sid] || {w:0,l:0}; Gl.rec[w.sid] = Gl.rec[w.sid] || {w:0,l:0}; Gw.rec[l.sid].w++; Gl.rec[w.sid].l++;
+    addExp(w, Math.round(expNeed(w.lv)*.35), EV[w.sid]); addExp(l, Math.round(expNeed(l.lv)*.2), EV[l.sid]);
+    const RR = Gw.rec[l.sid];
+    EV[w.sid].acts.push({a:"duel", t:`${nm(l)}에게 이김`}); EV[l.sid].acts.push({a:"duel", t:`${nm(w)}에게 짐`});
+    const hurt = injure(l, P.INJ_DUEL, EV[l.sid], `${nm(w)}에게 짐`);
+    EVT.push(`<b>라이벌 결투</b> — ${nm(w)}${iga(nm(w))} ${nm(l)}${eulr(nm(l))} 이겼다. 지금까지 ${nm(w)} ${RR.w}승, ${nm(l)} ${RR.l}승.${hurt}${quote(w,l)}`);
+    G.rest = 0; return;
+  }
+  if(a === "raid" || a === "hunt"){
+    const L = grads().filter(x=> x !== g && canFight(x) && (a === "raid"? !isDark(x) : hostile(x)));
+    if(!L.length){ a = "train"; }
+    else {
+      const fam = L.filter(x=> ["hero","grand"].includes(x.careerId));
+      const v = (R() < .5 && L.find(x=> x.sid === G.rival)) || (a === "raid" && fam.length && R() < .5 ? pk(fam) : pk(L));
+      if(a === "hunt" && v.careerId === "lord") return lordHunt(g, v, EV);
+      const [w,l] = fight(g, v), gWin = w === g;
+      addExp(w, Math.round(expNeed(w.lv)*.3), EV[w.sid]);
+      let extra = "";
+      if(a === "raid" && gWin && R() < P.STEAL){ const Gv = gtOf(v), k = Gv.xr.map((r,i)=> r? i : -1).filter(i=> i >= 0); if(k.length){ const i = pk(k), r = Gv.xr[i]; Gv.xr[i] = null; const e = G.xr.findIndex(x=> !x); if(e >= 0) G.xr[e] = r; extra = ` ${nm(v)}${eunn(nm(v))} ${r.name}${eulr(r.name)} 빼앗겼다.`; } }
+      if(a === "raid") GT.fame += gWin? P.FAME.raidWin : P.FAME.raidLose; else if(gWin) GT.fame += P.FAME.huntWin;
+      const kind = a === "hunt"? "토벌" : g.careerId === "thug"? "시비" : "습격";
+      EV[g.sid].acts.push({a, t:`${kind} ${nm(v)}, ${gWin?"이김":"짐"}`}); EV[v.sid].acts.push({a, t:`${nm(g)}의 ${kind}, ${gWin?"짐":"이김"}`});
+      const hurt = injure(l, P.INJ_FIGHT, EV[l.sid], `${nm(w)}에게 짐`);
+      let line;
+      if(a === "hunt") line = gWin? `${nm(g)}${iga(nm(g))} ${careerN(v)} ${nm(v)}${eulr(nm(v))} 혼내 주러 갔다. 이겼다. 학원 평판 +${P.FAME.huntWin}.` : `${nm(g)}${iga(nm(g))} ${careerN(v)} ${nm(v)}${eulr(nm(v))} 혼내 주러 갔다가 되레 당했다.`;
+      else if(g.careerId === "thug") line = gWin? `불량배 ${nm(g)}${iga(nm(g))} ${nm(v)}에게 시비를 걸어 이겼다.` : `불량배 ${nm(g)}${iga(nm(g))} ${nm(v)}에게 시비를 걸었다가 맞고 돌아갔다.`;
+      else line = gWin? `${careerN(g)} ${nm(g)}${iga(nm(g))} ${nm(v)}${eulr(nm(v))} 덮쳤다. ${nm(v)}${iga(nm(v))} 당했다.` : `${careerN(g)} ${nm(g)}${iga(nm(g))} ${nm(v)}${eulr(nm(v))} 덮쳤지만 ${nm(v)}${iga(nm(v))} 막아 냈다.`;
+      EVT.push(`<b>${kind}</b> — ${line}${extra}${hurt}${quote(w,l)}`);
+      G.rest = 0; return;
+    }
+  }
+  if(a === "loot"){
+    const T = P.DARK_TIER[darkTier(g)], gd = Math.round(Math.max(P.WORK_MIN, (g.gold||1000)*P.WORK_PCT)*rr(.8,1.2)*mul), dn = Math.round(gd*T.give);
+    ev.gold += gd; G.earned += gd; ev.don += dn; G.donated += dn;
+    t = dn? `${fmt(gd)} G, 그중 ${fmt(dn)} G를 학원에 보냄` : `${fmt(gd)} G`;
+    if(dn) ev.shady = (ev.shady|0) + dn;
+    ev.acts.push({a, t}); G.tl.push({w:when(), t:`뒷일, ${t}`}); G.rest = 0; return;
+  }
+  t = solo(g, a, ev, mul, 1);
+  ev.acts.push({a, t}); G.tl.push({w:when(), t:`${ACT_N[a]}, ${t}`});
+}
+function lordHunt(g, v, EV){
+  const HUNT = new Set(["knight","guard","hero","grand"]);
+  const others = grads().filter(x=> x !== g && !isDark(x) && canFight(x) && gtOf(x).ap > 0).sort((a,b)=> (HUNT.has(b.careerId) - HUNT.has(a.careerId)) || pw(b) - pw(a)).slice(0, P.LORD_PARTY[1]-1);
+  if(others.length + 1 < P.LORD_PARTY[0]){ const t = solo(g, "train", EV[g.sid], 1, 1); EV[g.sid].acts.push({a:"train", t:`${nm(v)} 토벌은 사람이 모자라 접고 훈련, ${t}`}); return; }
+  others.forEach(x=> gtOf(x).ap--);
+  const party = [g, ...others], names = party.map(nm).join(", "), win = party.reduce((a,x)=> a + pw(x)*rr(.85,1.15), 0) >= fightPow(v)*rr(.85,1.15);
+  let hurt = "";
+  if(win){ GT.fame += P.FAME.lordWin; party.forEach(x=> addExp(x, Math.round(expNeed(x.lv)*.3), EV[x.sid])); hurt = injure(v, 1, EV[v.sid], "토벌대에 졌다"); }
+  else { GT.fame += P.FAME.lordLose; addExp(v, Math.round(expNeed(v.lv)*.3), EV[v.sid]); party.forEach(x=>{ hurt += injure(x, P.LORD_PARTY_INJ, EV[x.sid], `${nm(v)} 토벌 실패`); }); }
+  party.forEach(x=> EV[x.sid].acts.push({a:"hunt", t:`${nm(v)} 토벌 ${win?"성공":"실패"}`})); EV[v.sid].acts.push({a:"hunt", t:`토벌대에 ${win?"졌다":"이겼다"}`});
+  const one = pk(party);
+  (S.gtEvents = S.gtEvents||[]).push(`<b>마왕 토벌</b> — ${names}, ${party.length}명이 ${nm(v)}${eulr(nm(v))} 치러 갔다. ${win? `이겼다. 학원 평판 +${P.FAME.lordWin}.` : "졌다."}${hurt}${win? quote(one, v) : quote(v, one)}`);
+}
+function solo(g, a, ev, mul, relMul){
+  const G = gtOf(g), need = expNeed(g.lv); let t = "";
+  if(a !== "rest") G.rest = 0;
+  if(a === "train"){ const x = Math.round(need*rr(...P.TRAIN)*mul); addExp(g, x, ev); t = `경험치 +${fmt(x)}`; }
+  if(a === "adv"){ const x = Math.round(need*rr(...P.ADV)*mul); addExp(g, x, ev); t = `경험치 +${fmt(x)}`;
+    if(R() < (P.ADV_RELIC + Math.floor(tw().best/10)*.01)*mul*relMul){ gainRelic(g, ev); t += ", 유물 발견"; }
+    if(R() < P.INJ_ADV){ t += ", 다침"; injure(g, 1, ev, "모험 중에 다침"); } }
+  if(a === "work"){ const gd = Math.round(Math.max(P.WORK_MIN, (g.gold||300)*P.WORK_PCT)*rr(.8,1.2)*(1 + (g.lv - G.gLv)*.02)*mul), dn = Math.round(gd*P.DONATE);
+    ev.gold += gd; ev.don += dn; G.earned += gd; G.donated += dn; addExp(g, Math.round(need*P.WORK_EXP*mul), ev); t = `${fmt(gd)} G, 그중 ${fmt(dn)} G 후원`; }
+  if(a === "visit"){ const L = (S.students||[]); if(L.length){ const same = L.filter(s=> s.job === g.job), st = (same.length && R() < .5)? pk(same) : pk(L);
+      const x = Math.round(expNeed(st.level)*P.VISIT*(g.careerId === "tutor"? 2 : 1)*mul); st.exp = (st.exp|0) + x;
+      while(st.exp >= expNeed(st.level)){ st.exp -= expNeed(st.level); levelUp(st, true); }
+      ev.visit.push(`${dn(st)} +${fmt(x)}`); t = `${dn(st)}에게 경험치 +${fmt(x)}`; } else t = "만날 후배가 없었다"; }
+  if(a === "rest"){ G.rest = 1; t = "다음 행동 효과 1.5배"; }
+  return t;
+}
+GT.seasonEnd = function(){
+  if(!grads().length) return null;
+  const EV = {}, tot = {exp:0, lvUp:0, don:0, gold:0, rel:0, sold:0, visit:0, fights:0, inj:0}, fame0 = GT.fame = 0;
+  S.gtEvents = S.gtEvents || [];
+  GT.fightLeft = P.FIGHT_MAX + (R() < P.FIGHT_EXTRA? 1 : 0);
+  grads().forEach(g=>{ const G = gtOf(g); EV[g.sid] = {acts:[], exp:0, gold:0, don:0, rel:[], visit:[], lv0:g.lv};
+    if(G.climbs) EV[g.sid].acts.push({a:"tower", t:`${G.climbs}번`}); if(G.apLost) EV[g.sid].acts.push({a:"heal", t:`지난번 부상으로 행동 −${G.apLost}`}); });
+  grads().slice().sort(()=> R() - .5).forEach(g=>{ const G = gtOf(g); while(G.ap > 0){ G.ap--; rollAct(g, wch(actW(g)), EV[g.sid], EV); } });
+  grads().forEach(g=>{ const ev = EV[g.sid], G = gtOf(g);
+    ev.lv1 = g.lv; tot.exp += ev.exp; tot.lvUp += ev.lv1 - ev.lv0; tot.don += ev.don; tot.gold += ev.gold; tot.rel += ev.rel.filter(x=> x.ok).length; tot.sold += ev.sold|0; tot.visit += ev.visit.length; tot.inj += ev.inj? 1 : 0;
+    tot.fights += ev.acts.filter(x=> FIGHTS.includes(x.a)).length;
+    G.lvh.push({s:when(), lv:g.lv}); if(G.lvh.length > 24) G.lvh.shift(); if(G.tl.length > 60) G.tl.splice(0, G.tl.length - 60);
+    if(ev.shady >= 300 && R() < .4) S.gtEvents.push(`<b>봉투</b> — 학원 문 앞에 봉투가 놓여 있었다. ${fmt(ev.shady)} G. 겉봉에는 보낸 사람 이름 '${nm(g)}' 하나만 적혀 있다.`);
+  });
+  tot.fights = Math.round(tot.fights/2);
+  if(tot.don >= 1000) S.gtEvents.push(`<b>후원금</b> — 이번 계절 졸업생들이 ${fmt(tot.don)} G를 보내왔다.`);
+  if(tot.don) addGold(tot.don);
+  tot.fame = GT.fame; if(GT.fame && typeof addFame === "function") addFame(GT.fame);
+  const issue = {when:when(), tot, tower:S.gtSeason||null, events:S.gtEvents.slice(), items:grads().map(g=> ({sid:g.sid, ev:EV[g.sid]}))};
+  S.gnews = S.gnews || []; S.gnews.unshift(issue); if(S.gnews.length > 12) S.gnews.length = 12;
+  S.gtEvents = []; S.gtSeason = null; UI.gnIdx = 0; S.gnUnread = 1;
+  logE(`계절 소식지 — 졸업생 ${grads().length}명의 소식이 왔다. 후원금 <b style="color:var(--brass)">${fmt(tot.don)} G</b>`, "good");
+  /* 새 계절 — 행동력 3, 밀린 부상만큼 뺀다 · 다친 졸업생은 편성에서 빠진다 */
+  grads().forEach(g=>{ const G = gtOf(g); G.apLost = Math.min(P.AP, G.inj); G.ap = P.AP - G.apLost; G.hurt = G.inj > 0? 1 : 0; G.inj = 0; G.climbs = 0; });
+  const T = tw(); T.teams.forEach(t=> Object.keys(t.slots).forEach(k=>{ const g = byId(t.slots[k]); if(!g || !towerOk(g)) delete t.slots[k]; }));
+  PWC = {};
+  return issue;
+};
+
+/* ── 계절 소식지 ── */
+const ACT_CLS = {train:"t", adv:"a", work:"w", visit:"v", rest:"r", tower:"tw", duel:"f", raid:"d", loot:"d", hunt:"h", pair:"p", heal:"x"};
+function viewNews(){
+  const L = S.gnews || [];
+  S.gnUnread = 0;
+  if(!L.length) return `<section class="panel"><div class="panel-h"><h2>계절 소식지</h2></div><div class="empty">아직 소식지가 없다. 계절이 끝나면 졸업생들의 소식이 온다.</div></section>`;
+  const i = Math.min(UI.gnIdx|0, L.length-1), N = L[i], T = N.tot;
+  const rows = N.items.map(({sid, ev})=>{ const g = byId(sid); if(!g) return "";
+    const face = faceHas(g.job)? `<img class="gt-face" src="${FACE_IMG[g.job]}" alt="">` : "";
+    return `<button class="gt-nrow" data-gtdet="${sid}">${face}<span class="gt-nn"><b>${esc(nm(g))}</b> <span class="hint">${esc(careerN(g))}</span><br><span class="num hint">Lv.${ev.lv0}${ev.lv1 > ev.lv0? ` → <b style="color:var(--ok)">${ev.lv1}</b>` : ""}</span></span>
+      <span class="gt-acts">${ev.acts.map(x=> `<span class="gt-act ${ACT_CLS[x.a]||""}">${ACT_N[x.a]}${x.t? ` · ${esc(x.t)}` : ""}</span>`).join("")}
+        ${ev.rel.map(x=> `<span class="gt-act rl"><b style="color:${GRADE_COLOR[x.r.grade]}">${x.r.grade} ${esc(x.r.name)}</b> ${esc(x.how)}</span>`).join("")}</span>
+      <span class="gt-gain num">${ev.exp? `경험치 +${fmt(ev.exp)}` : ""}${ev.don? `<br><span style="color:var(--brass)">후원 ${fmt(ev.don)} G</span>` : ""}</span></button>`; }).join("");
+  return `<section class="panel gt-paper">
+    <div class="panel-h"><h2>계절 소식지</h2><span class="hint">${esc(N.when)} 호</span>
+      <span class="btnpair"><button class="btn sm" data-gtnews="1" ${i >= L.length-1? "disabled" : ""}>◀ 지난 호</button><button class="btn sm" data-gtnews="-1" ${i <= 0? "disabled" : ""}>다음 호 ▶</button></span></div>
+    ${N.events.map(e=> `<div class="gt-head">${e}</div>`).join("")}
+    <div class="gt-sum">
+      <div><small>레벨 업</small><b class="num">+${T.lvUp}</b></div><div><small>학원 후원금</small><b class="num" style="color:var(--brass)">${fmt(T.don)} G</b></div>
+      <div><small>새 유물</small><b class="num">${T.rel}</b></div><div><small>판 유물</small><b class="num">${T.sold}</b></div>
+      <div><small>후배 방문</small><b class="num">${T.visit}</b></div><div><small>싸움 · 부상</small><b class="num">${T.fights} · ${T.inj}</b></div>
+      ${N.tower? `<div><small>탑</small><b class="num">${N.tower.to}층 · SP ${N.tower.sp}</b></div>` : ""}
+    </div>
+    <div class="gt-rows">${rows}</div>
+  </section>`;
+}
+
+/* ── 졸업생 상세 (창) ── */
+GT.detail = function(sid){
+  const g = byId(sid); if(!g) return; const G = gtOf(g), u = unitOf(g);
+  const w = actW(g), wt = Object.values(w).reduce((a,b)=> a+b, 0) || 1;
+  const L = G.lvh.slice(-16), mx = Math.max(g.lv, ...L.map(x=> x.lv)), mn = Math.min(G.gLv, ...L.map(x=> x.lv)) - 3;
+  const rcell = (r,i)=> r? `<div class="gt-rc"><b style="color:${GRADE_COLOR[r.grade]}">${r.grade} ${esc(r.name)}</b><div class="hint">${r.aff.map(a=> `${a.n} +${a.v<1&&a.v>0? Math.round(a.v*1000)/10+"%" : fmt(a.v)}`).join("<br>")}</div></div>` : `<div class="gt-rc empty">빈 칸${i!=null? ` ${i+1}` : ""}</div>`;
+  const rel = (k, label)=>{ const o = G[k] && byId(G[k]); if(!o) return ""; const rec = G.rec[o.sid] || {w:0,l:0};
+    return `<div class="condrow"><span class="cn">${label}</span><span class="ce">${esc(nm(o))}</span><span class="cv">${k==="rival"? `${rec.w}승 ${rec.l}패` : "같은 팀이면 능력치 +6%"}</span></div>`; };
+  const face = faceHas(g.job)? `<img class="gt-port" src="${FACE_IMG[g.job]}" alt="">` : "";
+  showModal(`<div class="gt-det">
+    <div>
+      <div class="btnrow" style="align-items:flex-start">${face}<div><b style="font-size:16px">${esc(nm(g))}</b><br>${roleTag(g.job)} <span class="hint">${esc(g.career)}</span><br>
+        <span class="hint">${yrName(g.year)} 졸업 · 멘탈리티 ${mentAvg(g)} · 신뢰 ${g.trust|0} ${TRUST_N(g.trust|0)}</span></div></div>
+      <div class="condbox" style="margin-top:8px">
+        <div class="condrow"><span class="cn">레벨</span><span class="cv num">Lv.${g.lv}</span><span class="ce hint">졸업 Lv.${G.gLv}</span></div>
+        <div class="condrow"><span class="cn">전투력</span><span class="cv num">${fmt(pw(g))}</span></div>
+        <div class="condrow"><span class="cn">행동력</span><span class="cv">${"●".repeat(G.ap)}${"○".repeat(Math.max(0,P.AP-G.ap))}</span>${G.hurt? `<span class="ce" style="color:var(--bad)">부상</span>` : ""}</div>
+        <div class="condrow"><span class="cn">학원 후원</span><span class="cv num" style="color:var(--brass)">${fmt(G.donated)} G</span></div>
+        ${rel("rival","라이벌")}${rel("soul","소울메이트")}
+      </div>
+      ${isDark(g)? `<p class="opthint">${esc(careerN(g))}, <b>${P.DARK_TIER[darkTier(g)].n}</b>. ${P.DARK_TIER[darkTier(g)].d}${g.careerId==="lord"? " 탑에는 오지 않는다." : ""}</p>` : ""}
+      <div class="eyebrow" style="margin:12px 0 6px">유물 고르는 기준</div>
+      <div class="teamtabs">${Object.entries(P.STANCE).map(([k,s])=> `<button class="ttab ${G.stance===k?"on":""}" data-gtstance="${k}">${s.n}</button>`).join("")}</div>
+      <div class="eyebrow" style="margin:12px 0 6px">자주 하는 일</div>
+      <div class="condbox">${Object.entries(w).sort((a,b)=> b[1]-a[1]).map(([k,v])=> `<div class="condrow"><span class="cn">${ACT_N[k]}</span><span class="gt-bar"><i style="width:${Math.round(v/wt*100)}%"></i></span><span class="cv num">${Math.round(v/wt*100)}%</span></div>`).join("")}</div>
+    </div>
+    <div>
+      <div class="eyebrow" style="margin:0 0 6px">레벨 기록</div>
+      <div class="gt-lvh">${L.length? L.map(x=> `<i style="height:${Math.max(6, (x.lv-mn)/Math.max(1,mx-mn)*100)}%" title="${esc(x.s)} Lv.${x.lv}"><span>${x.lv}</span></i>`).join("") : `<span class="hint">아직 기록이 없다</span>`}</div>
+      <div class="eyebrow" style="margin:12px 0 6px">졸업할 때 낀 유물</div>
+      <div class="gt-rs">${(g.relics||[]).length? g.relics.map(r=> rcell(r)).join("") : `<span class="hint">없음</span>`}</div>
+      <div class="eyebrow" style="margin:12px 0 6px">졸업 뒤에 얻은 유물</div>
+      <div class="gt-rs">${G.xr.map((r,i)=> rcell(r,i)).join("")}</div>
+      <div class="eyebrow" style="margin:12px 0 6px">연표</div>
+      <div class="gt-tl">${G.tl.slice().reverse().map(x=> `<div><span class="hint">${esc(x.w)}</span> ${esc(x.t)}</div>`).join("")}</div>
+    </div></div>
+    <div class="btnrow" style="margin-top:10px"><span style="flex:1"></span><button class="btn" data-close>닫기</button></div>`, ()=>{
+      document.querySelectorAll("#modalRoot [data-gtstance]").forEach(b=> b.onclick = ()=>{ G.stance = b.dataset.gtstance; save(); GT.detail(sid); });
+    }, true);
+};
+
+/* 졸업생 명부 책(gbook_block)이 쓰는 것 */
+Object.assign(GT, {tw, unitOf, towerOk, canTower, pw, actW, ACT_N, darkTier, tMembers, teamPow});
+const bookOn = ()=> !!(window.RBK && RBK.on() && GT.openBookTeam);
+
+/* ── 메뉴 · 화면 바꿔 끼우기 ── */
+const vL = VIEWS.find(v=> v.id === "league"); if(vL) vL.n = "시련의 탑";
+if(typeof MENU_SHORT !== "undefined") Object.assign(MENU_SHORT, {league:"탑", gnews:"소식지", rank:"마왕", lgentry:"마왕 편성"});
+/* 탑 · 계절 소식지(새 화면 gnews) · 마왕 대항전(rank — 마왕 + 그 순위) · 마왕 편성(lgentry — 리그 등록 화면을 마왕 대항전 편성만) · SP 상점 */
+VIEW_GROUPS.league = [{id:"league", n:"탑"}, {id:"gnews", n:"계절 소식지"}, {id:"rank", n:"마왕 대항전"}, {id:"lgentry", n:"마왕 편성"}, {id:"spshop", n:"SP 상점"}];
+VIEW_GROUPS.league.forEach(t=> VIEW_GROUP_OF[t.id] = "league");
+const _sto = subTabsOpen;
+subTabsOpen = function(g){ return g === "league" ? VIEW_GROUPS.league.slice() : _sto.apply(this, arguments); };
+viewLeague = function(){ return viewTower(); };
+GT.viewNews = viewNews;
+const _lge = viewLgEntry;
+viewLgEntry = function(){ UI.lgEntryTab = "demon"; return `<div class="gt-dment">${_lge.apply(this, arguments)}</div>`; };   /* 3인 · 5인 탭 · LP 칸 · 등록 단추는 CSS 로 감춘다 */
+const _rank = viewRank;
+viewRank = function(){ UI.rankTab = "demon"; return viewDemon() + `<div class="gt-dmrank">${_rank.apply(this, arguments)}</div>`; };   /* 마왕 대항전 + 그 순위 (3인 · 5인 탭은 CSS 로 감춘다) */
+const _sp = viewSpShop;
+viewSpShop = function(){ return _sp.apply(this, arguments).replace("졸업생 리그에서 모은 SP로 구매 가능", "탑에서 모은 SP로 산다"); };
+if(typeof SUB_BADGE !== "undefined") SUB_BADGE.gnews = ()=> (S && S.gnUnread)? 1 : 0;
+const _bind = bindView;
+bindView = function(){
+  _bind.apply(this, arguments);
+  const v = document.getElementById("view"); if(!v) return;
+  const T = tw();
+  v.querySelectorAll("[data-gtteam]").forEach(b=> b.onclick = e=>{ if(e.target.closest("[data-gtout],[data-gtslot],[data-gtform]")) return; T.pick = +b.dataset.gtteam; T.pickSlot = null; render(); });
+  v.querySelectorAll("[data-gtout]").forEach(b=> b.onclick = e=>{ e.stopPropagation(); const [t,k] = b.dataset.gtout.split(":"); delete T.teams[+t].slots[k]; T.pick = +t; T.pickSlot = k; render(); });
+  v.querySelectorAll("[data-gtslot]").forEach(b=> b.onclick = e=>{ e.stopPropagation(); const [t,k] = b.dataset.gtslot.split(":"); T.pick = +t; T.pickSlot = (T.pickSlot === k && T.pick === +t)? null : k; render(); });
+  v.querySelectorAll("[data-gtform]").forEach(b=> b.onclick = e=>{ e.stopPropagation(); const [t,k] = b.dataset.gtform.split(":"), TM = T.teams[+t], M = tMembers(TM); TM.form = k; arrange(TM, M); T.pick = +t; T.pickSlot = null; render(); });
+  v.querySelectorAll("[data-gtpick]").forEach(b=> b.onclick = ()=>{ const sid = b.dataset.gtpick, t = tFind(sid);
+    if(t >= 0){ const TM = T.teams[t]; Object.keys(TM.slots).forEach(k=>{ if(TM.slots[k] === sid) delete TM.slots[k]; }); render(); return; }
+    let TM = T.teams[T.pick], k = (T.pickSlot && !TM.slots[T.pickSlot] && tSlots(TM).includes(T.pickSlot))? T.pickSlot : null;
+    if(!k){ const g = byId(sid), F = formOf(TM.form), free = F.front.concat(F.back).filter(x=> !TM.slots[x]);
+      k = free.find(x=> slotRow(x) === (isTank(g)? "front" : "back")) || free[0]; }
+    if(!k){ const nx = T.teams.findIndex(x=> tSlots(x).some(y=> !x.slots[y])); if(nx < 0) return; T.pick = nx; TM = T.teams[nx]; const fr = tSlots(TM).filter(y=> !TM.slots[y]); k = fr[0]; }
+    TM.slots[k] = sid; T.pickSlot = null; render(); });
+  v.querySelectorAll("[data-gtauto]").forEach(b=> b.onclick = ()=>{ GT.auto(); render(); });
+  v.querySelectorAll("[data-gtclear]").forEach(b=> b.onclick = ()=>{ T.teams.forEach(t=> t.slots = {}); T.pick = 0; T.pickSlot = null; render(); });
+  v.querySelectorAll("[data-gtgo]").forEach(b=> b.onclick = ()=> GT.climb());
+  v.querySelectorAll("[data-gtnews]").forEach(b=> b.onclick = ()=>{ UI.gnIdx = Math.max(0, (UI.gnIdx|0) + +b.dataset.gtnews); render(); });
+  v.querySelectorAll("[data-gtdet]").forEach(b=> b.onclick = ()=>{ if(!(bookOn() && GT.openBookDetail(b.dataset.gtdet))) GT.detail(b.dataset.gtdet); });
+  v.querySelectorAll("[data-gtbook]").forEach(b=> b.onclick = ()=> GT.openBookTeam());
+  const fl = v.querySelector(".gt-flist"), cur = fl && fl.querySelector(".gt-fl.cur");
+  if(cur) fl.scrollTop = cur.offsetTop - fl.clientHeight/2;
+};
+/* 계절이 끝날 때 (유지비 정산 바로 뒤) */
+if(typeof payUpkeep === "function"){
+  const _pu = payUpkeep;
+  payUpkeep = function(){ const r = _pu.apply(this, arguments); try{ if(GT.seasonEnd()) toast("계절 소식지가 왔다 — 시련의 탑 › 계절 소식지"); }catch(e){ console.warn("gtower season", e); } return r; };
+}
+})();
+/* GTOWER_END */
+/* GBOOK_START — 졸업생 명부 책 (1210 · apply_gtower.py 가 넣는다) — 학생 명부 책(ROSTERBK · RBK)을 그대로 쓴다.
+   책이 열려 있는 동안만 S.students ← 졸업생 유닛(id "g"+sid) · S.teams ← 탑 1–4팀 · TEAM_NAMES/TEAM_MAX ← 1–4 로 바꿔 끼우고, 닫히거나 저장할 때 되돌린다.
+   책 안의 글 몇 곳(명부 → 졸업생 명부 · 팀 편성 → 탑 편성 · 졸업생 상세 · 유물 · 기록 카드)은 그린 뒤에 바꾼다 */
+(function(){
+"use strict";
+if(!window.GT || !window.RBK) return;
+const GT = window.GT, BK = GT.book = {on:false};
+const esc2 = s=> String(s == null ? "" : s).replace(/[&<>"']/g, c=> ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const byId = sid=> (S.graduates||[]).find(g=> g.sid === sid);
+const sidOf = id=> String(id||"").replace(/^g/, "");
+let ORIG = null, SEL = null;
+
+function swapIn(){
+  S.students = BK.units; S.teams = BK.teams; S.teamCap = 4;
+  TEAM_NAMES.splice(0, TEAM_NAMES.length, "1", "2", "3", "4"); TEAM_MAX = 4;
+}
+function swapOut(){
+  S.students = ORIG.students; S.teams = ORIG.teams; S.teamCap = ORIG.teamCap;
+  TEAM_NAMES.splice(0, TEAM_NAMES.length, ...ORIG.names); TEAM_MAX = ORIG.max;
+}
+/* 책의 팀 → 탑 팀 (탑에 오지 않는 졸업생 · 다친 졸업생은 뺀다) */
+function sync(){
+  const T = S.gtower; if(!T || !BK.teams) return 0; let drop = 0;
+  BK.teams.forEach((t, i)=>{ if(!T.teams[i]) return; T.teams[i].form = t.form;
+    const sl = {}; Object.entries(t.slots||{}).forEach(([k, v])=>{ if(!v) return; const g = byId(sidOf(v)); if(g && GT.towerOk(g)) sl[k] = g.sid; else drop++; }); T.teams[i].slots = sl; });
+  return drop;
+}
+function enter(mode){
+  if(BK.on) return;
+  ORIG = {students:S.students, teams:S.teams, teamCap:S.teamCap, names:TEAM_NAMES.slice(), max:TEAM_MAX};
+  const T = GT.tw();
+  /* 탑 편성으로 열면 이번 계절 탑에 갈 수 있는 졸업생만 (책의 자동 편성이 못 가는 졸업생을 넣지 않게) · 상세로 열면 모두 */
+  BK.units = (S.graduates||[]).filter(gradCanFight).filter(g=> mode !== "team" || GT.towerOk(g)).map(g=>{ const u = GT.unitOf(g); if(u){ u._sid = g.sid; u.year = 3; u.sp = 0; } return u; }).filter(Boolean);
+  BK.teams = T.teams.map((t, i)=> ({n:String(i+1), label:`${i+1}팀`, form:t.form, slots:Object.fromEntries(Object.entries(t.slots).map(([k, v])=> [k, "g" + v]))}));
+  BK.on = true; swapIn();
+}
+function leave(){
+  if(!BK.on) return;
+  const drop = sync(); swapOut(); BK.on = false; ORIG = null;
+  if(drop) toast(`탑에 오지 않거나 다친 졸업생 ${drop}명은 편성에서 뺐다`);
+  save(); render();
+}
+/* 저장 — 책이 열려 있어도 진짜 학생 · 팀으로 저장한다 */
+const _save = save;
+save = function(){
+  if(!BK.on) return _save.apply(this, arguments);
+  sync(); swapOut();
+  try{ return _save.apply(this, arguments); } finally{ swapIn(); }
+};
+BK.open = function(mode, sid){
+  if(!RBK.on()) return false;
+  enter(mode);
+  SEL = sid || (BK.units[0] && BK.units[0]._sid);
+  RBK.open({mode: mode === "team"? "team" : "detail", sel: "g" + SEL});
+  watch();
+  return true;
+};
+/* 닫힘 지켜보기 */
+let tick = null;
+function watch(){
+  if(tick) return;
+  tick = setInterval(()=>{ if(BK.on && !RBK.isOpen()){ clearInterval(tick); tick = null; leave(); } }, 250);
+  const root = document.getElementById("rbHost") && document.getElementById("rbHost").shadowRoot;
+  if(root && !root.__gbObs){
+    root.__gbObs = new MutationObserver(()=> requestAnimationFrame(patch)); root.__gbObs.observe(root, {childList:true, subtree:true});
+    root.addEventListener("click", e=>{
+      const c = e.target.closest && e.target.closest(".cell[data-sid]"); if(c && BK.on) SEL = sidOf(c.dataset.sid);
+      const st = e.target.closest && e.target.closest("[data-gtst]"); if(st && BK.on){ const g = byId(SEL); if(g){ GT.gtOf(g).stance = st.dataset.gtst; patch(true); } }
+      const tb = e.target.closest && e.target.closest("[data-gtrt]"); if(tb && BK.on){ BK.rt = tb.dataset.gtrt; patch(true); }
+    }, true);
+  }
+  requestAnimationFrame(patch);
+}
+
+/* ── 그린 뒤 바꾸기 ── */
+const GC = {C:"#8a7356", B:"#3c6e9e", A:"#6d4ba8", S:"#b98e23", EX:"#b02e6b"};
+/* 유물 한 줄 — 졸업 유물 + 졸업 뒤 4칸 (최대 8줄)이 책 칸에 들어가게 한 줄로 */
+function relRow(r, tag){
+  if(!r) return `<div style="font-size:11px;line-height:17px;color:var(--ink3);border-left:3px dashed #c4ac84;padding-left:6px;margin:1px 0">${tag||"빈 칸"}</div>`;
+  const c = GC[r.grade]||GC.C, tip = r.aff.map(a=> `${a.n} +${a.v<1&&a.v>0? Math.round(a.v*1000)/10+"%" : a.v}`).join(" · ");
+  return `<div title="${esc2(tip)}" style="font-size:12px;line-height:17px;border-left:3px solid ${c};padding-left:6px;margin:1px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+    <b style="font-weight:400;color:${c}">${esc2(r.grade)} ${esc2(r.name)}</b> <span style="color:var(--ink3);font-size:11px">${esc2(r.aff.map(a=> a.n).join(" · "))}</span></div>`;
+}
+function patch(force){
+  if(!BK.on) return;
+  const host = document.getElementById("rbHost"), root = host && host.shadowRoot; if(!root) return;
+  /* 머리 글 — 명부 → 졸업생 명부 · 팀 편성 → 탑 편성 · 스킬 임의로 강화 숨김 */
+  root.querySelectorAll("h1,h2,h3,.ttl,.title,.hd2,.pg-h,.ph,b,span,button").forEach(el=>{
+    if(el.dataset.gtp) return;
+    const t = el.childElementCount? null : el.textContent.trim();
+    if(t === "명부"){ el.textContent = "졸업생 명부"; el.dataset.gtp = 1; }
+    else if(t === "팀 편성"){ el.textContent = "탑 편성"; el.dataset.gtp = 1; }
+    else if(el.textContent.includes("스킬 임의로 강화") && el.tagName === "BUTTON"){ el.style.display = "none"; el.dataset.gtp = 1; }
+  });
+  root.querySelectorAll("button").forEach(el=>{ if(!el.dataset.gtp && el.childElementCount && el.textContent.includes("팀 편성")){ el.childNodes.forEach(n=>{ if(n.nodeType === 3 && n.textContent.includes("팀 편성")) n.textContent = n.textContent.replace("팀 편성", "탑 편성"); }); el.dataset.gtp = 1; } });
+  /* 명부 — 탑에 오지 않는 졸업생 · 다친 졸업생은 흐리게 */
+  root.querySelectorAll(".cell[data-sid]").forEach(c=>{ const g = byId(sidOf(c.dataset.sid)); if(!g) return; const ok = GT.towerOk(g);
+    c.style.opacity = ok? "" : ".55"; c.title = ok? "" : (GT.canTower(g)? "부상 — 이번 계절 탑에 못 간다" : "탑에 오지 않는다"); });
+  /* 명부 칸 꼬리표 — 학년 대신 레벨 */
+  root.querySelectorAll(".cell[data-sid]").forEach(c=>{ c.querySelectorAll("*").forEach(el=>{ if(!el.childElementCount && el.textContent.trim() === `${3}학년`){ const g = byId(sidOf(c.dataset.sid)); if(g) el.textContent = `Lv.${g.lv}`; } }); });
+  /* 졸업생 상세 */
+  const det = root.getElementById("det"), g = byId(SEL);
+  if(!det || !g || !det.querySelector(".hd")) return;
+  if(!force && det.dataset.gtp === SEL + ":" + (BK.rt||"g")) return;
+  det.dataset.gtp = SEL + ":" + (BK.rt||"g");
+  const G = GT.gtOf(g);
+  const yr = det.querySelector(".tag.yr"); if(yr) yr.textContent = `${yrN(g.year)}년 졸업`;
+  const eb = det.querySelector("#ebtn"); if(eb) eb.style.display = "none";
+  const bub = det.querySelector(".bub"); if(bub) bub.textContent = G.lastQ ? G.lastQ.replace(/\{o\}/g, "…") : `학원 소식은 늘 듣고 있어요.`;
+  const nb = det.querySelector(".note-band"); if(nb) nb.innerHTML = `<b>졸업</b> — ${esc2(yrName(g.year))} · 진로 ${esc2(g.career)} · 졸업할 때 Lv.${G.gLv}`;
+  const rel = det.querySelector("#relCard");
+  if(rel){ rel.innerHTML = `<span class="cap">유물<i>졸업 ${(g.relics||[]).length} · 졸업 뒤 ${G.xr.filter(Boolean).length}/4</i></span>
+      <div style="font-size:11px;color:var(--ink3);margin:2px 0">졸업할 때 낀 유물</div>${(g.relics||[]).map(r=> relRow(r)).join("") || relRow(null, "없음")}
+      <div style="font-size:11px;color:var(--ink3);margin:6px 0 2px">졸업 뒤에 얻은 유물</div>${G.xr.map((r, i)=> relRow(r, `${i+1}번 칸`)).join("")}`; }
+  const rec = det.querySelector("#recCard");
+  if(rec){
+    const tab = BK.rt === "tl"? "tl" : "g", W = GT.actW(g), wt = Object.values(W).reduce((a,b)=> a+b, 0) || 1;
+    const top = Object.entries(W).sort((a,b)=> b[1]-a[1]).slice(0,3).map(([k,v])=> `${GT.ACT_N[k]} ${Math.round(v/wt*100)}%`).join(" · ");
+    const relTxt = k=>{ const o = G[k] && byId(G[k]); if(!o) return "없음"; const r = G.rec[o.sid] || {w:0,l:0}; return `${esc2(o.raw||o.name)}${k==="rival"? ` · ${r.w}승 ${r.l}패` : ""}`; };
+    const dark = GT.darkTier(g);
+    rec.innerHTML = `<div class="tabs" role="tablist"><button class="rt${tab==="g"?" on":""}" data-gtrt="g">졸업 뒤</button><button class="rt${tab==="tl"?" on":""}" data-gtrt="tl">연표</button>
+        <span style="margin-left:auto;font-size:11px;color:var(--ink3);align-self:center">유물 기준</span>${Object.entries(GT.P.STANCE).map(([k,s])=> `<button class="rt${G.stance===k?" on":""}" data-gtst="${k}" title="새 유물을 고르는 기준">${s.n}</button>`).join("")}</div>
+      ${tab==="g"? `<div class="rgrid">
+        <div class="it"><div class="k">전투력</div><div class="v num">${GT.pw(g).toLocaleString()}</div><div class="s">Lv.${g.lv} · 졸업 Lv.${G.gLv}</div></div>
+        <div class="it"><div class="k">행동력</div><div class="v">${"●".repeat(G.ap)}${"○".repeat(Math.max(0,3-G.ap))}</div><div class="s">${G.hurt? "<span class='c-bad'>부상</span>" : "계절 끝에 스스로 쓴다"}</div></div>
+        <div class="it"><div class="k">학원 후원</div><div class="v num">${G.donated.toLocaleString()} G</div><div class="s">${dark? esc2(GT.P.DARK_TIER[dark].n) : "의뢰 · 유물 판 돈"}</div></div>
+        <div class="it"><div class="k">라이벌</div><div class="v">${relTxt("rival")}</div></div>
+        <div class="it"><div class="k">소울메이트</div><div class="v">${relTxt("soul")}</div></div>
+        <div class="it"><div class="k">자주 하는 일</div><div class="v" style="font-size:12px">${top}</div></div>
+      </div>` : `<div style="max-height:96px;overflow:auto;font-size:12px;line-height:1.55">${G.tl.slice().reverse().map(x=> `<div><span style="color:var(--ink3)">${esc2(x.w)}</span> ${esc2(x.t)}</div>`).join("")}</div>`}`;
+  }
+}
+/* 바깥에서 부를 때 */
+GT.openBookDetail = sid=> BK.open("detail", sid);
+GT.openBookTeam = ()=> BK.open("team");
+})();
+/* GBOOK_END */
 rotateInit();   // 1013 — 폰 가로 덮개 · 태블릿 세로 알림 (ROTATE)
 boot();
 </script>
