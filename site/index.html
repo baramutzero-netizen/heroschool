@@ -22041,8 +22041,9 @@ const find = (side, k) => SA2[side].find(a => a.k === k) || null;
 const SESS = Math.random().toString(36).slice(2, 8);   // 이 창(게임을 띄운 한 번)의 표지
 function pick(side, prev){
   const held = new Set(((typeof S !== "undefined" && S && S.students) || []).map(x => x && x.job));
-  let L = SA2[side].map(a => a.k); const mine = L.filter(k => held.has(k)); if(mine.length) L = mine;   // 학원에 있는 직업 먼저
-  if(L.length > 1) L = L.filter(k => k !== prev);
+  let L = SA2[side].map(a => a.k); const mine = L.filter(k => held.has(k)); if(mine.length >= 2) L = mine;   // 학원에 있는 직업 먼저 (둘 이상일 때 — 하나뿐이면 늘 같은 그림이라 그 쪽 전부)
+  let last = prev; try{ last = localStorage.getItem("hs_sa2_" + side) || prev; }catch(e){}   // 1210 — 바로 앞에 보인 그림은 이 브라우저에 적어 둔다 (세이브는 다시 열 때 그대로라 앞 그림을 알 수 없었다 · 둘 중 하나면 늘 같은 쪽이 나왔다)
+  if(L.length > 1) L = L.filter(k => k !== last);
   return L[Math.floor(Math.random() * L.length)];   // 연출 — 게임 난수와 상관없다
 }
 function want(){
@@ -22068,7 +22069,7 @@ function draw(fade){
     const old = fade && shown[side] && shown[side] !== a.k ? find(side, shown[side]) : null;
     el.style.width = w + "px";
     el.innerHTML = layer(a, w, H, "") + (old ? layer(old, w, H, "out") : "");
-    shown[side] = a.k;
+    shown[side] = a.k; try{ localStorage.setItem("hs_sa2_" + side, a.k); }catch(e){}
   });
 }
 function tick(){ const was = {l: shown.l, r: shown.r}; const cur = want(); draw(!!(was.l || was.r) && (cur.l !== was.l || cur.r !== was.r)); }
@@ -25830,8 +25831,8 @@ function leagueRR(n){
 const SEASON_STEP  = 5 * 60 * 1000;        // 라운드 하나가 열리는 간격
 const SEASON_EVERY = 3 * 60 * 60 * 1000;   // 시즌이 새로 열리는 주기
 /* 빌드 표식 — 지금 보고 있는 파일이 언제 만들어진 것인지. wrap.py 가 갈아끼운다. */
-const BUILD = "1210-1501";
-const BUILD_TS = 1796882514495;   // 같은 순간의 밀리초 — 새 빌드인지 비교할 때 쓴다 (wrap_site.py 가 갈아끼운다)
+const BUILD = "1210-1503";
+const BUILD_TS = 1796882612346;   // 같은 순간의 밀리초 — 새 빌드인지 비교할 때 쓴다 (wrap_site.py 가 갈아끼운다)
 const SEASON_MIN   = 4;                    // 시즌이 열리기 위한 최소 팀 수
 /* 전투 규칙 판번호 —
    시즌 문서는 명단만 얼릴 뿐, 전투는 각자의 브라우저가 같은 시드로 다시 돌려서 맞춘다.
