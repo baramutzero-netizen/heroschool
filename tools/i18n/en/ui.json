@@ -2763,5 +2763,9 @@
  "의뢰 · 유물 판 돈": "Jobs · relic sales",
  "Lv.{0} · 졸업 Lv.{1}": "Lv.{0} · Graduated at Lv.{1}",
  "졸업 뒤": "After graduation",
- "유물 기준": "Relic pick"
+ "유물 기준": "Relic pick",
+ "정식판에서 이어서 하려면 세이브 파일을 저장해 두자. 정식판의 설정 › 게임 › 이어하기에서 <b>파일에서 불러오기</b>로 이 학원을 그대로 이어 갈 수 있다.": "To keep playing in the full game, save your save file now. In the full game, go to Settings › Game › Continue Elsewhere and use <b>Import from File</b> to pick up this academy right where you left off.",
+ "세이브 파일 저장": "Save File",
+ "세이브 파일을 내려받았다.": "Save file downloaded.",
+ "세이브 파일을 만들지 못했다.": "Couldn't create the save file."
 }
