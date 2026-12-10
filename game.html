@@ -2548,9 +2548,9 @@ html.ffop-pack.ffop-reveal #modalRoot [data-mon="mon_goddess"] img.monspr{
 .hs-comm{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .hs-comm a{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border:1px solid currentColor;border-radius:4px;color:inherit;text-decoration:none;font:inherit;font-size:12px;line-height:1.6;opacity:.8;cursor:pointer;transition:opacity .2s}
 .hs-comm a:hover,.hs-comm a:focus-visible{opacity:1}
-.hs-comm i{width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
-.hs-comm .hs-ic-discord{--ic:url(assets/social/discord-white.svg)}
-.hs-comm .hs-ic-x{--ic:url(assets/social/x-logo.svg);width:13px;height:13px}
+.hs-comm i{width:14px;height:14px;flex:none;display:inline-flex}
+.hs-comm i svg{width:100%;height:100%;display:block;fill:currentColor}
+.hs-comm .hs-ic-x{width:13px;height:13px}
 .hs-comm-ic a{padding:0;width:30px;height:30px;justify-content:center;border-radius:6px}
 .hs-comm-ic a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .title-menu .hs-comm{margin-top:4px;color:#998675}
@@ -10748,6 +10748,7 @@ function gradUnit(g){
   /* 졸업생 멘탈리티는 소수점을 버린 값으로 되살린다 — 리그에 올리는 값 · 순위표 · 전투력 표시가 모두 같아진다 */
   MENTAL.forEach(m=>{ if(g.ment[m.k] != null) st.ment[m.k] = Math.floor(g.ment[m.k]); });
   st.skMod = JSON.parse(JSON.stringify(g.skMod || {}));
+  if(Array.isArray(g.exSk) && g.exSk.some(Boolean)) st.exSk = JSON.parse(JSON.stringify(g.exSk));   // 1210 — 전수한 엑스트라 스킬 (졸업 기록 rec.exSk · 전투는 exBattle 이 그대로)
   st.relics = (g.relics||[]).map(r=>({id:"r"+RNG().toString(36).slice(2,9),
     grade:r.grade, name:r.name, aff:(r.aff||[]).map(a=>({k:a.k,n:a.n,v:a.v})), ...(r.kind? {kind:r.kind} : {})}));
   return st;
@@ -20942,6 +20943,7 @@ function graduateAll(){
       skillId: bestA.id, mod: {grade:bestA.m.grade|0, up:bestA.m.up|0}, from: dn(st), year: S.year});
     rec.gift = bestA.name;
     if(st.uniq) rec.uniq = st.uniq;   // 발렌타인 편지도 그 학생 말투로 (masterQ)
+    if(Array.isArray(st.exSk) && st.exSk.some(Boolean)) rec.exSk = JSON.parse(JSON.stringify(st.exSk));   // 1210 사용자 — 전수한 엑스트라 스킬도 졸업 기록에 (예전에는 졸업하면 사라졌다 · gradUnit 이 되살린다)
     cer.list.push(rec); cer.fame += fame; cer.gold += gold;
     cer.logs.push({h:`졸업 — <b>${dnH(st)}</b>(${JOBS[st.job].name}) 진로: <b>${c.n}</b>${c.dark? ` <span style="color:var(--bad)">(업보 ${karmaOf(st)})</span>`:""}${tr? ` <span style="color:var(--brass)">신뢰 ${trustBand(tr).step}</span>`:""}. ${reason}`, c: c.dark? (c.id==="lord"?"big":"bad") : (c.fame>=110?"big":(c.fame<20?"bad":"good"))});
     (st.relics||[]).forEach(r=> r && addRelicToPool(r));
@@ -21775,7 +21777,9 @@ window.QOL25 = {after: () => sideArt(false), sideArt, art: SIDE_ART};
 /* SIDEART2_START — 1209 PC 양옆 삽화 v2 (apply_sideart2.py · 목업 mockups/side-art-v2/plan.html · 'PC 사이드 삽화 배치 추천안.docx')
    · 밝은 삽화 9 는 왼쪽 · 어두운 삽화 7 은 오른쪽 · 인물이 가운데(책상)를 보게 몇 장은 좌우반전
    · 맞춤 — 얼굴 가운데: 그림마다 얼굴 가로 자리(fx)를 판 가운데에 · 좁은 판(1366 · 1440 화면)은 그림 폭의 SA2_K 만큼 보이게 줄이고 남는 아래는 같은 그림을 흐리게
-   · 계절마다 그 쪽 목록에서 무작위로 바꾼다 (바로 앞 그림은 빼고) · 세이브 S.sideArt = {key: '해-계절', l, r} — 다시 열어도 같은 계절이면 같은 그림
+   · 계절마다 그 쪽 목록에서 무작위로 바꾼다 (바로 앞 그림은 빼고) · 세이브 S.sideArt = {key: '해-계절', l, r, s}
+   · 1210 사용자 (플레이어 제보 '창을 다시 켜도 계속 드루이드 · 무영객만') — 게임을 다시 띄울 때도 바꾼다(s = 이 창의 표지가 다르면 다시 고른다) ·
+     그 쪽 목록 가운데 학원에 있는 직업을 먼저 (없으면 그 쪽 전부) — 예전에는 같은 계절이면 다시 열어도 같은 그림이었다
    · 바뀌는 순간 화면에 떠 있으면 앞 그림이 새 그림 위에서 1.2초 동안 사라진다 (크로스 페이드)
    · 예전 양옆 삽화(QOL25 · body::before / ::after)는 html.sa2 로 숨긴다 — QOL25.after 를 감싸 그릴 때마다 함께 */
 (function(){
@@ -21785,15 +21789,18 @@ const SA2_W = 1240;                         // 게임 판 폭 — 양옆 판 = (
 const box = {l: null, r: null}, shown = {l: null, r: null};
 let sess = null;                            // 학원이 없을 때(시작 화면) — 이 창에서 한 번 고른 것
 const find = (side, k) => SA2[side].find(a => a.k === k) || null;
+const SESS = Math.random().toString(36).slice(2, 8);   // 이 창(게임을 띄운 한 번)의 표지
 function pick(side, prev){
-  let L = SA2[side].map(a => a.k); if(L.length > 1) L = L.filter(k => k !== prev);
+  const held = new Set(((typeof S !== "undefined" && S && S.students) || []).map(x => x && x.job));
+  let L = SA2[side].map(a => a.k); const mine = L.filter(k => held.has(k)); if(mine.length) L = mine;   // 학원에 있는 직업 먼저
+  if(L.length > 1) L = L.filter(k => k !== prev);
   return L[Math.floor(Math.random() * L.length)];   // 연출 — 게임 난수와 상관없다
 }
 function want(){
   const has = typeof S !== "undefined" && S && S.year && S.phase;
   if(!has){ if(!sess) sess = {l: pick("l"), r: pick("r")}; return sess; }
   const key = S.year + "-" + S.phase, o = S.sideArt;
-  if(!o || o.key !== key || !find("l", o.l) || !find("r", o.r)) S.sideArt = {key, l: pick("l", o && o.l), r: pick("r", o && o.r)};
+  if(!o || o.key !== key || o.s !== SESS || !find("l", o.l) || !find("r", o.r)) S.sideArt = {key, s: SESS, l: pick("l", o && o.l), r: pick("r", o && o.r)};
   return S.sideArt;
 }
 function layer(a, w, H, cls){
@@ -40564,7 +40571,7 @@ function openBattle(res, opt, onDone){ window.LV_SHOW_RES = res;   /* 레버 —
     if(window.__btDrawHook) window.__btDrawHook(i, false);              // 시험용 (tools/gen/sim/btpatch_check.py)
   };
   /* 1026 (FFOP) — 학원제 결승 장면: 다음 장에 대사가 있으면 세우고 끝나면 다시 재생 */
-  const step = ()=>{ if(window.FFOP && i<res.frames.length-1 && FFOP.hold(btId, i+1, pause, play)) return; if(i<res.frames.length-1){ i++; sfxFrame(res.frames[i]); if(i>=res.frames.length-1) bgmEnd(); draw(); } else { pause(); draw(); } };
+  const step = ()=>{ if(window.FFOP && i<res.frames.length-1 && FFOP.hold(btId, i+1, pause, play)) return; if(i<res.frames.length-1){ i++; sfxFrame(res.frames[i]); sfxKo(res.frames[i]); if(i>=res.frames.length-1) bgmEnd(); draw(); } else { pause(); draw(); } };
   /* ══ 스타일리시 연출 (0930) — 가로 화면 + 설정이 스타일리시일 때 ══
      행동 게이지 1000 을 0.1초에 100씩 채운다 → 차례가 온 학생과 스킬 대상을 가운데로 모아 줌인 →
      공격 1장(줌인 동안) · 2 · 3장(스킬명 외침) → 3장에서 피해 · 회복 숫자, 맞은 쪽은 피격 1 · 2장 뒤 멈춤 · 도움받은 쪽은 대기 1장 →
@@ -40968,16 +40975,16 @@ function openBattle(res, opt, onDone){ window.LV_SHOW_RES = res;   /* 레버 —
       if(!camOn()){ timer = null; draw(); play(); return; }                 // 세로로 바뀌면 심플 모드로
       let j = i+1; while(j < res.frames.length && !res.frames[j].call) j++;
       if(window.FFOP){ const g = FFOP.gate(btId, i+1, j); if(g){ if(!await g || camRun !== tok) return; continue; } }   // 1026 (FFOP) — 학원제 결승 장면: 다음 차례 앞 대사
-      if(j >= res.frames.length){ i++; sfxFrame(res.frames[i]); if(i >= res.frames.length-1) bgmEnd(); draw(); if(!await camW(tok, speed)) return; continue; }
+      if(j >= res.frames.length){ i++; sfxFrame(res.frames[i]); sfxKo(res.frames[i]); if(i >= res.frames.length-1) bgmEnd(); draw(); if(!await camW(tok, speed)) return; continue; }
       const a = res.frames[j].actor;
       window.NSF_TURN = {uid: a, ult: (res.frames[j].call && res.frames[j].call.kind === "ult") || res.frames[j].cls === "ult", f: res.frames[j], enc: (()=>{ for(let q = j - 1; q >= 0 && !res.frames[q].call; q--) if(res.frames[q].enc && res.frames[q].actor === a) return true; return false; })()}; { let lc = null; for(let q = j - 1; q >= 0 && !res.frames[q].call; q--) if(res.frames[q].lvc && res.frames[q].actor === a){ lc = res.frames[q].lvc; break; } if(lc && window.LVSLOT && LVSLOT.chain){ if(!await LVSLOT.chain(lc, ms => camW(tok, ms))) return; await camW(tok, 700); } } if(!await nsfOrderHold(nsfOrderFrame(res.frames[j], names, uids), ms => camW(tok, ms))) return;   /* 순서 카드 (목업 사본) */
       let p = j; while(p-1 > i && res.frames[p-1].actor === a && !res.frames[p-1].call && res.frames[p-1].cls !== "sec") p--;
-      if(i+1 < p){ i++; sfxFrame(res.frames[i]); draw(); if(!await camW(tok, speed*.6)) return; continue; }   // 사이에 낀 줄(지속 피해 · 알림)
+      if(i+1 < p){ i++; sfxFrame(res.frames[i]); sfxKo(res.frames[i]); draw(); if(!await camW(tok, speed*.6)) return; continue; }   // 사이에 낀 줄(지속 피해 · 알림)
       /* 필살기는 행동 게이지와 상관없이 바로 터진다 (1001) — 게이지 채우기 · 개방 줄 멈춤 없이 곧장 줌인 */
       const ultNow = res.frames[j].call && res.frames[j].call.kind === "ult";
       const lvChain = (()=>{ for(let q = j - 1; q >= 0 && !res.frames[q].call; q--) if(res.frames[q].lvc && res.frames[q].actor === a) return true; if(res.ffop){ for(let q = j - 1; q >= 0; q--) if(res.frames[q].call) return res.frames[q].actor === a; } return false; })();   /* 레버 — 연속 행동 · 1209 대본 전투(프롤로그)는 바로 앞 차례가 같은 학생이면 연속 행동 */
       if(!ultNow && !lvChain && !await camFill(tok, a, res.frames[i], res.frames[j])) return;
-      while(i < j-1){ i++; draw(); if(!ultNow && !await camW(tok, speed*.6)) return; }
+      while(i < j-1){ i++; sfxKo(res.frames[i]); draw(); if(!ultNow && !await camW(tok, speed*.6)) return; }
       if(j === BLP.first && !await camLine(tok, j, "first")) return;      // 1015 — 선공 대사 (게이지가 찬 뒤 · 기술 선택 앞)
       if(!ultNow && !await camPick(tok, j)) return;                       // 1015 — 체크포인트 ① 기술 선택
       if(window.LV_J != null){ j = window.LV_J; window.LV_J = null; if(i > j - 1) i = Math.max(0, j - 1); }   /* 레버 — 다시 셈한 기록의 외침 줄 자리 */
@@ -59655,10 +59662,14 @@ function wishUrl(place){
 }
 const WISH = "Steam에서 찜하기";
 const wishBtn = (place, cls) => `<a class="${cls || "btn primary"} hs-wish" href="${wishUrl(place)}" target="_blank" rel="noopener">${WISH}</a>`;
-const IC = {discord: "Discord", x: "X"};   /* 아이콘은 CSS 가림막(mask) — 글자 색을 따른다 (어두운 판 · 밝은 시작 화면 둘 다) */
+const IC = {discord: "Discord", x: "X"};
+/* 아이콘은 글 안에 그린 SVG — 글자 색(currentColor)을 따른다 (어두운 판 · 밝은 시작 화면 둘 다).
+   1210 사용자 '디코 · X 아이콘이 안 보인다' — 예전 CSS 가림막(mask: url(assets/social/…))은 파일로 연 판 · PC 판(app:)에서 브라우저가 막아(CORS) 빈칸이었다 */
+const SVG = {discord: `<svg viewBox="0 0 126.644 96" aria-hidden="true"><path d="M81.15,0c-1.2376,2.1973-2.3489,4.4704-3.3591,6.794-9.5975-1.4396-19.3718-1.4396-28.9945,0-.985-2.3236-2.1216-4.5967-3.3591-6.794-9.0166,1.5407-17.8059,4.2431-26.1405,8.0568C2.779,32.5304-1.6914,56.3725.5312,79.8863c9.6732,7.1476,20.5083,12.603,32.0505,16.0884,2.6014-3.4854,4.8998-7.1981,6.8698-11.0623-3.738-1.3891-7.3497-3.1318-10.8098-5.1523.9092-.6567,1.7932-1.3386,2.6519-1.9953,20.281,9.547,43.7696,9.547,64.0758,0,.8587.7072,1.7427,1.3891,2.6519,1.9953-3.4601,2.0457-7.0718,3.7632-10.835,5.1776,1.97,3.8642,4.2683,7.5769,6.8698,11.0623,11.5419-3.4854,22.3769-8.9156,32.0509-16.0631,2.626-27.2771-4.496-50.9172-18.817-71.8548C98.9811,4.2684,90.1918,1.5659,81.1752.0505l-.0252-.0505ZM42.2802,65.4144c-6.2383,0-11.4159-5.6575-11.4159-12.6535s4.9755-12.6788,11.3907-12.6788,11.5169,5.708,11.4159,12.6788c-.101,6.9708-5.026,12.6535-11.3907,12.6535ZM84.3576,65.4144c-6.2637,0-11.3907-5.6575-11.3907-12.6535s4.9755-12.6788,11.3907-12.6788,11.4917,5.708,11.3906,12.6788c-.101,6.9708-5.026,12.6535-11.3906,12.6535Z"/></svg>`,
+  x: `<svg viewBox="0 0 1200 1227" aria-hidden="true"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"/></svg>`};
 function row(icOnly){
   return `<div class="hs-comm${icOnly ? " hs-comm-ic" : ""}">` + ["discord", "x"].filter(k => L[k]).map(k =>
-    `<a href="${L[k]}" target="_blank" rel="noopener" title="${IC[k]}" aria-label="${IC[k]}"><i class="hs-ic-${k}" aria-hidden="true"></i><span>${IC[k]}</span></a>`).join("") + `</div>`;
+    `<a href="${L[k]}" target="_blank" rel="noopener" title="${IC[k]}" aria-label="${IC[k]}"><i class="hs-ic-${k}" aria-hidden="true">${SVG[k]}</i><span>${IC[k]}</span></a>`).join("") + `</div>`;
 }
 const NOTE = "소식 · 패치 노트 · 버그 제보는 디스코드와 X 에서 전한다.";
 /* 시작 화면 — 저장 기록 줄 밑에 아이콘 둘 */
@@ -66401,6 +66412,8 @@ function masterSfxAt(e){
 }
 document.addEventListener("pointerdown", e => { const m = masterSfxAt(e); if(m && AWEB !== false && sfxGain() > 0) sfxLoad(SFX[m[1]].f); }, true);
 document.addEventListener("click", e => { const m = masterSfxAt(e); if(m) sfxPlay(m[1], m[2]); }, true);
+/* 쓰러짐 소리 — 줌인 차례 밖에서 쓰러진 줄 (지속 피해 · 차례 사이 줄 · 심플 연출). 줌인 차례(camTurn)는 제 자리에서 울린다 (1210 사용자 '가끔 의식을 잃을 때 소리가 안 난다') */
+function sfxKo(f){ if(f && (f.cls === "die" || (f.pop || []).some(x=> x.k === "die"))) sfxPlay("test_faint"); }
 /* 한 프레임에 실린 소리 */
 function sfxFrame(f, rate=1, active=()=>true){
   if(!f || !f.fx || !f.fx.s)return;
@@ -72420,6 +72433,29 @@ GT.openBookTeam = ()=> BK.open("team");
 rotateInit();   // 1013 — 폰 가로 덮개 · 태블릿 세로 알림 (ROTATE)
 boot();
 </script>
+<!-- DKV2_START — 마왕 다크네스 v2 (1210 · tools/gen/patch/apply_dkv2.py 가 넣는다 · 손으로 고치지 않는다) -->
+<style>/* 마왕 v2 — 전투판 보스 칸만: 보라 빛 번짐이 숨 쉬듯 · ✦ 반짝이가 떠오른다 (hr-buff · hr-spark 와 같은 결) */
+.btm-demon .bf-unit[data-slot="boss"] .spr-anchor{filter:drop-shadow(0 0 1.5px #f1d6ff) drop-shadow(0 0 2px #b06cff) drop-shadow(0 0 8px #7a2fd6);animation:dkAura 1.8s ease-in-out infinite}
+@keyframes dkAura{0%,100%{filter:drop-shadow(0 0 1.5px #f1d6ff) drop-shadow(0 0 2px #b06cff) drop-shadow(0 0 6px #7a2fd6)}50%{filter:drop-shadow(0 0 2px #fff0ff) drop-shadow(0 0 3px #c58bff) drop-shadow(0 0 14px #9a4dff)}}
+.dk-spark{position:absolute;left:50%;top:10%;width:0;height:0;pointer-events:none;z-index:3}
+.dk-spark i{position:absolute;font-style:normal;line-height:1;color:#f3dcff;text-shadow:0 0 2px #3a0f66,0 0 7px #b06cff;opacity:0;animation:dkSpark 2.4s ease-out infinite}
+.dk-spark i:nth-child(1){left:-48px;top:70px;font-size:16px;animation-delay:0s}
+.dk-spark i:nth-child(2){left:34px;top:40px;font-size:12px;animation-delay:.4s}
+.dk-spark i:nth-child(3){left:-20px;top:12px;font-size:14px;animation-delay:.8s}
+.dk-spark i:nth-child(4){left:52px;top:96px;font-size:11px;animation-delay:1.2s}
+.dk-spark i:nth-child(5){left:-60px;top:120px;font-size:12px;animation-delay:1.6s}
+.dk-spark i:nth-child(6){left:8px;top:-8px;font-size:10px;animation-delay:2s}
+@keyframes dkSpark{0%{opacity:0;transform:translateY(10px) scale(.5)}25%{opacity:1}60%{opacity:.9;transform:translateY(-14px) scale(1.1)}100%{opacity:0;transform:translateY(-34px) scale(.8)}}
+@media (prefers-reduced-motion:reduce){.btm-demon .bf-unit[data-slot="boss"] .spr-anchor,.dk-spark i{animation-duration:1ms;animation-iteration-count:1}}
+</style>
+<script>(function(){
+  /* 전투판 보스 칸에 반짝이 — 전투판이 그려질 때마다 (#modalRoot 만 지켜본다) */
+  const SP = '<span class="dk-spark" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i></span>';
+  const put = ()=>{ document.querySelectorAll('.btm-demon .bf-unit[data-slot="boss"]').forEach(u=>{ if(!u.querySelector(".dk-spark")) u.insertAdjacentHTML("beforeend", SP); }); };
+  const go = ()=>{ const r = document.getElementById("modalRoot"); if(!r) return setTimeout(go, 500); new MutationObserver(()=>{ if(r.querySelector(".btm-demon")) put(); }).observe(r, {childList:true, subtree:true}); };
+  go();
+})();</script>
+<!-- DKV2_END -->
 <!-- LEVER_START — 레버 슬롯 · 순서 카드 · 프롤로그 레버 튜토리얼 (tools/gen/patch/apply_lever.py 가 만든다 · 손으로 고치지 않는다 — 원본 mockups/battle-lever/src) -->
 <style>/* ══ 레버 차례 — 학생에게 다가가 공격 준비 ══ */
 .lv-vig{position:absolute;inset:0;z-index:98;pointer-events:none;opacity:0;transition:opacity .4s ease;
@@ -72987,6 +73023,8 @@ canvas.lv-aura{position:absolute;pointer-events:none;image-rendering:pixelated;z
 .lv-hud .lv-lever .hint {left:54px}
 /* 1208 — 열린 서랍: 닫기 손잡이를 좁힌 판 오른쪽 끝에 바로 붙인다 (닫힌 때의 90px 막대 폭을 쓰지 않음) */
 .lv-mt.open .lv-mt-arrow {width:26px;padding:0;margin-left:-2px}
+/* 1210 사용자 — 열린 서랍의 닫기 손잡이: 짙은 판 · 금색 화살표 그림만 (게임 공통 도트 단추의 테두리 · 안쪽 빛이 둘레에 덧씌워져 판 둘레가 투명하지 않아 보였다) */
+#modalRoot .lv-mt.open .lv-mt-arrow.lv-mt-arrow {border-color:transparent!important;box-shadow:none!important;outline:none!important}   /* #modalRoot — html[data-ui-finish="pixel"] :is(button …) 보다 세게 */
 /* 1208 — 넛지 게이지: 다음 네모가 스킬 ✕ 하나마다 1/3씩 아래에서 차오른다 (24px = 8px × 3) */
 .lv-hud .lv-pity .lv-nu:is(.p1,.p2)::after {content:"";position:absolute;inset:0;background:url(assets/battle-fields/quarter/lever/nudge-on.webp?v=9d6d4841) center / 100% 100% no-repeat border-box}
 .lv-hud .lv-pity .lv-nu.p1::after {clip-path:inset(66.667% 0 0 0)}
@@ -74411,6 +74449,7 @@ window.NSF_LINE={"s":"assets/window/s.png?v=c40c3e11","n":16,"w":196,"h":11,"dur
 window.NSF_LIVE={"panel":"assets/window/panel.png?v=b3c374e6","pw":48,"ph":32,"wave":"assets/window/wave.png?v=dbc05d0b","wn":8,"ww":24,"wh":14,"wdur":0.8};
 
 const LV_FACE = Object.assign({"jobs": {"paladin": {"scale": 0.98, "x": 0.5, "y": 4.5}, "sword": {"scale": 1, "x": -3.5, "y": 0.5}, "monk": {"scale": 1.06, "x": -4, "y": 0.5}, "archer": {"scale": 1.04, "x": -2, "y": 5.5}, "rogue": {"scale": 1.07, "x": -1.5, "y": -2}, "priest": {"scale": 1.02, "x": 0, "y": 4}, "timemage": {"scale": 1.2, "x": -0.5, "y": 2.5}, "wizard": {"scale": 1.09, "x": 0.5, "y": 0.5}, "druid": {"scale": 1.01, "x": 2, "y": 4.5}, "forcemage": {"scale": 1.32, "x": -3, "y": 5.5}, "enchanter": {"scale": 1.03, "x": -3.5, "y": 5}, "darkpriest": {"scale": 1.04, "x": 0, "y": 7.5}, "bard": {"scale": 0.94, "x": -3, "y": 2.5}, "spellsword": {"scale": 1.14, "x": -3.5, "y": 1.5}, "gunner": {"scale": 1.06, "x": 2, "y": 4.5}, "ninja": {"scale": 1.1, "x": -6, "y": -4.5}}, "def": {"scale": 1.04, "x": 0.0, "y": 2.0}, "eye": {"paladin": "assets/eye_cut/paladin.png?v=40583de4", "sword": "assets/eye_cut/sword.png?v=baaf8c81", "monk": "assets/eye_cut/monk.png?v=324dea6b", "druid": "assets/eye_cut/druid.png?v=a24e4fde", "archer": "assets/eye_cut/archer.png?v=4aa39a05", "rogue": "assets/eye_cut/rogue.png?v=155f68a5", "wizard": "assets/eye_cut/wizard.png?v=ba8a82d4", "forcemage": "assets/eye_cut/forcemage.png?v=b58b786c", "spellsword": "assets/eye_cut/spellsword.png?v=5a15b62f", "gunner": "assets/eye_cut/gunner.png?v=238bbf60", "ninja": "assets/eye_cut/ninja.png?v=2c66d8f6", "priest": "assets/eye_cut/priest.png?v=1958f314", "darkpriest": "assets/eye_cut/darkpriest.png?v=eabfbb99", "timemage": "assets/eye_cut/timemage.png?v=75c66fef", "enchanter": "assets/eye_cut/enchanter.png?v=47121333", "bard": "assets/eye_cut/bard.png?v=53ccbeb7"}}, {img: FACE_IMG});
+LV_FACE.img = Object.assign({}, LV_FACE.img, {demonking: "assets/demonking/face.png?v=cb1050a5"}); LV_FACE.jobs.demonking = LV_FACE.jobs.darkpriest || LV_FACE.def;   /* 1210 — 마왕 다크네스 v2 순서 카드 초상 */
 if(window.LV_MASTER_ART){ LV_FACE.img = Object.assign({}, LV_FACE.img, {master: LV_MASTER_ART.face}); LV_FACE.eye = Object.assign({}, LV_FACE.eye, {master: LV_MASTER_ART.eye}); }   /* 1209 사용자 — 순서 카드 · 눈매 컷인의 마스터 얼굴 (게임 — 모든 전투) */
 var lvOrderSfx = k => { try{ if(typeof SFX === 'undefined' || typeof sfxPlay !== 'function') return; const at = n => n + '.ogg'; if(!SFX.nsfSlam){ Object.assign(SFX, {nsfSlam: {f: 'fs_glint.ogg', v: .9}, nsfEncore: {f: at('order_encore'), v: .9}, nsfShift: {f: at('order_shift'), v: .8}, nsfTurn: {f: at('order_turn'), v: .8}}); try{ ['nsfSlam', 'nsfEncore', 'nsfShift', 'nsfTurn'].forEach(q => sfxLoad(SFX[q].f)); }catch(e){} } sfxPlay({turn: 'nsfTurn', slam: 'nsfSlam', encore: 'nsfEncore', shift: 'nsfShift'}[k] || 'nsfTurn'); }catch(e){} };   /* 1208 — 순서 카드 소리 (리뉴얼판 nsfSfx 와 같은 파일) */
 setTimeout(() => { try{ lvOrderSfx.__pre || (SFX && !SFX.nsfSlam && (lvOrderSfx.__pre = 1)); }catch(e){} }, 0);
@@ -74534,28 +74573,3 @@ function nsfOrderFrame(f, names, uids){ const st = document.querySelector('#moda
 function nsfOrderHold(r, wait){ return lvOrderHold(document.querySelector('#modalRoot .bf-stage'), r, wait); }
 </script>
 <!-- LEVER_END -->
-<!-- DKV2_START — 마왕 다크네스 v2 (1210 · tools/gen/patch/apply_dkv2.py 가 넣는다 · 손으로 고치지 않는다) -->
-<style>/* 마왕 v2 — 전투판 보스 칸만: 보라 빛 번짐이 숨 쉬듯 · ✦ 반짝이가 떠오른다 (hr-buff · hr-spark 와 같은 결) */
-.btm-demon .bf-unit[data-slot="boss"] .spr-anchor{filter:drop-shadow(0 0 1.5px #f1d6ff) drop-shadow(0 0 2px #b06cff) drop-shadow(0 0 8px #7a2fd6);animation:dkAura 1.8s ease-in-out infinite}
-@keyframes dkAura{0%,100%{filter:drop-shadow(0 0 1.5px #f1d6ff) drop-shadow(0 0 2px #b06cff) drop-shadow(0 0 6px #7a2fd6)}50%{filter:drop-shadow(0 0 2px #fff0ff) drop-shadow(0 0 3px #c58bff) drop-shadow(0 0 14px #9a4dff)}}
-.dk-spark{position:absolute;left:50%;top:10%;width:0;height:0;pointer-events:none;z-index:3}
-.dk-spark i{position:absolute;font-style:normal;line-height:1;color:#f3dcff;text-shadow:0 0 2px #3a0f66,0 0 7px #b06cff;opacity:0;animation:dkSpark 2.4s ease-out infinite}
-.dk-spark i:nth-child(1){left:-48px;top:70px;font-size:16px;animation-delay:0s}
-.dk-spark i:nth-child(2){left:34px;top:40px;font-size:12px;animation-delay:.4s}
-.dk-spark i:nth-child(3){left:-20px;top:12px;font-size:14px;animation-delay:.8s}
-.dk-spark i:nth-child(4){left:52px;top:96px;font-size:11px;animation-delay:1.2s}
-.dk-spark i:nth-child(5){left:-60px;top:120px;font-size:12px;animation-delay:1.6s}
-.dk-spark i:nth-child(6){left:8px;top:-8px;font-size:10px;animation-delay:2s}
-@keyframes dkSpark{0%{opacity:0;transform:translateY(10px) scale(.5)}25%{opacity:1}60%{opacity:.9;transform:translateY(-14px) scale(1.1)}100%{opacity:0;transform:translateY(-34px) scale(.8)}}
-@media (prefers-reduced-motion:reduce){.btm-demon .bf-unit[data-slot="boss"] .spr-anchor,.dk-spark i{animation-duration:1ms;animation-iteration-count:1}}
-</style>
-<script>(function(){
-  /* 턴 순서 카드 초상 — 마왕 (없으면 이름 첫 글자 '마'가 나왔다) */
-  try{ if(typeof LV_FACE !== "undefined"){ LV_FACE.img = Object.assign({}, LV_FACE.img, {demonking: "assets/demonking/face.png?v=cb1050a5"}); LV_FACE.jobs.demonking = LV_FACE.jobs.darkpriest || LV_FACE.def; } }catch(e){}
-  /* 전투판 보스 칸에 반짝이 — 전투판이 그려질 때마다 (#modalRoot 만 지켜본다) */
-  const SP = '<span class="dk-spark" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i></span>';
-  const put = ()=>{ document.querySelectorAll('.btm-demon .bf-unit[data-slot="boss"]').forEach(u=>{ if(!u.querySelector(".dk-spark")) u.insertAdjacentHTML("beforeend", SP); }); };
-  const go = ()=>{ const r = document.getElementById("modalRoot"); if(!r) return setTimeout(go, 500); new MutationObserver(()=>{ if(r.querySelector(".btm-demon")) put(); }).observe(r, {childList:true, subtree:true}); };
-  go();
-})();</script>
-<!-- DKV2_END -->

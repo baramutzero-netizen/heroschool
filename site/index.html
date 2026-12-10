@@ -25823,8 +25823,8 @@ function leagueRR(n){
 const SEASON_STEP  = 5 * 60 * 1000;        // 라운드 하나가 열리는 간격
 const SEASON_EVERY = 3 * 60 * 60 * 1000;   // 시즌이 새로 열리는 주기
 /* 빌드 표식 — 지금 보고 있는 파일이 언제 만들어진 것인지. wrap.py 가 갈아끼운다. */
-const BUILD = "1210-1355";
-const BUILD_TS = 1796878548343;   // 같은 순간의 밀리초 — 새 빌드인지 비교할 때 쓴다 (wrap_site.py 가 갈아끼운다)
+const BUILD = "1210-1414";
+const BUILD_TS = 1796879677935;   // 같은 순간의 밀리초 — 새 빌드인지 비교할 때 쓴다 (wrap_site.py 가 갈아끼운다)
 const SEASON_MIN   = 4;                    // 시즌이 열리기 위한 최소 팀 수
 /* 전투 규칙 판번호 —
    시즌 문서는 명단만 얼릴 뿐, 전투는 각자의 브라우저가 같은 시드로 다시 돌려서 맞춘다.
@@ -72035,6 +72035,29 @@ GT.openBookTeam = ()=> BK.open("team");
 rotateInit();   // 1013 — 폰 가로 덮개 · 태블릿 세로 알림 (ROTATE)
 boot();
 </script>
+<!-- DKV2_START — 마왕 다크네스 v2 (1210 · tools/gen/patch/apply_dkv2.py 가 넣는다 · 손으로 고치지 않는다) -->
+<style>/* 마왕 v2 — 전투판 보스 칸만: 보라 빛 번짐이 숨 쉬듯 · ✦ 반짝이가 떠오른다 (hr-buff · hr-spark 와 같은 결) */
+.btm-demon .bf-unit[data-slot="boss"] .spr-anchor{filter:drop-shadow(0 0 1.5px #f1d6ff) drop-shadow(0 0 2px #b06cff) drop-shadow(0 0 8px #7a2fd6);animation:dkAura 1.8s ease-in-out infinite}
+@keyframes dkAura{0%,100%{filter:drop-shadow(0 0 1.5px #f1d6ff) drop-shadow(0 0 2px #b06cff) drop-shadow(0 0 6px #7a2fd6)}50%{filter:drop-shadow(0 0 2px #fff0ff) drop-shadow(0 0 3px #c58bff) drop-shadow(0 0 14px #9a4dff)}}
+.dk-spark{position:absolute;left:50%;top:10%;width:0;height:0;pointer-events:none;z-index:3}
+.dk-spark i{position:absolute;font-style:normal;line-height:1;color:#f3dcff;text-shadow:0 0 2px #3a0f66,0 0 7px #b06cff;opacity:0;animation:dkSpark 2.4s ease-out infinite}
+.dk-spark i:nth-child(1){left:-48px;top:70px;font-size:16px;animation-delay:0s}
+.dk-spark i:nth-child(2){left:34px;top:40px;font-size:12px;animation-delay:.4s}
+.dk-spark i:nth-child(3){left:-20px;top:12px;font-size:14px;animation-delay:.8s}
+.dk-spark i:nth-child(4){left:52px;top:96px;font-size:11px;animation-delay:1.2s}
+.dk-spark i:nth-child(5){left:-60px;top:120px;font-size:12px;animation-delay:1.6s}
+.dk-spark i:nth-child(6){left:8px;top:-8px;font-size:10px;animation-delay:2s}
+@keyframes dkSpark{0%{opacity:0;transform:translateY(10px) scale(.5)}25%{opacity:1}60%{opacity:.9;transform:translateY(-14px) scale(1.1)}100%{opacity:0;transform:translateY(-34px) scale(.8)}}
+@media (prefers-reduced-motion:reduce){.btm-demon .bf-unit[data-slot="boss"] .spr-anchor,.dk-spark i{animation-duration:1ms;animation-iteration-count:1}}
+</style>
+<script>(function(){
+  /* 전투판 보스 칸에 반짝이 — 전투판이 그려질 때마다 (#modalRoot 만 지켜본다) */
+  const SP = '<span class="dk-spark" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i></span>';
+  const put = ()=>{ document.querySelectorAll('.btm-demon .bf-unit[data-slot="boss"]').forEach(u=>{ if(!u.querySelector(".dk-spark")) u.insertAdjacentHTML("beforeend", SP); }); };
+  const go = ()=>{ const r = document.getElementById("modalRoot"); if(!r) return setTimeout(go, 500); new MutationObserver(()=>{ if(r.querySelector(".btm-demon")) put(); }).observe(r, {childList:true, subtree:true}); };
+  go();
+})();</script>
+<!-- DKV2_END -->
 <!-- LEVER_START — 레버 슬롯 · 순서 카드 · 프롤로그 레버 튜토리얼 (tools/gen/patch/apply_lever.py 가 만든다 · 손으로 고치지 않는다 — 원본 mockups/battle-lever/src) -->
 <style>/* ══ 레버 차례 — 학생에게 다가가 공격 준비 ══ */
 .lv-vig{position:absolute;inset:0;z-index:98;pointer-events:none;opacity:0;transition:opacity .4s ease;
@@ -72602,6 +72625,8 @@ canvas.lv-aura{position:absolute;pointer-events:none;image-rendering:pixelated;z
 .lv-hud .lv-lever .hint {left:54px}
 /* 1208 — 열린 서랍: 닫기 손잡이를 좁힌 판 오른쪽 끝에 바로 붙인다 (닫힌 때의 90px 막대 폭을 쓰지 않음) */
 .lv-mt.open .lv-mt-arrow {width:26px;padding:0;margin-left:-2px}
+/* 1210 사용자 — 열린 서랍의 닫기 손잡이: 짙은 판 · 금색 화살표 그림만 (게임 공통 도트 단추의 테두리 · 안쪽 빛이 둘레에 덧씌워져 판 둘레가 투명하지 않아 보였다) */
+#modalRoot .lv-mt.open .lv-mt-arrow.lv-mt-arrow {border-color:transparent!important;box-shadow:none!important;outline:none!important}   /* #modalRoot — html[data-ui-finish="pixel"] :is(button …) 보다 세게 */
 /* 1208 — 넛지 게이지: 다음 네모가 스킬 ✕ 하나마다 1/3씩 아래에서 차오른다 (24px = 8px × 3) */
 .lv-hud .lv-pity .lv-nu:is(.p1,.p2)::after {content:"";position:absolute;inset:0;background:url(../assets/battle-fields/quarter/lever/nudge-on.webp?v=9d6d4841) center / 100% 100% no-repeat border-box}
 .lv-hud .lv-pity .lv-nu.p1::after {clip-path:inset(66.667% 0 0 0)}
@@ -74026,6 +74051,7 @@ window.NSF_LINE={"s":"../assets/window/s.png?v=c40c3e11","n":16,"w":196,"h":11,"
 window.NSF_LIVE={"panel":"../assets/window/panel.png?v=b3c374e6","pw":48,"ph":32,"wave":"../assets/window/wave.png?v=dbc05d0b","wn":8,"ww":24,"wh":14,"wdur":0.8};
 
 const LV_FACE = Object.assign({"jobs": {"paladin": {"scale": 0.98, "x": 0.5, "y": 4.5}, "sword": {"scale": 1, "x": -3.5, "y": 0.5}, "monk": {"scale": 1.06, "x": -4, "y": 0.5}, "archer": {"scale": 1.04, "x": -2, "y": 5.5}, "rogue": {"scale": 1.07, "x": -1.5, "y": -2}, "priest": {"scale": 1.02, "x": 0, "y": 4}, "timemage": {"scale": 1.2, "x": -0.5, "y": 2.5}, "wizard": {"scale": 1.09, "x": 0.5, "y": 0.5}, "druid": {"scale": 1.01, "x": 2, "y": 4.5}, "forcemage": {"scale": 1.32, "x": -3, "y": 5.5}, "enchanter": {"scale": 1.03, "x": -3.5, "y": 5}, "darkpriest": {"scale": 1.04, "x": 0, "y": 7.5}, "bard": {"scale": 0.94, "x": -3, "y": 2.5}, "spellsword": {"scale": 1.14, "x": -3.5, "y": 1.5}, "gunner": {"scale": 1.06, "x": 2, "y": 4.5}, "ninja": {"scale": 1.1, "x": -6, "y": -4.5}}, "def": {"scale": 1.04, "x": 0.0, "y": 2.0}, "eye": {"paladin": "../assets/eye_cut/paladin.png?v=40583de4", "sword": "../assets/eye_cut/sword.png?v=baaf8c81", "monk": "../assets/eye_cut/monk.png?v=324dea6b", "druid": "../assets/eye_cut/druid.png?v=a24e4fde", "archer": "../assets/eye_cut/archer.png?v=4aa39a05", "rogue": "../assets/eye_cut/rogue.png?v=155f68a5", "wizard": "../assets/eye_cut/wizard.png?v=ba8a82d4", "forcemage": "../assets/eye_cut/forcemage.png?v=b58b786c", "spellsword": "../assets/eye_cut/spellsword.png?v=5a15b62f", "gunner": "../assets/eye_cut/gunner.png?v=238bbf60", "ninja": "../assets/eye_cut/ninja.png?v=2c66d8f6", "priest": "../assets/eye_cut/priest.png?v=1958f314", "darkpriest": "../assets/eye_cut/darkpriest.png?v=eabfbb99", "timemage": "../assets/eye_cut/timemage.png?v=75c66fef", "enchanter": "../assets/eye_cut/enchanter.png?v=47121333", "bard": "../assets/eye_cut/bard.png?v=53ccbeb7"}}, {img: FACE_IMG});
+LV_FACE.img = Object.assign({}, LV_FACE.img, {demonking: "../assets/demonking/face.png?v=cb1050a5"}); LV_FACE.jobs.demonking = LV_FACE.jobs.darkpriest || LV_FACE.def;   /* 1210 — 마왕 다크네스 v2 순서 카드 초상 */
 if(window.LV_MASTER_ART){ LV_FACE.img = Object.assign({}, LV_FACE.img, {master: LV_MASTER_ART.face}); LV_FACE.eye = Object.assign({}, LV_FACE.eye, {master: LV_MASTER_ART.eye}); }   /* 1209 사용자 — 순서 카드 · 눈매 컷인의 마스터 얼굴 (게임 — 모든 전투) */
 var lvOrderSfx = k => { try{ if(typeof SFX === 'undefined' || typeof sfxPlay !== 'function') return; const at = n => n + '.ogg'; if(!SFX.nsfSlam){ Object.assign(SFX, {nsfSlam: {f: 'fs_glint.ogg', v: .9}, nsfEncore: {f: at('order_encore'), v: .9}, nsfShift: {f: at('order_shift'), v: .8}, nsfTurn: {f: at('order_turn'), v: .8}}); try{ ['nsfSlam', 'nsfEncore', 'nsfShift', 'nsfTurn'].forEach(q => sfxLoad(SFX[q].f)); }catch(e){} } sfxPlay({turn: 'nsfTurn', slam: 'nsfSlam', encore: 'nsfEncore', shift: 'nsfShift'}[k] || 'nsfTurn'); }catch(e){} };   /* 1208 — 순서 카드 소리 (리뉴얼판 nsfSfx 와 같은 파일) */
 setTimeout(() => { try{ lvOrderSfx.__pre || (SFX && !SFX.nsfSlam && (lvOrderSfx.__pre = 1)); }catch(e){} }, 0);
@@ -74149,31 +74175,6 @@ function nsfOrderFrame(f, names, uids){ const st = document.querySelector('#moda
 function nsfOrderHold(r, wait){ return lvOrderHold(document.querySelector('#modalRoot .bf-stage'), r, wait); }
 </script>
 <!-- LEVER_END -->
-<!-- DKV2_START — 마왕 다크네스 v2 (1210 · tools/gen/patch/apply_dkv2.py 가 넣는다 · 손으로 고치지 않는다) -->
-<style>/* 마왕 v2 — 전투판 보스 칸만: 보라 빛 번짐이 숨 쉬듯 · ✦ 반짝이가 떠오른다 (hr-buff · hr-spark 와 같은 결) */
-.btm-demon .bf-unit[data-slot="boss"] .spr-anchor{filter:drop-shadow(0 0 1.5px #f1d6ff) drop-shadow(0 0 2px #b06cff) drop-shadow(0 0 8px #7a2fd6);animation:dkAura 1.8s ease-in-out infinite}
-@keyframes dkAura{0%,100%{filter:drop-shadow(0 0 1.5px #f1d6ff) drop-shadow(0 0 2px #b06cff) drop-shadow(0 0 6px #7a2fd6)}50%{filter:drop-shadow(0 0 2px #fff0ff) drop-shadow(0 0 3px #c58bff) drop-shadow(0 0 14px #9a4dff)}}
-.dk-spark{position:absolute;left:50%;top:10%;width:0;height:0;pointer-events:none;z-index:3}
-.dk-spark i{position:absolute;font-style:normal;line-height:1;color:#f3dcff;text-shadow:0 0 2px #3a0f66,0 0 7px #b06cff;opacity:0;animation:dkSpark 2.4s ease-out infinite}
-.dk-spark i:nth-child(1){left:-48px;top:70px;font-size:16px;animation-delay:0s}
-.dk-spark i:nth-child(2){left:34px;top:40px;font-size:12px;animation-delay:.4s}
-.dk-spark i:nth-child(3){left:-20px;top:12px;font-size:14px;animation-delay:.8s}
-.dk-spark i:nth-child(4){left:52px;top:96px;font-size:11px;animation-delay:1.2s}
-.dk-spark i:nth-child(5){left:-60px;top:120px;font-size:12px;animation-delay:1.6s}
-.dk-spark i:nth-child(6){left:8px;top:-8px;font-size:10px;animation-delay:2s}
-@keyframes dkSpark{0%{opacity:0;transform:translateY(10px) scale(.5)}25%{opacity:1}60%{opacity:.9;transform:translateY(-14px) scale(1.1)}100%{opacity:0;transform:translateY(-34px) scale(.8)}}
-@media (prefers-reduced-motion:reduce){.btm-demon .bf-unit[data-slot="boss"] .spr-anchor,.dk-spark i{animation-duration:1ms;animation-iteration-count:1}}
-</style>
-<script>(function(){
-  /* 턴 순서 카드 초상 — 마왕 (없으면 이름 첫 글자 '마'가 나왔다) */
-  try{ if(typeof LV_FACE !== "undefined"){ LV_FACE.img = Object.assign({}, LV_FACE.img, {demonking: "../assets/demonking/face.png?v=cb1050a5"}); LV_FACE.jobs.demonking = LV_FACE.jobs.darkpriest || LV_FACE.def; } }catch(e){}
-  /* 전투판 보스 칸에 반짝이 — 전투판이 그려질 때마다 (#modalRoot 만 지켜본다) */
-  const SP = '<span class="dk-spark" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i></span>';
-  const put = ()=>{ document.querySelectorAll('.btm-demon .bf-unit[data-slot="boss"]').forEach(u=>{ if(!u.querySelector(".dk-spark")) u.insertAdjacentHTML("beforeend", SP); }); };
-  const go = ()=>{ const r = document.getElementById("modalRoot"); if(!r) return setTimeout(go, 500); new MutationObserver(()=>{ if(r.querySelector(".btm-demon")) put(); }).observe(r, {childList:true, subtree:true}); };
-  go();
-})();</script>
-<!-- DKV2_END -->
 
 
 <style id="lateFonts">
