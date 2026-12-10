@@ -194,6 +194,7 @@ function deskHttp(u, req){
     if(op === "set"){ let o = {}; try{ o = JSON.parse(u.searchParams.get("o") || "{}"); }catch(e){} return J(deskSet(o)); }
     if(op === "shot") return memoShot(u.searchParams.get("k")).then(J);
     if(op === "memo"){ const b = memoBytes(u.searchParams.get("k")); return b ? new Response(b, {headers: {"content-type": "image/jpeg", "cache-control": "no-store"}}) : new Response("not found", {status: 404}); }
+    if(op === "ach"){ let l = []; try{ l = JSON.parse(u.searchParams.get("l") || "[]"); }catch(e){} return J(achSet(l)); }   // 1211 스팀 업적 (STACH)
     if(op === "cloud") return J(cloudRead() || {});                                                     // 스팀 클라우드 파일 읽기 (게임 블록 STCLOUD — 동기 XHR)
     if(op === "cloudput" && req) return req.text().then(t => J(cloudWrite(t)));
     if(op === "cloudbak" && req) return req.text().then(t => J(cloudBackup(t)));
@@ -242,6 +243,32 @@ function cloudBackup(t){
     log("cloud-backup", {n: old.length}); return {ok: true};
   }catch(e){ log("cloud-backup-failed", String(e && e.message || e)); return {ok: false}; }
 }
+/* 1211 — 스팀 업적 (steamworks.js · 게임 블록 STACH). 본편(5658660)을 스팀이 띄웠을 때만 켠다 — 데모(5670460) · 스토브 · 직접 실행은 아무것도 하지 않는다
+   (Valve 권장: 데모에는 업적을 넣지 않는다). 시험은 환경 변수 HS_STEAM_DEV=1 (steam_appid 없이 5658660 으로 · 스팀 클라이언트가 켜져 있어야 한다).
+   업적 이름 · 아이콘은 Steamworks 에 등록해 두었다 (mockups/steam-achievements/steam_bulk) — 게임은 API 이름(ACH_…)만 보낸다 */
+const STEAM_MAIN = 5658660;
+let steam = null, steamTried = false;
+function steamClient(){
+  if(steamTried) return steam;
+  steamTried = true;
+  const id = +(process.env.SteamAppId || process.env.SteamGameId || 0) || (process.env.HS_STEAM_DEV === "1" ? STEAM_MAIN : 0);
+  if(id !== STEAM_MAIN){ log("steam-off", {id}); return null; }
+  try{ steam = require("steamworks.js").init(STEAM_MAIN); log("steam-on", {user: (() => { try{ return steam.localplayer.getName() ? 1 : 0; }catch(e){ return 0; } })()}); }
+  catch(e){ steam = null; log("steam-fail", {e: String(e && e.message || e)}); }
+  return steam;
+}
+const achDone = new Set();
+function achSet(list){                                                       // 게임이 준 API 이름들 — 이미 켠 것은 건너뛴다 · 켠 이름만 돌려준다
+  const c = steamClient(); if(!c) return {on: false, set: []};
+  const set = [];
+  for(const k of [].concat(list || [])){
+    const n = String(k || ""); if(!/^ACH_[A-Z0-9_]{1,40}$/.test(n) || achDone.has(n)) continue;
+    try{ if(c.achievement.isActivated(n) || c.achievement.activate(n)){ achDone.add(n); set.push(n); } }catch(e){ log("ach-fail", {n, e: String(e && e.message || e)}); }
+  }
+  if(set.length) log("ach", {set});
+  return {on: true, set};
+}
+ipcMain.handle("desk:ach", (e, list) => achSet(list));
 ipcMain.on("desk:cloudGet", e => { e.returnValue = cloudRead(); });
 ipcMain.handle("desk:cloudPut", (e, t) => cloudWrite(t));
 ipcMain.handle("desk:cloudBak", (e, t) => cloudBackup(t));
@@ -256,6 +283,8 @@ app.whenReady().then(() => {
   try{ log("ready", {gpu: app.getGPUFeatureStatus()}); }catch(e){ log("ready"); }
   Menu.setApplicationMenu(null);
   serve();
+  steamClient();                                                              // 1211 — 스팀 오버레이 · 업적 (본편을 스팀이 띄웠을 때만)
+  try{ if(steam) require("steamworks.js").electronEnableSteamOverlay(); }catch(e){}
   S = D.load();
   win = open();
   screen.on("display-metrics-changed", tell);

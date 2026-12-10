@@ -40812,6 +40812,7 @@ function openBattle(res, opt, onDone){ window.LV_SHOW_RES = res;   /* 레버 —
     $("#bDone").onclick = ()=>{
       if(i < res.frames.length-1){ if(noSkip) return; stopPlay(); if(window.TCOM) TCOM.skip(btId); i = res.frames.length-1; bgmEnd(); skipAt = performance.now(); draw(); return; }   // 1021 셋째 — 숨긴 단추를 눌러도 (시험의 click) 건너뛰지 않는다
       if(performance.now() - skipAt < 450) return;                      // 두 번 눌러 결과를 못 보고 닫히지 않게
+      if(window.STACH && !opt.lab && !res.ffop && !(typeof LVTUT !== "undefined" && LVTUT.on) && res.frames.some(f=> f.test && f.test.k === "hero" && String(f.test.u).charAt(0) === "A")) STACH.ev("rally");   // 1211 스팀 업적 — 우리 학생의 정신력 기상
       stopPlay(); if(window.TCOM) TCOM.close(btId); audOver(opt.bgmAfter || null); closeModal(); onDone && onDone(res);   // bgmAfter — 닫은 뒤 이어질 곡 (원정 지역곡 · 1021) · 없으면 밑바닥 곡(계절)
     };
     $("#modalRoot").querySelectorAll("[data-sp]").forEach(b=> b.onclick=()=>{ bspeedSet(+b.dataset.sp); speed=bspeedNow(); if(timer && !timer.cam){pause();play();} draw(); });   // 1207 — 스타일리시는 배속을 기다림마다 읽어서(camSf) 끊지 않는다 (예전에는 그 차례가 처음부터)
@@ -72690,6 +72691,108 @@ GT.openBookDetail = sid=> BK.open("detail", sid);
 GT.openBookTeam = ()=> BK.open("team");
 })();
 /* GBOOK_END */
+/* STACH_START — 스팀 업적 (1211 · apply_stach.py) ─ 사용자 1211 '스팀 업적 … 게임 코드'
+   · PC 판(window.hsDesk · app://)에서만 — 웹판은 아무것도 하지 않는다. 실제로 켜는 것은 desktop/main.js(steamworks.js) — 본편(5658660)을 스팀이 띄웠을 때만
+     (데모 · 스토브 · 직접 실행은 main 이 {on:false} 로 돌려준다 → 그 뒤로 보내지 않는다)
+   · 업적 이름 · 아이콘은 Steamworks 에 올려 두었다 (mockups/steam-achievements/steam_bulk — API 이름 32개). 여기서는 조건만 본다
+   · 저장할 때마다(save) · 켜고 3초 뒤 — 조건을 모두 다시 본다 (예전 세이브도 소급 · 스팀이 이미 켠 것은 main 이 건너뛴다)
+   · 세이브에 남지 않는 일(잭팟 · 트리플 · 피버 · 정신력 기상 · 신인전 4전 전승 · 예선 통과)은 그 순간 S.ach.ev 에 적는다 (STACH.ev)
+     — 레버 블록(우리 학생 · 튜토리얼 아님) · openBattle 확인 단추(정신력 기상 — 실험실 · 이야기 전투 빼고) · finishTournament · finishLadder
+   · 조건 근거는 game.html 의 실제 필드 (조사 1211) — 예전 세이브의 clrLegacy 가 채운 cleared 열쇠는 그대로 믿는다 */
+(function(){
+"use strict";
+const PC = !!(window.hsDesk || location.protocol === "app:");
+const ev = () => { if(!S.ach || typeof S.ach !== "object") S.ach = {}; if(!S.ach.ev || typeof S.ach.ev !== "object") S.ach.ev = {}; return S.ach.ev; };
+const E = k => !!(S.ach && S.ach.ev && S.ach.ev[k]);
+const CL = () => S.cleared || {};
+const has = k => !!(CL()[k] || CL()[k + ":ow"]);
+const TH = () => (S.tourHist && Array.isArray(S.tourHist.list)) ? S.tourHist.list : [];
+const G = () => S.graduates || [];
+const jobsN = () => new Set(G().concat(S.students || []).map(x => x && x.job).filter(j => typeof JOB_KEYS !== "undefined" ? JOB_KEYS.includes(j) : !!j)).size;
+const dexN = () => { try{ if(typeof relicDexList === "function") return relicDexList().filter(e => relicDexRec(e.K, e.g)).length; }catch(e){} return Object.keys(S.relicDex || {}).length; };
+const LIST = [
+  ["ACH_OPEN",       () => { const P = S.story && S.story.prologue; return P ? !!P.complete : ((S.year | 0) > 1 || (S.week | 0) > 0 || S.phase !== "spring"); }],   // 1024 전 세이브는 prologue 가 없다 — 한 주라도 지났으면 연 것
+  ["ACH_FIRST_GRAD", () => G().length >= 1],
+  ["ACH_DEBT_FREE",  () => typeof S.debt === "number" && S.debt <= 0],
+  ["ACH_TEAR",       () => !!(S.story && S.story.gtear) || (S.students || []).some(s => (s.tearLv | 0) > 0) || ((S.items && S.items.tear) | 0) > 0],
+  ["ACH_END_C",      () => !!(S.dpts && S.dpts.seen && S.dpts.seen.e6 === "C")],
+  ["ACH_FRIENDLY",   () => has("f")],
+  ["ACH_ROOKIE",     () => E("rook4")],                                                         // 한 해 네 경기 모두 이김 — 그때만 (세이브의 s: 열쇠는 해마다 합친 것)
+  ["ACH_CITY",       () => has("c:city:3") || TH().some(e => e.step === "city" && e.champ)],
+  ["ACH_REGION",     () => has("c:region:3") || TH().some(e => e.step === "region" && e.champ)],
+  ["ACH_QUAL",       () => E("qual") || TH().some(e => e.step === "final") || Object.keys(CL()).some(k => k.startsWith("c:final:")) || (S.finalWins | 0) > 0],
+  ["ACH_FINAL",      () => (S.finalWins | 0) >= 1],
+  ["ACH_FINAL3",     () => (S.finalWins | 0) >= 3],
+  ["ACH_X_D1",       () => has("x:d1:3")],
+  ["ACH_X_D2",       () => has("x:d2:3")],
+  ["ACH_X_D3",       () => has("x:d3:3")],
+  ["ACH_X_D4",       () => has("x:d4:3")],
+  ["ACH_X_D5",       () => has("x:d5:3")],
+  ["ACH_OTHERWORLD", () => Object.keys(CL()).some(k => k.endsWith(":ow") && k !== "f:ow")],
+  ["ACH_TRUST",      () => G().some(g => g && (g.farewell || (g.trust | 0) >= 9))],
+  ["ACH_DARK",       () => G().some(g => g && (g.dark || ["thug", "boss", "demon", "lord"].includes(g.careerId)))],
+  ["ACH_JOBS8",      () => jobsN() >= 8],
+  ["ACH_JOBS16",     () => jobsN() >= 16],
+  ["ACH_DEX30",      () => dexN() >= 30],
+  ["ACH_DEX100",     () => dexN() >= 100],
+  ["ACH_JACKPOT",    () => E("jack") || !!(S.lvPity && ((S.lvPity.j | 0) > 0 || (S.lvPity.d | 0) > 0))],   // 천장 세기 j · d 는 우리 학생의 진짜 잭팟에서만 오른다
+  ["ACH_TRIPLE",     () => E("tri")],
+  ["ACH_FEVER",      () => E("fever")],
+  ["ACH_RALLY",      () => E("rally")],
+  ["ACH_TOWER10",    () => ((S.gtower && S.gtower.best) | 0) >= 10],
+  ["ACH_TOWER50",    () => ((S.gtower && S.gtower.best) | 0) >= 50],
+  ["ACH_TOWER99",    () => ((S.gtower && S.gtower.best) | 0) >= 99],
+  ["ACH_DEMON",      () => !!(S.demon && ((S.demon.n | 0) > 0 || (S.demon.best | 0) > 0 || (S.demon.hist || []).length > 0))]
+];
+const sent = new Set();
+let off = false, busy = false, again = false;
+function send(list){
+  try{ if(window.hsDesk && typeof hsDesk.ach === "function") return Promise.resolve(hsDesk.ach(list)); }catch(e){}
+  try{ return fetch("/__desk/ach?l=" + encodeURIComponent(JSON.stringify(list)), {cache: "no-store"}).then(r => r.json()); }catch(e){}
+  return Promise.resolve(null);
+}
+function due(){
+  if(typeof S === "undefined" || !S) return [];
+  if(typeof hasSave === "function" && !hasSave()) return [];                       // 첫 화면의 저장 안 된 새 판 — 아직 아무것도 아니다
+  return LIST.filter(([k, f]) => { if(sent.has(k)) return false; try{ return !!f(); }catch(e){ return false; } }).map(([k]) => k);
+}
+function check(){
+  if(!PC || off || (typeof DEMO_END !== "undefined" && DEMO_END)) return;   // 체험판 빌드는 업적 없음 (Valve 권장)
+  if(busy){ again = true; return; }                                                // 보내는 중 — 끝나면 한 번 더 본다
+  const l = due(); if(!l.length) return;
+  busy = true;
+  send(l).then(r => {
+    busy = false;
+    if(r && r.on === false){ off = true; return; }                                   // 스팀 본편이 아니다 — 이번 실행 내내 보내지 않는다
+    if(r && r.on) l.forEach(k => sent.add(k));
+    if(again){ again = false; check(); }
+  }, () => { busy = false; again = false; });
+}
+/* 세이브에 남지 않는 일 — 적고 바로 본다 (저장은 게임이 곧 한다) */
+function mark(k){
+  if(typeof S === "undefined" || !S) return;
+  const o = ev(); if(o[k]) return;
+  o[k] = 1;
+  check();
+}
+/* 저장할 때마다 */
+const s0 = save;
+save = function(){ const r = s0.apply(this, arguments); try{ check(); }catch(e){} return r; };
+/* 봄 신인전 네 경기 모두 이김 · 예선 리그 통과 */
+const ft0 = finishTournament;
+finishTournament = function(t){
+  try{ if(t && t.kind === "spring" && Array.isArray(t.results) && t.results.length >= 4 && t.results.every(r => r && r.win)) mark("rook4"); }catch(e){}
+  return ft0.apply(this, arguments);
+};
+const fl0 = finishLadder;
+finishLadder = function(t){
+  try{ if(t && t.step === "qual" && t.advanced) mark("qual"); }catch(e){}
+  return fl0.apply(this, arguments);
+};
+if(PC) setTimeout(check, 3000);                                                    // 켤 때 — 예전 세이브의 것도 (게임이 세이브를 읽은 뒤)
+window.STACH = {ev: mark, check, due, list: LIST.map(x => x[0])};
+})();
+/* STACH_END */
 rotateInit();   // 1013 — 폰 가로 덮개 · 태블릿 세로 알림 (ROTATE)
 boot();
 </script>
@@ -73735,7 +73838,7 @@ async function lvLever(cx){
   }
   /* 잭팟 — 아래 칸이 팍! 떨어지고, 레버를 한 번 더 (재당김 안 씀) */
   async function jackpot(){
-    jack = true; bonusPending = true; BT.st.jack++; if(PT) PT.p = 0;
+    jack = true; bonusPending = true; BT.st.jack++; if(PT) PT.p = 0; if(!foe && !TUT && window.STACH) STACH.ev("jack");   /* 1211 스팀 업적 — 우리 학생 · 튜토리얼 아님 */
     banner("JACKPOT!", "jack"); SND.jack(); react("jack"); hud.classList.remove("flash"); void hud.offsetWidth; hud.classList.add("flash", "jackfx");
     if(!await W0(420)) return false;
     bonusEl.innerHTML = `<span class="lv-blab">연속 행동</span><div class="cp-box in lv-bbox">${boxHTML({sk: all[SK[0] || 0]})}<span class="lv-p">한 번 더</span></div>`;
@@ -73781,7 +73884,7 @@ async function lvLever(cx){
       return;
     }
     /* 트리플 잭팟 (1207) — 둘째 잭팟 칸도 ★ 황금이면. 연속 행동은 더 없고 대신: 이번 차례 행동 셋 모두 황금(저항 무시 · 위력 ×1.3) + 열기 가득(다음 레버 피버) */
-    if(!first && bonus.gold && !triple){ triple = true; BT.st.tri++;
+    if(!first && bonus.gold && !triple){ triple = true; BT.st.tri++; if(!foe && !TUT && window.STACH) STACH.ev("tri");
       if(!await W0(380)) return;
       { const bn = document.createElement("div"); bn.className = "lv-banner tri"; bn.innerHTML = `TRIPLE JACKPOT!<small>행동 셋 모두 <em>★★ 더블 스타</em> — 저항 무시 · 효과 ×1.6 · ${foe ? "상대 " : ""}다음 레버 <b>FEVER</b></small>`; stage.appendChild(bn); setTimeout(() => bn.remove(), 2600 / SPD()); }
       react("tri", 2000); SND.jack(3); setTimeout(() => SND.jack(3), 160 / SPD()); setTimeout(() => SND.fever(), 320 / SPD());
@@ -73825,7 +73928,7 @@ async function lvLever(cx){
     const f = pulled === 1 ? force : "none";
     if(f === "fever") BT[HK] = HEAT_MAX;
     const fever = BT[HK] >= HEAT_MAX;
-    if(fever){ BT[HK] = 0; BT.st.fever++; setHeat(); hud.classList.add("fever"); banner(foe ? "상대 FEVER!" : "FEVER!", "fever" + (foe ? " foe" : "")); SND.fever(); react("fever"); if(!await W0(520)) return; }
+    if(fever){ BT[HK] = 0; BT.st.fever++; if(!foe && !TUT && window.STACH) STACH.ev("fever"); setHeat(); hud.classList.add("fever"); banner(foe ? "상대 FEVER!" : "FEVER!", "fever" + (foe ? " foe" : "")); SND.fever(); react("fever"); if(!await W0(520)) return; }
     else hud.classList.remove("fever");
     spinI.forEach(i => { const b = boxes[i]; b.appear = rnd() < (fever ? Math.min(.95, Pof(b) * 1.6) : Pof(b)); b.gold = b.appear && rnd() < (fever ? .2 : .08); });
     if(f === "jack" || f === "dj" || f === "tj") SK.forEach(i => { boxes[i].appear = true; });

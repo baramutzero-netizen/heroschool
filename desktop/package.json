@@ -25,14 +25,43 @@
     "productName": "용사 학원 키우기",
     "executableName": "HeroSchoolGame",
     "copyright": "© Bad Beans",
-    "directories": {"output": "dist", "buildResources": "build"},
-    "files": ["main.js", "display.js", "preload.js", "package.json", "app/**/*"],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "display.js",
+      "preload.js",
+      "package.json",
+      "app/**/*"
+    ],
     "asar": true,
+    "asarUnpack": ["node_modules/steamworks.js/**"],
     "win": {
-      "target": [{"target": "dir", "arch": ["x64"]}],
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
       "icon": "build/icon.png",
       "artifactName": "HeroSchool-${version}-win-${arch}.${ext}",
-      "extraFiles": [{"from": "launcher/HeroSchool.exe", "to": "HeroSchool.exe"}, {"from": "app/THIRD-PARTY-NOTICES.txt", "to": "THIRD-PARTY-NOTICES.txt"}]
+      "extraFiles": [
+        {
+          "from": "launcher/HeroSchool.exe",
+          "to": "HeroSchool.exe"
+        },
+        {
+          "from": "app/THIRD-PARTY-NOTICES.txt",
+          "to": "THIRD-PARTY-NOTICES.txt"
+        }
+      ]
     }
+  },
+  "dependencies": {
+    "steamworks.js": "^0.4.0"
   }
 }
