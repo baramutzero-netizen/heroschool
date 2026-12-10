@@ -21790,6 +21790,7 @@ const box = {l: null, r: null}, shown = {l: null, r: null};
 let sess = null;                            // 학원이 없을 때(시작 화면) — 이 창에서 한 번 고른 것
 const find = (side, k) => SA2[side].find(a => a.k === k) || null;
 const SESS = Math.random().toString(36).slice(2, 8);   // 이 창(게임을 띄운 한 번)의 표지
+let mineNow = null;                         // 이 창에서 학원 그림으로 고른 것 {key, s, l, r}
 function pick(side, prev){
   const held = new Set(((typeof S !== "undefined" && S && S.students) || []).map(x => x && x.job));
   let L = SA2[side].map(a => a.k); const mine = L.filter(k => held.has(k)); if(mine.length >= 2) L = mine;   // 학원에 있는 직업 먼저 (둘 이상일 때 — 하나뿐이면 늘 같은 그림이라 그 쪽 전부)
@@ -21801,7 +21802,9 @@ function want(){
   const has = typeof S !== "undefined" && S && S.year && S.phase;
   if(!has){ if(!sess) sess = {l: pick("l"), r: pick("r")}; return sess; }
   const key = S.year + "-" + S.phase, o = S.sideArt;
+  if(mineNow && mineNow.key === key){ S.sideArt = mineNow; return mineNow; }   // 1210 — 이 창에서 이미 고른 것 (시작 화면에서 고른 뒤 이어하기로 세이브를 다시 읽어도 또 고르지 않게 — 두 번 고르면 둘 중 하나는 늘 같은 쪽이었다)
   if(!o || o.key !== key || o.s !== SESS || !find("l", o.l) || !find("r", o.r)) S.sideArt = {key, s: SESS, l: pick("l", o && o.l), r: pick("r", o && o.r)};
+  mineNow = S.sideArt;
   return S.sideArt;
 }
 function layer(a, w, H, cls){
@@ -21820,7 +21823,7 @@ function draw(fade){
     const old = fade && shown[side] && shown[side] !== a.k ? find(side, shown[side]) : null;
     el.style.width = w + "px";
     el.innerHTML = layer(a, w, H, "") + (old ? layer(old, w, H, "out") : "");
-    shown[side] = a.k; try{ localStorage.setItem("hs_sa2_" + side, a.k); }catch(e){}
+    shown[side] = a.k; if(typeof S !== "undefined" && S && S.year) try{ localStorage.setItem("hs_sa2_" + side, a.k); }catch(e){}   // 시작 화면 그림은 적지 않는다
   });
 }
 function tick(){ const was = {l: shown.l, r: shown.r}; const cur = want(); draw(!!(was.l || was.r) && (cur.l !== was.l || cur.r !== was.r)); }
