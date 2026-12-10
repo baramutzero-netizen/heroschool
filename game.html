@@ -2575,6 +2575,7 @@ html.ffop-pack.ffop-reveal #modalRoot [data-mon="mon_goddess"] img.monspr{
 .sroll .sr-role{color:#c9a46a;font-size:13px;letter-spacing:.1em;margin:0 0 8px;font-family:"Malgun Gothic",sans-serif}
 .sroll .sr-nm{font-size:23px;font-weight:700;line-height:1.4}.sroll .sr-nm.sm{font-size:17px;font-weight:400;line-height:1.65}
 .sroll .sr-note{font-size:11.5px;color:#a08a70;margin:-1px 0 8px;font-family:"Malgun Gothic",sans-serif;line-height:1.45}
+.sroll .sr-end .sr-copy{margin:14px 0 0;font-size:10.5px;opacity:.75}
 .sroll .sr-gy{margin-top:12px;color:#c9a46a}
 .sroll .sr-blk + .sr-blk{margin-top:28px}
 .sroll .sr-title{font-size:32px;font-weight:700;letter-spacing:.04em}.sroll .sr-sub{font-size:14px;color:#b59a7a;margin-top:6px}
@@ -18470,11 +18471,11 @@ function vmOf(st){
       const r = (st.relics || [])[i];
       return r ? {name: relicNameOf(r), grade: r.grade, score: relicScore(r), aff: relicAffSorted(relicAffEff(r, st)).map(a => ({n: a.n, v: relicValTxt(a), neg: a.v < 0}))} : null;   // 1017 — 128종 유물: 종류 이름 · 양날(음수)
     }),
-    passive: pas ? {n: pas.n, d: pas.d, grade: skGrade(st, "passive"), lv: skLevel(st, "passive"), icon: SKILL_ICON_PASSIVE[pj] || "", icon2: skIcon2("passive", skGrade(st, "passive"), pj)} : null,
+    passive: pas ? {n: pas.n, d: pas.d, grade: skGrade(st, "passive"), lv: skLevel(st, "passive"), icon: SKILL_ICON_PASSIVE[pj] || "", icon2: skIcon3("passive", skGrade(st, "passive"), pj)} : null,
     skills: skillsOf(st).map(sk => ({
       id: sk.id, name: sk.name, kind: sk.kind || "skill",
       kindLabel: sk.kind === "basic" ? "일반 공격" : sk.kind === "ult" ? "필살기" : "스킬",
-      txt: sk.txt, grade: skGrade(st, sk.id), lv: skLevel(st, sk.id), icon: SKILL_ICON_ART[sk.id] || "", icon2: skIcon2(sk.id, skGrade(st, sk.id)),
+      txt: sk.txt, grade: skGrade(st, sk.id), lv: skLevel(st, sk.id), icon: SKILL_ICON_ART[sk.id] || "", icon2: skIcon3(sk.id, skGrade(st, sk.id)),
       pow: Math.round(skPow(st, sk) * 100), target: targetLabel(sk.target), dur: skDur(st, sk),
       proc: sk.kind ? null : +(skProc(st, sk, st.ment.genius) * 100).toFixed(1)
     })),
@@ -28911,8 +28912,12 @@ const SKILL_ICON_V2 = {"P:archer": "assets/skill-icons-v2/archer/sniper", "P:bar
 const SKILL_ICON_V2_V = "d823617687";
 function skIcon2(id, grade, job){ const b = SKILL_ICON_V2[id === "passive" ? "P:" + job : id]; if(!b) return ""; const g = ["D", "C", "B", "A", "S", "EX"].includes(grade) ? grade : "D"; return b + "-" + g + ".webp?v=" + SKILL_ICON_V2_V; }
 /* SKICON_V2_END */
+/* SKICON_V3_START — 스킬 아이콘 v3 (1210 · tools/gen/patch/apply_skicon_v3.py 가 쓴다). 전투 밖 — 원소 테두리 없이 등급 테 2 칸 · 어두운 18 개는 배경만 밝게 */
+const SKILL_ICON_V3_V = "3488036efb";
+function skIcon3(id, grade, job){ const u = skIcon2(id, grade, job); return u ? u.replace("assets/skill-icons-v2/", "assets/skill-icons-v3/").replace(/\?v=.*$/, "?v=" + SKILL_ICON_V3_V) : ""; }
+/* SKICON_V3_END */
 function skillIconHtml(id, grade, passiveJob){
-  const v2 = skIcon2(id, grade, passiveJob);   // 1208 — 스킬 아이콘 v2 (34 × 34 한 장)
+  const v2 = skIcon3(id, grade, passiveJob);   // 1210 v3 (전투 밖) · 1208 — 스킬 아이콘 v2 (34 × 34 한 장)
   if(v2) return `<span class="skill-icon skv2" aria-hidden="true"><img class="skill-icon-v2" src="${v2}" alt="" decoding="async"></span>`;
   const art = id === 'passive' ? SKILL_ICON_PASSIVE[passiveJob] : SKILL_ICON_ART[id];
   if(!art) return '';
@@ -33203,7 +33208,7 @@ function mtRbExHtml(st){                                                 // 엑�
     if(!x){ out.push(`<button class="sk mt-exb emp${on}" data-mtex="${i}"><span class="ic mt-ic0" aria-hidden="true">+</span><span class="sn">빈 칸</span><span class="sl"></span></button>`); continue; }
     const G = SK_GRADE[mvG(x.mod)], c = MT_GC_PAGE[G] || MT_GC_PAGE.D;
     const art = x.cat === "passive" ? (typeof SKILL_ICON_PASSIVE !== "undefined" ? SKILL_ICON_PASSIVE[x.job] : "") : (typeof SKILL_ICON_ART !== "undefined" ? SKILL_ICON_ART[x.skillId] : "");
-    out.push(`<button class="sk mt-exb${on}" data-mtex="${i}"><span class="ic">${(v2 => v2 ? `<img class="v2" src="${esc(v2)}" alt="">` : `<img class="bg" src="${esc(SKILL_ICON_BG[G] || SKILL_ICON_BG.D)}" alt=""><img class="ar" src="${esc(art || "")}" alt=""><img class="fr" src="${esc(SKILL_ICON_FRAME[G] || SKILL_ICON_FRAME.D)}" alt="">`)(skIcon2(x.cat === "passive" ? "passive" : x.skillId, G, x.job))}`
+    out.push(`<button class="sk mt-exb${on}" data-mtex="${i}"><span class="ic">${(v2 => v2 ? `<img class="v2" src="${esc(v2)}" alt="">` : `<img class="bg" src="${esc(SKILL_ICON_BG[G] || SKILL_ICON_BG.D)}" alt=""><img class="ar" src="${esc(art || "")}" alt=""><img class="fr" src="${esc(SKILL_ICON_FRAME[G] || SKILL_ICON_FRAME.D)}" alt="">`)(skIcon3(x.cat === "passive" ? "passive" : x.skillId, G, x.job))}`
       + `</span><span class="sn" style="color:${c}">${esc(x.name)}</span>`
       + `<span class="sl"><b class="num" style="color:var(--ink)">Lv.${exLv(st, x)}/${exCapOf(x)}</b> · <b style="color:${c}">${G}</b></span></button>`);
   }
@@ -37404,7 +37409,8 @@ const GRAD_CRED_MUSIC = [["A School for Heroes", "title"], ["The Demon King's Ad
 const GRAD_CRED_SOUND = [["Sound Effects", "ElevenLabs", "skills · battle · story"], ["Voice", "ElevenLabs", "tournament commentary · announcer"]];
 const GRAD_CRED_FONTS = [/*no-i18n*/"고운바탕 Gowun Batang", /*no-i18n*/"고운돋움 Gowun Dodum", /*no-i18n*/"나눔명조 Nanum Myeongjo", /*no-i18n*/"나눔손글씨 붓 · 펜", /*no-i18n*/"물마루 Mulmaru", /*no-i18n*/"갈무리 Galmuri", /*no-i18n*/"HS봄바람체 2.1", "Jacquard 12", "IBM Plex Sans KR · Mono"];
 const GRAD_CRED_TECH = [["Pixel Effects", "pixelfx", "patch-gg · MIT License"], ["Engine", "HTML5 · JavaScript · Electron", "PC build · MIT License"]];
-const GRAD_CRED_THANKS = [/*no-i18n*/"Tentarc", /*no-i18n*/"Kein", /*no-i18n*/"할랑", /*no-i18n*/"늑대야", /*no-i18n*/"와룡몬", /*no-i18n*/"에네빌", /*no-i18n*/"그리프", /*no-i18n*/"썩은초콜릿", /*no-i18n*/"키안시아", /*no-i18n*/"무래기", /*no-i18n*/"aple", /*no-i18n*/"수면마취제", /*no-i18n*/"모루", /*no-i18n*/"코로돈", /*no-i18n*/"MOMO", /*no-i18n*/"루일", /*no-i18n*/"팤씨", /*no-i18n*/"투네이션 2군 일동", /*no-i18n*/"테트로미논", /*no-i18n*/"Badbeans"];
+const GRAD_CRED_THANKS = [/*no-i18n*/"Tentarc", /*no-i18n*/"Kein", /*no-i18n*/"할랑", /*no-i18n*/"늑대야", /*no-i18n*/"와룡몬", /*no-i18n*/"에네빌", /*no-i18n*/"그리프", /*no-i18n*/"썩은초콜릿", /*no-i18n*/"키안시아", /*no-i18n*/"무래기", /*no-i18n*/"aple", /*no-i18n*/"수면마취제", /*no-i18n*/"모루", /*no-i18n*/"코로돈", /*no-i18n*/"MOMO", /*no-i18n*/"루일", /*no-i18n*/"팤씨", /*no-i18n*/"투네이션 2군 일동", /*no-i18n*/"테트로미논"];
+const GRAD_CRED_PUB = /*no-i18n*/"BADBEANS CO., LTD.", GRAD_CRED_COPY = /*no-i18n*/"© 2026 BADBEANS CO., LTD. All rights reserved.";   /* 1210 사용자 — 퍼블리셔는 Special Thanks 에서 빼서 따로 (Published by) */
 function gradCreditsHtml(){
   return `<div class="gr-cred">
     ${GRAD_CRED_ROLES.map(([r, n])=> `<div class="cr-blk"><div class="cr-role">${esc(r)}</div><div class="cr-name">${esc(n)}</div></div>`).join("")}
@@ -37414,8 +37420,9 @@ function gradCreditsHtml(){
     <div class="cr-blk"><div class="cr-role">Fonts</div>${GRAD_CRED_FONTS.map(n=> `<div class="cr-name sm">${esc(n)}</div>`).join("")}</div>
     ${GRAD_CRED_TECH.map(([r, n, w])=> `<div class="cr-blk"><div class="cr-role">${esc(r)}</div><div class="cr-name sm">${esc(n)}</div><div class="cr-note">${esc(w)}</div></div>`).join("")}
     <div class="cr-blk"><div class="cr-role">Special Thanks</div>${GRAD_CRED_THANKS.map(n=> `<div class="cr-name sm">${esc(n)}</div>`).join("")}</div>
+    <div class="cr-blk"><div class="cr-role">Published by</div><div class="cr-name">${esc(GRAD_CRED_PUB)}</div></div>
     <div class="cr-blk cr-you"><div class="cr-name">and You</div><div class="cr-thx">플레이해 주셔서 감사합니다</div></div>
-    <div class="cr-blk cr-last"><div class="cr-thx">용사들의 이야기는 계속됩니다.</div></div>
+    <div class="cr-blk cr-last"><div class="cr-thx">용사들의 이야기는 계속됩니다.</div><div class="cr-note">${esc(GRAD_CRED_COPY)}</div></div>
   </div>`;
 }
 function gradCeremony(c){
@@ -38123,7 +38130,7 @@ function skillUpModal(sid){
       if(!applySkillUp(st,o)){busy=false;return;}
       st.skOpts=null;delete st.skFree;save();finished=true;   // 1102 넷째 — 다음 선택에서 다시 무료 초기화 한 번 (MTREE)
       scene.innerHTML=skChoiceSuccessHtml(st,d,nm);skChoiceLayoutApply(scene);sfxPlay('suc_done');   // 1013 — 완료 화면도 배치표(SK_CHOICE_LAYOUT)대로 · 1014 완료 소리
-      scene.querySelector('.suc-done').onclick=()=>{if(!scene.isConnected)return;closeModal();render();if(st.sp>0)skillUpModal(sid);};scene.querySelector('.suc-done').focus();
+      scene.querySelector('.suc-done').onclick=()=>{if(!scene.isConnected)return;closeModal();if(window.RBK&&RBK.isOpen&&RBK.isOpen())RBK.state.want=true;render();if(st.sp>0)skillUpModal(sid);};   /* 1210 — 연달아 강화해도 열린 명부 책을 매번 다시 그린다 (예전엔 첫 강화 뒤 한 번만) */scene.querySelector('.suc-done').focus();
     };
     fan.onclick=()=>{
       if(busy||finished||(count()<1&&!free())||!(st.sp>0)||!scene.isConnected)return;
@@ -59567,6 +59574,7 @@ function pages(sk){
     font: P(blk("Fonts", names(GRAD_CRED_FONTS))),
     tech: P(GRAD_CRED_TECH.map(([r, n, w]) => blk(H(r), `<div class="sr-nm sm">${H(n)}</div><div class="sr-note">${H(w)}</div>`)).join("")),
     thx1: P(blk("Special Thanks", `<div class="sr-cols">${names(TH.slice(0, h))}</div>`)), thx2: P(blk("Special Thanks", `<div class="sr-cols">${names(TH.slice(h))}</div>`)),
+    pub: P(blk("Published by", `<div class="sr-nm">${H(GRAD_CRED_PUB)}</div>`)),
     acad: P(blk("Academy", `<div class="sr-title" style="font-size:28px">${H(S.acadName || "")}</div>`)
       + (F.length ? blk("First Students", `<div class="sr-nm sm">${F.map(f => H(f.n)).join(" · ")}</div><div class="sr-note">${yrName(1)} ${PHASES.spring.n} 입학</div>`) : "")),
     grads: gradPages.map(pg => P(blk("Graduates", pg.map(([y, L]) => `<div class="sr-note sr-gy">${y}</div><div class="sr-cols">${names(L)}</div>`).join("")))),
@@ -59603,7 +59611,7 @@ function play(o, done){
     ["hands", [P.theme], "L"], ["gate", [me.open], "L"], ["guild2", [P.staff], "L"], ["guild3", [me.fr], "L"],
     ["summer", [me.boss], "R"], ["sparkler1", [me.camp], "R"], ["sparkler2", [P.mus1, P.mus2], "R"], ["fall-px", [me.win0], "R"],
     ["winter", [me.win1], "L"], ["valentine1", [P.mus3, P.sound], "L"], ["valentine2", [me.gt], "L"], ["valentine3", [me.win2], "L"],
-    ["winter3", [me.grad], "L"], ["s1-lure", [P.icon, P.font], "R"], ["s2-reveal", [P.tech], "R"], ["s4-founders", [P.thx1], "R"], ["s3-aak", [P.thx2], "R"]
+    ["winter3", [me.grad], "L"], ["s1-lure", [P.icon, P.font], "R"], ["s2-reveal", [P.tech], "R"], ["s4-founders", [P.thx1], "R"], ["s3-aak", [P.thx2, P.pub], "R"]
   ];
   const MEMS = ["mont-a", "mont-b", "mont-c"], LAST = ["spring", [P.acad], "L"], GRAVE = ["grave", P.grads.concat([P.head]), "R"];
   const root = document.createElement("div");
@@ -59612,6 +59620,7 @@ function play(o, done){
   root.innerHTML = `<div class="sr-stage"></div>
     <div class="sr-end"><img src="assets/title-art/shield-staff-woodcut.webp" alt=""><div class="sr-nm">and You</div><div class="sr-sub">플레이해 주셔서 감사합니다</div>
       <div class="sr-sub sr-cont">용사들의 이야기는 계속됩니다.</div>
+      <div class="sr-note sr-copy">${H(GRAD_CRED_COPY)}</div>
       <div class="sr-soc"><a data-l="discord" title="Discord"><img src="assets/social/discord-white.svg" alt="Discord"></a><a data-l="x" title="X"><img src="assets/social/x-logo.svg" alt="X"></a></div>
       ${window.COMM && !window.hsDesk && location.protocol !== "app:" ? `<div class="sr-wish">${COMM.wishBtn("staffroll", "sr-wbtn")}</div>` : ""}
       <div class="sr-go">▶</div></div>
