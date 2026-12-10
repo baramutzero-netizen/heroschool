@@ -37404,7 +37404,7 @@ const GRAD_CRED_MUSIC = [["A School for Heroes", "title"], ["The Demon King's Ad
 const GRAD_CRED_SOUND = [["Sound Effects", "ElevenLabs", "skills · battle · story"], ["Voice", "ElevenLabs", "tournament commentary · announcer"]];
 const GRAD_CRED_FONTS = [/*no-i18n*/"고운바탕 Gowun Batang", /*no-i18n*/"고운돋움 Gowun Dodum", /*no-i18n*/"나눔명조 Nanum Myeongjo", /*no-i18n*/"나눔손글씨 붓 · 펜", /*no-i18n*/"물마루 Mulmaru", /*no-i18n*/"갈무리 Galmuri", /*no-i18n*/"HS봄바람체 2.1", "Jacquard 12", "IBM Plex Sans KR · Mono"];
 const GRAD_CRED_TECH = [["Pixel Effects", "pixelfx", "patch-gg · MIT License"], ["Engine", "HTML5 · JavaScript · Electron", "PC build · MIT License"]];
-const GRAD_CRED_THANKS = [/*no-i18n*/"Tentarc", /*no-i18n*/"Kein", /*no-i18n*/"할랑", /*no-i18n*/"늑대야", /*no-i18n*/"와룡몬", /*no-i18n*/"에네빌", /*no-i18n*/"그리프", /*no-i18n*/"썩은초콜릿", /*no-i18n*/"키안시아", /*no-i18n*/"무래기", /*no-i18n*/"aple", /*no-i18n*/"수면마취제", /*no-i18n*/"모루", /*no-i18n*/"코로돈", /*no-i18n*/"MOMO", /*no-i18n*/"루일", /*no-i18n*/"팤씨", /*no-i18n*/"투네이션 2군 일동", /*no-i18n*/"Badbeans"];
+const GRAD_CRED_THANKS = [/*no-i18n*/"Tentarc", /*no-i18n*/"Kein", /*no-i18n*/"할랑", /*no-i18n*/"늑대야", /*no-i18n*/"와룡몬", /*no-i18n*/"에네빌", /*no-i18n*/"그리프", /*no-i18n*/"썩은초콜릿", /*no-i18n*/"키안시아", /*no-i18n*/"무래기", /*no-i18n*/"aple", /*no-i18n*/"수면마취제", /*no-i18n*/"모루", /*no-i18n*/"코로돈", /*no-i18n*/"MOMO", /*no-i18n*/"루일", /*no-i18n*/"팤씨", /*no-i18n*/"투네이션 2군 일동", /*no-i18n*/"테트로미논", /*no-i18n*/"Badbeans"];
 function gradCreditsHtml(){
   return `<div class="gr-cred">
     ${GRAD_CRED_ROLES.map(([r, n])=> `<div class="cr-blk"><div class="cr-role">${esc(r)}</div><div class="cr-name">${esc(n)}</div></div>`).join("")}
@@ -40595,7 +40595,7 @@ function openBattle(res, opt, onDone){ window.LV_SHOW_RES = res;   /* 레버 —
     const ae = uEl(a);
     if(!stage || !cam || !ae) return true;
     /* 정신력 시험 (1015 — 체크포인트 ②) — 이 행동에서 의식 저하 선 아래로 맞아 기절 · 기상이 나온 학생. 그 DOWN · 기상 이름은 시험이 끝날 때 보인다 */
-    const tests = []; for(let q=j; q<=e; q++){ const t = res.frames[q].test; if(t && uids.includes(t.u) && !tests.some(x=> x.u === t.u)) tests.push(t); }
+    const tests = []; for(let q=j; q<=e; q++){ const t = res.frames[q].test; if(t && uids.includes(t.u) && !tests.some(x=> x.u === t.u) && !(t.k === "hero" && LF.units && LF.units[uids.indexOf(t.u)] && !LF.units[uids.indexOf(t.u)].alive)) tests.push(t); }   // 1210 — 기상 뒤 같은 차례에 쓰러졌으면 기상 연출 · 대사를 건너뛴다
     const faintT = new Set(tests.filter(t=> t.k === "faint").map(t=> t.u));
     const pops = []; for(let q=j; q<=e; q++) (res.frames[q].pop||[]).forEach(x=>{ if(x.k === "hero" || (x.k === "die" && faintT.has(x.u))) return; pops.push(x); });
     const sideOf = u=> (names[uids.indexOf(u)]||{}).side;
@@ -63042,7 +63042,7 @@ function scan(j, cam){
   // 연속 행동 — 차례(기술 외침 call 이 있는 장)마다 편을 적어 두고, 앞 차례와 같은 편이면 (어느 편이든)
   if(F.call && actor){ if(b.turnSide === aside) evs.push("C10"); b.turnSide = aside; }
   // 정신력 시험 — 기상 · 기절 (어느 편이든 · 스타일리시는 시험 연출이 끝난 줌아웃에 · 심플은 바로)
-  if(F.test && uids.includes(F.test.u)) an.push(F.test.k === "hero" ? "C11" : "C12");
+  if(F.test && uids.includes(F.test.u) && !(F.test.k === "hero" && res.frames.slice(j + 1, actOf(res, j)[1] + 1).some(f=> (f.pop || []).some(x=> x.k === "die" && x.u === F.test.u)))) an.push(F.test.k === "hero" ? "C11" : "C12");   // 1210 — 기상 뒤 같은 차례에 쓰러졌으면 '일어섰습니다' 중계도 없다
   // 회피 — 공격이 연달아 빗나감 (MISS 두 번 · 사이에 맞으면 다시)
   if(actor && (F.pop || []).length){
     if((F.pop || []).some(x => x.k === "miss" && sideOf(x.u) !== aside)){ b.miss = (b.miss | 0) + 1; if(b.miss >= TC_RULE.missRun){ an.push("A06"); b.miss = 0; } }
