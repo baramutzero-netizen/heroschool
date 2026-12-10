@@ -2613,8 +2613,6 @@ html.ffop-pack.ffop-reveal #modalRoot [data-mon="mon_goddess"] img.monspr{
 .sroll .sr-soc{display:flex;gap:16px;margin-top:22px;opacity:0;transition:opacity 1.2s;pointer-events:none}.sroll.soc .sr-soc{opacity:.75;pointer-events:auto}
 .sroll .sr-soc a{display:grid;place-items:center;width:34px;height:34px;border:1px solid #efe3cf44;border-radius:7px;cursor:pointer}.sroll .sr-soc a:hover{border-color:#efe3cfaa}
 .sroll .sr-soc img{width:17px;height:17px;object-fit:contain}
-.sroll .sr-wish{margin-top:14px;opacity:0;transition:opacity 1.2s;pointer-events:none}.sroll.soc .sr-wish{opacity:1;pointer-events:auto}
-.sroll .sr-wbtn{display:inline-block;padding:7px 16px;border:1px solid #efe3cf88;border-radius:6px;color:#efe3cf;text-decoration:none;font-size:14px;background:#efe3cf14}.sroll .sr-wbtn:hover{background:#efe3cf2a;border-color:#efe3cf}
 .sroll .sr-go{margin-top:18px;font-size:13px;color:#b59a7a;opacity:0;transition:opacity 1s}.sroll.done .sr-go{opacity:.8;animation:srGo 1.6s ease-in-out infinite}
 @keyframes srGo{0%,100%{opacity:.35}50%{opacity:.9}}
 .sroll .sr-skip{position:absolute;right:14px;bottom:12px;font:12px "Malgun Gothic",sans-serif;background:#2c2119cc;color:#f0e2cc;border:1px solid #5a4330;border-radius:6px;padding:5px 12px;cursor:pointer;opacity:.55;transition:opacity .2s}
@@ -59622,12 +59620,10 @@ function play(o, done){
       <div class="sr-sub sr-cont">용사들의 이야기는 계속됩니다.</div>
       <div class="sr-note sr-copy">${H(GRAD_CRED_COPY)}</div>
       <div class="sr-soc"><a data-l="discord" title="Discord"><img src="assets/social/discord-white.svg" alt="Discord"></a><a data-l="x" title="X"><img src="assets/social/x-logo.svg" alt="X"></a></div>
-      ${window.COMM && !window.hsDesk && location.protocol !== "app:" ? `<div class="sr-wish">${COMM.wishBtn("staffroll", "sr-wbtn")}</div>` : ""}
       <div class="sr-go">▶</div></div>
     ${seen ? `<button class="sr-skip" type="button">건너뛰기</button>` : ""}`;
   document.body.appendChild(root);
   const stage = root.querySelector(".sr-stage"), endEl = root.querySelector(".sr-end");
-  root.querySelectorAll(".sr-wish a").forEach(a => a.addEventListener("click", e => e.stopPropagation()));   /* 찜하기 — 누르면 끝 화면이 닫히지 않게 (웹판만 · COMM.wishBtn) */
   root.querySelectorAll(".sr-soc a").forEach(a => { const u = LINKS[a.dataset.l]; a.onclick = e => { e.stopPropagation(); if(u) window.open(u, "_blank", "noopener"); }; });
   try{ audFadeOut(1.2); }catch(e){}
   const au = new Audio(); au.preload = "auto";
