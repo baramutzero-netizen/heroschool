@@ -41452,9 +41452,40 @@ function lkwMeasure(url){
     im.src = url;
   });
 }
+/* 1210 LKSCALE — 락커룸 학생 그림만 전투판과 같은 직업 배율로 (상담창 · 스카우트는 그대로 · apply_lkscale.py).
+   cslwSprUrl 과 같은 셈 — 대기 네 장을 128 칸으로 · 다만 발밑(sprBox)을 축으로 k 배로 그린 뒤 #111 테두리를 다시 두른다 */
+const LKW_JS = {};
+function lkwJobSpr(st, u){
+  if(!u) return u;
+  let k = 1; try{ k = Math.min(1, charScaleOf(st.job, "bf") / CHAR_LOOK.k); }catch(e){ k = 1; }   // 줄이기만 (키우면 128 칸 위로 잘린다 — 암살자 · 마검사는 그대로)
+  if(Math.abs(k - 1) < .001) return u;
+  const ji = SPR_IDX[st.job], pi = sprPalOf(st), key = ji + "|" + pi + "|" + k;
+  if(LKW_JS[key]) return LKW_JS[key];
+  const W = 128, n = Math.max(1, sprN(st.job, 0)), b = (typeof sprBox === "function" && sprBox(st.job)) || {cx: .5, fy: .66}, ax = b.cx * 256, ay = b.fy * 256;
+  const cv = document.createElement("canvas"); cv.width = W * 4; cv.height = W;
+  const g = cv.getContext("2d", {willReadFrequently: true}); g.imageSmoothingEnabled = false;
+  for(let f = 0; f < 4; f++){
+    const cell = sprCellCv(ji, pi, 0, f % n); if(!cell) return u;
+    g.save(); g.beginPath(); g.rect(f * W, 0, W, W); g.clip();
+    g.setTransform(k, 0, 0, k, f * W + (ax - 64) - k * ax, (ay - 56) - k * ay); g.drawImage(cell, 0, 0); g.restore();
+  }
+  const w4 = W * 4, im = g.getImageData(0, 0, w4, W), d = im.data, m = new Uint8Array(w4 * W);
+  for(let i = 0; i < m.length; i++){ m[i] = d[i * 4 + 3] >= 128 ? 1 : 0; if(!m[i]) d[i * 4 + 3] = 0; else d[i * 4 + 3] = 255; }
+  for(let y = 0; y < W; y++) for(let x = 0; x < w4; x++){
+    const i = y * w4 + x; if(m[i]) continue;
+    const x0 = x - x % W; let on = 0;
+    for(let dy = -1; dy <= 1 && !on; dy++){ const yy = y + dy; if(yy < 0 || yy >= W) continue;
+      for(let dx = -1; dx <= 1; dx++){ const xx = x + dx; if(xx >= x0 && xx < x0 + W && m[yy * w4 + xx]){ on = 1; break; } } }
+    if(on){ d[i * 4] = 17; d[i * 4 + 1] = 17; d[i * 4 + 2] = 17; d[i * 4 + 3] = 255; }
+  }
+  g.putImageData(im, 0, 0);
+  const top = new Int16Array(W).fill(W);
+  for(let f = 0; f < 4; f++) for(let x = 0; x < W; x++) for(let y = 0; y < top[x]; y++){ if(d[(y * w4 + f * W + x) * 4 + 3] > 0){ top[x] = y; break; } }
+  return (LKW_JS[key] = {url: cv.toDataURL(), top});
+}
 async function lkwMeta(st, run){
   for(let t = 0; t < 30 && sprHas(st.job); t++){                  // 도트 시트를 기다린다 (최대 3초)
-    const u = cslwSprUrl(st);
+    const u = lkwJobSpr(st, cslwSprUrl(st));   // 1210 LKSCALE — 직업 배율
     if(u){
       let m = LKW.meta.get(u.url);
       if(!m){ m = await lkwMeasure(u.url); if(m) LKW.meta.set(u.url, m); }
