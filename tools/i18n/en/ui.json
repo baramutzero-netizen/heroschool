@@ -2771,5 +2771,7 @@
  "아이들이 학원을 돕겠다고 의뢰까지 나서겠다니…": "The kids want to take on errands just to help the academy…",
  "마음은 고맙지만, 무리하지 않게 내가 정해 줘야겠지.": "I appreciate it, but I should be the one deciding so they don't overdo it.",
  "개인 행동을 의뢰로 바꾸면, 훈련 대신 의뢰를 나가서 보수를 벌어 올 거야.": "If I switch their Afternoon Activity to Errands, they'll head out on errands instead of training and bring back pay.",
- "학생의 개인 행동을 눌러 의뢰로 바꿔 보세요.": "Tap a student's Afternoon Activity to switch it to Errands."
+ "학생의 개인 행동을 눌러 의뢰로 바꿔 보세요.": "Tap a student's Afternoon Activity to switch it to Errands.",
+ "자금 부족": "No funds",
+ "자금이 모자라 {0} 대신 오전은 휴식했다 (오후 일과는 그대로)": "Not enough funds, so the morning was Rest instead of {0} (afternoon unchanged)"
 }

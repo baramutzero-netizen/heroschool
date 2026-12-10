@@ -1847,7 +1847,13 @@ html[data-cmk-side="r"] .card .ceff{text-align:left}
 /* 경과 보고 — 학생마다 효과 캔버스 (학생 단추 안 · 장면 시간을 따라 그린다) · 요일 칸 표식 */
 .dr-student > .cmk-fx{position:absolute;left:-60%;top:-110%;width:220%;height:230%;pointer-events:none;z-index:6}
 .dr-days button > .cmk-day{position:absolute;right:8px;bottom:7px;width:24px;height:24px;image-rendering:pixelated}
-@media (max-width:600px){.dr-days button > .cmk-day{display:none}}   /* 폰 — 요일 칸이 좁아 훈련 이름을 가린다 */
+@media (max-width:600px){.dr-days button > .cmk-day{display:none}}
+/* 1211 — 자금 부족 날 요일 칸 (mockups/report-nofund) */
+.dr-days .nofund strong s{color:#c9a49a;text-decoration-thickness:1.5px;text-decoration-color:#ff9a86}
+.dr-days .nofund strong b{font-weight:normal;color:#9bd8b4;margin:0 3px}
+.dr-days .nofund .dr-nf{display:inline-flex;align-items:center;gap:4px;margin-top:5px;padding:2px 6px 1px;font-size:10.5px;line-height:1.3;color:#ffe3dc;background:#8e2c2c;box-shadow:inset 0 0 0 1px #d9604f,1px 2px 0 #0007}
+.dr-days .nofund .dr-nf i{flex:none;width:8px;height:8px;border-radius:50%;background:#ffd36a;box-shadow:inset -1px -1px 0 #b5822c}
+@media (max-width:600px){.dr-days .nofund .dr-nf{font-size:9px;padding:1px 4px}.dr-days .nofund .dr-nf i{display:none}}   /* 폰 — 요일 칸이 좁아 훈련 이름을 가린다 */
 /* CMARK_CSS_END */
 /* PXLMAP_CSS_START — 1206 경과 보고 새 맵 16종 (apply_pxlmap.py): 학생 층을 한 겹으로 묶고(소품 · 학생의 깊이 순서가 이 안에서만 겨룬다) 예전 손님 · 원장님 그림은 감춘다 */
 #drStudents{position:absolute;inset:0;z-index:1;isolation:isolate}
@@ -5099,6 +5105,25 @@ html:not([data-bf-grid="on"]) .bf-slot{opacity:0}
 .pop.hero{color:#FFD35A;font-size:18px;letter-spacing:.04em;font-family:"Mulmaru",sans-serif;font-weight:400}
 /* 기절 — 흑백 */
 .bf-stage .bf-unit.hr-faint canvas.spr{filter:grayscale(.85) brightness(.75);transition:filter .6s ease}
+/* 1211 사용자 제보 '죽은 애가 체력이 남아 있음' — 기절(쓰러졌는데 체력이 남음 · ko): 누운 몸 위에 노란 별 셋이 돈다 · 이름표 옆 빨간 '기절' (mockups/faint-mark).
+   쓰러진 유닛은 통째로 반투명(.unit.dead) — 기절은 통째 대신 자식마다 반투명으로 해서 별 · 표는 또렷하게 */
+.bf-stage .unit.dead.ko{opacity:1}
+.bf-stage .unit.ko .sprwrap{position:relative}
+.bf-stage .unit.dead.ko > :not(.bf-name):not(.sprwrap){opacity:.5}
+.bf-stage .unit.dead.ko > .sprwrap > :not(.ko-stars){opacity:.5}
+.bf-stage .unit.dead.ko .bf-name > :not(.ko-tag){opacity:.5}
+.bf-stage .unit.dead.ko .bf-name{color:rgba(255,255,255,.5)}
+.bf-stage .ko-tag{display:inline-block;margin-left:4px;padding:0 4px;font-style:normal;font-size:.9em;line-height:1.3;color:#fff1ea;background:#a3302a;box-shadow:inset 0 0 0 1px #e0705f;vertical-align:1px}
+.bf-stage .ko-stars{position:absolute;left:50%;top:44%;width:64px;height:26px;margin:-26px 0 0 -32px;pointer-events:none;z-index:3}
+.bf-stage .ko-stars i{position:absolute;width:12px;height:12px;background:#ffe27a;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+  filter:drop-shadow(0 0 1px #5a2a08) drop-shadow(1px 1px 0 #5a2a08);animation:koOrbit 1.2s linear infinite}
+.bf-stage .ko-stars i:nth-child(2){animation-delay:-.4s}.bf-stage .ko-stars i:nth-child(3){animation-delay:-.8s}
+@keyframes koOrbit{0%{left:0;top:9px;transform:scale(1)}25%{left:26px;top:15px;transform:scale(1.25)}50%{left:52px;top:9px;transform:scale(1)}75%{left:26px;top:2px;transform:scale(.7);opacity:.6}100%{left:0;top:9px;transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){.bf-stage .ko-stars i{animation:none}.bf-stage .ko-stars i:nth-child(1){left:0;top:9px}.bf-stage .ko-stars i:nth-child(2){left:26px;top:15px}.bf-stage .ko-stars i:nth-child(3){left:52px;top:9px}}
+/* 쿼터뷰(원정 · 대회) — 이름표는 숨고 레벨 칸만 보인다: '기절' 표는 체력 줄 바로 아래 가운데 · 별은 몸 위로 조금 크게 */
+.tournament-quarter .bf-stage.bf-stage .bf-unit.ko > .bf-name .ko-tag{visibility:visible;position:absolute;left:50%;top:calc(100% + 3px);transform:translateX(-50%);margin:0;font-size:11px;line-height:14px;white-space:nowrap}
+.tournament-quarter .bf-stage .ko-stars{top:56%;transform:scale(1.4)}
+.lv-info .bth-ko{display:inline-block;margin-left:6px;padding:0 5px;font-style:normal;font-size:.86em;line-height:1.45;color:#fff1ea;background:#a3302a;box-shadow:inset 0 0 0 1px #d9604f;vertical-align:1px}
 /* 말풍선 — 전투판 위(카메라 밖)에 띄운다. 모양은 게임 .bf-speech (성격별 글꼴 · 테두리) */
 .hr-say{position:absolute;z-index:600;width:0;height:0;pointer-events:none}
 .bf-stage .hr-say .bf-speech{bottom:6px;font-size:15px;line-height:1.35;max-width:230px;white-space:normal;animation:hrSay .25s cubic-bezier(.2,1.5,.4,1)}
@@ -10604,7 +10629,7 @@ const BSPEEDS = [440, 280, 120, 93];          // ×0.5 · ×1 · ×2 · ×3 (093
 const OPT_FIELD_PASTEL = false;     // 전투 배경 파스텔 필터 켜고 끄기
 const OPT_XFER_FILE    = true;      // 이어하기 — 파일로 내보내기 · 파일에서 불러오기 (1210 사용자 — 체험판 세이브를 정식판으로 옮기는 길 · 서버 · 만료 없음)
 const OPT_PIXEL_FONT   = false;     // 도트 폰트 켜고 끄기 (1004 — 숨긴 동안은 모두 기본값: 켬)
-const OPT_BATTLE_CAM   = true;      // 전투 연출 심플 · 스타일리시 (1004 숨김 → 1022 다시 보임 — 사용자 · 기본값은 스타일리시)
+const OPT_BATTLE_CAM   = false;     // 전투 연출 심플 · 스타일리시 (1004 숨김 → 1022 다시 보임 → 1210 사용자 '전투 연출 옵션 제거 · 심플이면 스타일리시로' — 숨기면 저장값을 무시해 모두 스타일리시 · 좁은 화면은 그대로 심플로 돈다)
 const OPT_BF_GRID      = false;     // 전투 배치 격자 켜고 끄기 (1029 열넷째 숨김 — OPTHIDE · 숨긴 동안은 기본값: 끔 · 시작 화면 설정에서도)
 const OPT_BSPEED_ALL   = false;     // 전투 재생 속도 ×0.5 · ×3 (1029 열다섯째 숨김 — 숨긴 동안은 ×1 · ×2 만: 설정 · 전투 화면 · 시작 화면 설정 · 저장된 ×0.5 · ×3 은 ×1 — PC 판과 같다)
 if(!OPT_BSPEED_ALL) BSPEEDS.splice(0, BSPEEDS.length, 280, 120);
@@ -12304,7 +12329,7 @@ function newGame(name){
   S = {
     v:1, lgid:lgNew || leagueGenId(), acadName: name || (pick(ACAD)+" 용사 학원"),
     master:{name:"마스터", lead:0, info:0, net:0, pts:0},   // 1022 — 마스터 육성 포인트는 0 에서 시작 (사용자 '게임 처음 시작 시 마스터 육성 포인트는 0으로' · 예전 6) · 여름 합숙 뒤 grantMasterPts 로 받는다
-    tier:1, fame:0, gold:3000, sp:0, debt:DIFFS.normal.debt, debt0:DIFFS.normal.debt, debtV:1, bank:{repay:0}, jobUnlock:0, actUnlock:0, townLock:1, jobN:{}, jobEv:{}, jobW:{}, jobGr:{}, diet:"plain",
+    tier:1, fame:0, gold:5000, sp:0,   /* 1210 사용자 — 시작 자금 3천 → 5천 (빠듯하다) */  debt:DIFFS.normal.debt, debt0:DIFFS.normal.debt, debtV:1, bank:{repay:0}, jobUnlock:0, actUnlock:0, townLock:1, jobN:{}, jobEv:{}, jobW:{}, jobGr:{}, diet:"plain",
     year:1, phase:"spring", week:0,
     students:[], graduates:[], log:[],
     facil:{expand:0,gym:0,hall:0,chapel:0,infirm:0,library:0,arena:0,counsel:0}, facilV:FACIL_VER, skgV:SKG_VER, shopUnlock:0,
@@ -13282,7 +13307,7 @@ function weekReport(R, part){
     FIN = null;
   }
   showReport({snap:R.snap, startWeek:R.startWeek, ranTo:ranTo, startPhase:R.startPhase, startYear:R.startYear,
-    acts: R.days.map(c=>({n:(TR[c.t]||TR.free).n, c:cardColor(c).c})),
+    acts: R.days.map((c,i)=>({n:(TR[c.t]||TR.free).n, c:cardColor(c).c, nf:(R.noFund||[]).includes(i)})),   /* 1211 nf — 자금 부족으로 오전이 휴식이 된 날 (요일 칸에 표시) */
     daylog: DAYLOG.slice(), scenes: R.scenes || [],
     gold:S.gold-R.g0, fame:S.fame-R.f0, relics:(S.relicPool||[]).length-R.r0, fin,
     startDay: R.playFrom|0, jobShown: !!R.jobShown, onJob: ()=>{ R.jobShown = true; }, part: part || null});
@@ -13632,6 +13657,9 @@ function reportSceneShell(records, dlg, plan){
     <nav class="dr-days" aria-label="요일 선택">${DAY_N.slice(0,5).map((n,d)=>{
       const list=scenes.filter(s=>s.day===d), first=list[0];
       const pl=!first && plan ? plan[d] : null;   // 아직 오지 않은 요일 (원정 대기 중 · 1003)
+      /* 1211 — 자금 부족 날: 원래 일과에 취소선 → 휴식 · 빨간 '자금 부족' 표 (보너스 자리) · 마우스를 올리면 까닭 (mockups/report-nofund) */
+      const nf=first && plan && plan[d] && plan[d].nf ? plan[d] : null;
+      if(nf)return `<button type="button" class="nofund" data-dr-day="${d}" style="--day-color:${nf.c}" title="${esc(`자금이 모자라 ${nf.n} 대신 오전은 휴식했다 (오후 일과는 그대로)`)}"><span>${n}요일 <i></i></span><strong><s>${esc(nf.n)}</s><b>→</b>${esc(TR.rest.n)}</strong><div class="dr-nf"><i></i>자금 부족</div></button>`;
       return `<button type="button" data-dr-day="${d}" style="--day-color:${first?.color||pl?.c||cardColor(first?.trainingId).c}" ${!first?"disabled":""}><span>${n}요일 <i></i></span><strong>${esc(first?.training||pl?.n||"기록 없음")}</strong>${window.CMK? CMK.dayIc((list.find(x=>x.mark)||{}).mark) : ""}${first?.bonus?`<em>+${Math.round(first.bonus*100)}%</em>`:""}</button>`;
     }).join("")}</nav>
     <div class="dr-field-frame">
@@ -23219,12 +23247,13 @@ const HX = window.HITFX = {hit, tick, on, opt: OPT, hold: null, live: ST};
    · 장 기록(runBattle snap)의 효과에 값을 더했다 — t 남은 턴 · v 값 · m 방식(mul 비율 · add 더하기) · sts 여러 능력치 · rg 지속 회복 · tu 도발한 유닛 (apply_bthv HOOKS)
    · 시험 tools/gen/sim/bthv_check.py */
 (() => {
-const BTHV_T = {hp: "체력", sh: "보호막", buff: "버프", debuff: "디버프", down: "쓰러짐", all: "모든 능력", dot: "지속 피해", regen: "지속 회복", taunt: "공격 대상", calm: "침착성"};
+const BTHV_T = {hp: "체력", ko: "기절", sh: "보호막", buff: "버프", debuff: "디버프", down: "쓰러짐", all: "모든 능력", dot: "지속 피해", regen: "지속 회복", taunt: "공격 대상", calm: "침착성"};
 /* 상자 CSS (명부 책 RBK.css 다음). 1029 넷째 — 구분선 없이 칸(머리 · 체력 · 버프 · 디버프) 사이만 살짝(8px) 띄운다 (명부 상자의 점선 — 칸 위 · 줄 아래 — 를 뺐다) ·
    체력 % 는 그 유닛 체력 막대 색의 진한 쪽 (PXGAUGE — 보통 --pxg-hp-lo · 의식 흐림 --pxg-fog-lo · 혼미 --pxg-stu-lo) · 보호막 양은 보호막 막대의 진한 파랑(--pxg-sh-lo) ·
    남은 턴은 진한 글색(--ink · 예전 --ink3) · 능력치 줄의 값은 그 칸 머리 색(버프 --bth-buf 파랑 · 디버프 --bad 빨강) — 줄 이름은 기본 글색.
    글(템플릿) 안에는 한글을 쓰지 않는다 — 번역 빌드가 번역할 글로 잡는다 */
 const BTHV_CSS = `#fitIn.rdp-fit{position:relative;left:auto;top:auto;width:auto;height:auto;transform:none}
+.bthv .bth-ko{display:inline-block;margin-left:6px;padding:0 5px;font-style:normal;font-size:.86em;line-height:1.45;color:#fff1ea;background:#a3302a;box-shadow:inset 0 0 0 1px #d9604f;vertical-align:1px}
 #fitIn.rdp-fit .vtip{position:relative;left:0;top:0}
 .bthv .bth-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px}
 .bthv .bth-hd b{font-weight:400;color:var(--ink)}
@@ -23307,7 +23336,7 @@ function bthHtml(d, k){
   if(u.hp > 0 && p < 1) p = 1;
   if(u.hp < u.maxHp && p > 99) p = 99;
   const head = `<div class="vtp-sec bth-hd"><b>${esc(n.name || "")}</b><span class="g">${n.lv != null ? `Lv.${n.lv} · ` : ""}${esc(J.name || "")}</span>${u.alive ? "" : `<span class="dn">${BTHV_T.down}</span>`}</div>`;
-  const hp = `<div class="vtp-sec"><div class="vtp-st bth-hp${u.cs === 2 ? " stu" : u.cs === 1 ? " fog" : ""}"><span>${BTHV_T.hp}</span><b>${hide ? "???" : hpCur(u.hp) + " / " + hpCur(u.maxHp)}</b></div>`   // 체력 막대 색의 진한 쪽 (의식 흐림 · 혼미면 막대 색이 바뀐다)
+  const hp = `<div class="vtp-sec"><div class="vtp-st bth-hp${u.cs === 2 ? " stu" : u.cs === 1 ? " fog" : ""}"><span>${BTHV_T.hp}</span><b>${hide ? "???" : hpCur(u.hp) + " / " + hpCur(u.maxHp)}${!u.alive && u.hp > 0 ? `<i class="bth-ko">${BTHV_T.ko}</i>` : ""}</b></div>`   /* 1211 — 기절(쓰러졌는데 체력이 남음) 표 */   // 체력 막대 색의 진한 쪽 (의식 흐림 · 혼미면 막대 색이 바뀐다)
     + (u.sh > 0 && !hide ? `<div class="vtp-st bth-sh"><span>${BTHV_T.sh}</span><b>${fmtHp(u.sh)}</b></div>` : "") + `</div>`;
   const fx = (u.fx || []).filter(e => e && e.k !== "s");                      // 보호막(k s)은 체력 칸에 양으로
   const all = (u.cs ? [{e: {n: u.cs === 2 ? "혼미" : "의식 흐림", k: "mind"}, neg: true}] : [])   // 칩 줄과 같게 — 의식 흐림 · 혼미가 맨 앞
@@ -40478,6 +40507,7 @@ function openBattle(res, opt, onDone){ window.LV_SHOW_RES = res;   /* 레버 —
     if((f.pop || []).some(x => x.u === uids[k] && x.k === "miss")) return ["guard", SPR_T0];   /* 1206 PXLBATTLE — 회피: 방어 컷 */
     return [pxlIdle, 0];
   };
+  const KO_STARS = `<span class="ko-stars" aria-hidden="true"><i></i><i></i><i></i></span>`;   // 1211 — 기절 별 (그림 칸 .sprwrap 안 · 맨 끝)
   const unitOne = (f, n, k)=>{                                         // 1018 아홉째 — 유닛 하나 (통째로 그릴 때 · 바뀐 곳만 고칠 때 같은 HTML)
       const u = f.units[k];
       const hpP = clamp(u.hp/u.maxHp*100,0,100), shP = clamp(u.sh/u.maxHp*100,0,100);
@@ -40538,17 +40568,17 @@ function openBattle(res, opt, onDone){ window.LV_SHOW_RES = res;   /* 레버 —
       const say=talk&&age<1600&&u.alive?battleCallout(talk.call,talk.frame):null;
       const heroOn = u.alive && u.fx.some(x=> x.hero);                                     // 1015 — 영웅의 기상 상태
       const rd = !!(DROP && dropAt && k === DROP.k);                                      // 1018 — 유물을 떨어뜨리는 마지막 상대 (시체가 사라지고 유물이 뿅)
-      return `<div class="unit bf-unit team-${side} ${boss?'bf-boss':''} ${big?'bf-big':''} ${mobU?'bf-mob':''} ${u.alive?'':'dead hr-faint'} ${act?'act':''} ${heroOn?'hr-buff':''}${rd?' rdrop':''}${ent ? ent.cls(uids[k]) : ''}"
+      return `<div class="unit bf-unit team-${side} ${boss?'bf-boss':''} ${big?'bf-big':''} ${mobU?'bf-mob':''} ${u.alive?'':'dead hr-faint'}${!u.alive&&u.hp>0?' ko':''} ${act?'act':''} ${heroOn?'hr-buff':''}${rd?' rdrop':''}${ent ? ent.cls(uids[k]) : ''}"
         style="left:${x}%;top:${y}%;z-index:${rd ? 140 : Math.round(y)};--us:${bfJobScale(n.job)};--uz:${bfUiZoom(n.job)}${rd ? `;--rd-out:${Math.round(RD_OUT - (performance.now() - dropAt))}ms` : ""}${ent ? ent.css(uids[k]) : ""}" data-slot="${soloBoss?'boss':`${side}-${row}-${col}`}" data-uid="${uids[k]}"${isMon ? ` data-mon="${esc(n.job)}"` : ""} tabindex="0"
         aria-label="${esc(n.name)} 체력 ${hideHp? "???" : `${hpCur(u.hp)} / ${hpCur(u.maxHp)}`}, 행동 ${Math.round(u.atb*100)}%, 필살기 ${Math.round(u.ult)}%">
-        ${popHtml}${fxc}${spr}${ultFX}${heroOn ? HR_SPARK : ""}${rd ? dropHtml() : ""}
+        ${popHtml}${fxc}${spr.replace(/<\/div>$/, !u.alive && u.hp > 0 ? KO_STARS + "</div>" : "</div>")}${ultFX}${heroOn ? HR_SPARK : ""}${rd ? dropHtml() : ""}
         ${say?`<div class="bf-speech ${say.tone} ${talk.call.kind==='ult'?'ultimate':''}${talk.call.pers==='intro'?' timid':talk.call.pers==='boast'?' boast':''}" style="animation-delay:-${Math.round(age)}ms">${esc(say.text)}</div>`:''}
         <div class="bf-gauges" aria-hidden="true" data-hpt="${hideHp ? "???" : hpCur(u.hp) + " / " + hpCur(u.maxHp)}">
           <div class="bf-ult ${u.ult>=100?'ready':''}" style="--charge:${clamp(u.ult,0,100)}%"><span>${Math.round(u.ult)}</span></div>
           <div class="bf-meter hp${u.cs===2?' stupor':u.cs===1?' foggy':''}${shP>0?' shielded':''}"><i style="height:${hpP}%"></i>${shP>0?`<b class="bf-shield" style="height:${Math.min(100,shP)}%"></b>`:''}</div>
           <div class="bf-meter atb"><i style="height:${clamp(u.atb*100,0,100)}%"></i></div>
         </div>
-        <div class="bf-name"><small>${n.lv}</small> ${epiH(n.name)}</div>
+        <div class="bf-name"><small>${n.lv}</small> ${epiH(n.name)}${!u.alive && u.hp > 0 ? `<i class="ko-tag">기절</i>` : ""}</div>
         <div class="bf-status">${u.cs?battleStatusIcon({n:u.cs===2?'혼미':'의식 흐림',k:'mind'}):''}${u.fx.filter(x=>x.k!=='s').map(battleStatusIcon).join('')}</div>
       </div>`;
   };
@@ -40575,7 +40605,20 @@ function openBattle(res, opt, onDone){ window.LV_SHOW_RES = res;   /* 레버 —
      이제 같은 전투 창이고 판 모양(btKey — 로그 판 · 배속 · 연출 · 방향 · 유닛 수)이 같으면 창 · 전투판 · 유닛을 두고 그 장 HTML(unitOne)과 같게 맞춘다:
      유닛 class · style · aria · title · 게이지(막대 높이 — CSS 0.18초) · 상태 칸 · 도트 캔버스 data · 떠오르는 숫자 · 효과 · 필살기 무늬 · 말풍선 · 유물 상자는 장마다 새로.
      카메라 · 영웅의 기상 등이 그 사이 붙인 것은 예전처럼 걷고(전투판 · 카메라 · 유닛), 쿼터뷰 배치가 붙인 것(BT_KEEP)만 남긴다. BT_PATCH = false 면 예전처럼 통째로 */
-  const btKey = ()=> [battlePanel || "", speed, camOn() ? 1 : 0, bfOrient(), names.length].join("|");
+  const btKey = ()=> [speed, camOn() ? 1 : 0, bfOrient(), names.length].join("|");   // 1211 — 로그 · 상세 기록 창(battlePanel)은 뺐다 (panelSet 이 제자리에서 연다)
+  /* 1211 사용자 제보 '전투 중 로그 버튼을 연타하면 연출이 꼬인다' — 예전에는 누를 때마다 draw() 로 전투판을 다시 그려서
+     줌인 · 컷인 중인 카메라(.bf-cam 의 class · style)가 걷히고 창째 새로 만들어졌다. 이제는 아래 창 · 단추 글만 그 자리에서 바꾼다 */
+  const panelSet = k=>{
+    battlePanel = battlePanel === k ? null : k;
+    const m = document.querySelector(`#modalRoot .modal[data-bt="${btId}"]`), dr = m && m.querySelector("#battleDrawer");
+    if(!dr){ draw(); return; }
+    dr.hidden = !battlePanel;
+    dr.setAttribute("aria-label", battlePanel === "stats" ? "전투 상세 기록" : "전투 로그");
+    if(battlePanel){ const dh = drawerHtml(res.frames[i], res.frames.slice(0, i+1).slice(-90)); dr.innerHTML = dh; dr.__h = dh;
+      if(battlePanel === "log"){ const bl = dr.querySelector("#blog"); if(bl) bl.scrollTop = bl.scrollHeight; } }
+    m.querySelectorAll("[data-bpanel]").forEach(b=>{ const on = b.dataset.bpanel === battlePanel;
+      b.setAttribute("aria-expanded", on ? "true" : "false"); b.textContent = b.textContent.replace(/[▾▴]\s*$/, on ? "▾" : "▴"); });   // 글은 그대로 (대회 배치는 '로그' · 번역) — 화살표만
+  };
   const btSyncAttrs = (a, b)=>{
     const B = b.attributes;
     for(let q = 0; q < B.length; q++){ const {name, value} = B[q]; if(a.getAttribute(name) !== value) a.setAttribute(name, value); }
@@ -40599,7 +40642,11 @@ function openBattle(res, opt, onDone){ window.LV_SHOW_RES = res;   /* 레버 —
       : c.contains("hr-spark") ? "spark" : c.contains("rdrop-box") ? "drop" : c.contains("bf-speech") ? "say" : c.contains("bf-gauges") ? "gauges"
       : c.contains("bf-name") ? "name" : c.contains("bf-status") ? "status" : "other"; };
   const BT_FRESH = {pop: 1, fx: 1, ult: 1, say: 1, drop: 1, other: 1};   // 예전처럼 장마다 새로 (애니메이션 · 남은 시간을 HTML 이 들고 있다)
-  const btPatchSpr = (el, w)=>{
+  const btPatchSpr = (el, w)=>{ const ok = btPatchSpr0(el, w);
+    if(ok){ const ns = w.querySelector(":scope > .ko-stars"), ls = el.querySelector(":scope > .ko-stars");   // 1211 — 기절 별은 그림 칸에 붙었다 떨어진다 (캔버스는 그대로 두고 별만)
+      if(ns && !ls) el.appendChild(ns); else if(!ns && ls) ls.remove(); }
+    return ok; };
+  const btPatchSpr0 = (el, w)=>{
     if(w.classList.contains("mon") || el.classList.contains("mon")){            // 마물 — 같은 모습이고 번쩍이지 않으면 그대로
       const h = w.outerHTML;
       if(el.__h === h && !/(^|\s)(attack|win|hit)(\s|$)/.test(w.className)) return true;
@@ -40760,7 +40807,7 @@ function openBattle(res, opt, onDone){ window.LV_SHOW_RES = res;   /* 레버 —
     $("#modalRoot").querySelectorAll('[data-effect-label]').forEach(el=>el.onclick=ev=>{ev.stopPropagation();toast(el.dataset.effectLabel);});
     if(bs) bs.onscroll = ()=>{ SPR_BTSCROLL = bs.scrollTop; };
     const bl = $("#blog"); if(bl) bl.scrollTop = bl.scrollHeight;
-    $("#modalRoot").querySelectorAll('[data-bpanel]').forEach(btn=>btn.onclick=()=>{battlePanel=battlePanel===btn.dataset.bpanel?null:btn.dataset.bpanel;draw();});
+    $("#modalRoot").querySelectorAll('[data-bpanel]').forEach(btn=>btn.onclick=()=> panelSet(btn.dataset.bpanel));
     $("#bPlay").onclick = ()=> timer? pause() : play();
     $("#bDone").onclick = ()=>{
       if(i < res.frames.length-1){ if(noSkip) return; stopPlay(); if(window.TCOM) TCOM.skip(btId); i = res.frames.length-1; bgmEnd(); skipAt = performance.now(); draw(); return; }   // 1021 셋째 — 숨긴 단추를 눌러도 (시험의 click) 건너뛰지 않는다
@@ -44092,8 +44139,17 @@ function poll(){
   D.timer = 0;
   if(!D.fresh.size || D.busy) return;
   const els = freshEls(); if(!els.length) return;                                         // 다음에 그릴 때 다시 (after)
-  if(UI.view !== "plan" || modal() || fstOn() || document.hidden){ arm(); return; }
+  if(UI.view !== "plan" || document.hidden || covered(els)){ arm(); return; }
   deal(els);
+}
+/* 1211 사용자 제보 '전술 연구와 기초 체력 사이에 뭔가 있는데 안 보임 · 누르면 배치됨' — modal-open · .fst 같은 표지만 보고 기다리다
+   그 표지가 남아 있으면 숨긴 카드(.crec-wait)가 끝내 날아오지 않았다. 이제는 손패 자리를 실제로 무엇이 덮고 있는지 본다 (팝업 · 이야기 장면이 위에 있으면 기다린다) */
+function covered(els){
+  const zone = els[0] && els[0].closest(".sk-hand, .handrow"); if(!zone) return false;
+  const r = zone.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  if(r.width <= 0 || x < 0 || y < 0 || x > innerWidth || y > innerHeight) return false;   // 화면 밖(스크롤) — 덮인 것이 없으니 그대로 날린다
+  const hit = document.elementFromPoint(x, y), v = document.getElementById("view");
+  return !!hit && !!v && !v.contains(hit);
 }
 function deal(els){
   const sess = ++D.sess; D.busy = sess;
@@ -73883,6 +73939,13 @@ async function lvLever(cx){
   rowEl.addEventListener("mouseover", e => { const bx = e.target.closest(".cp-box"); if(!bx) return; const i = +bx.dataset.i; if(!canPeek(i) || i === hov) return;
     hov = i; const k = peek; peek = i; showPick(i); peek = k; if(i !== pick) els[i].classList.add("peek"); });
   rowEl.addEventListener("mouseleave", () => { if(hov == null) return; hov = null; if(pulled > 0 && !busy) showPick(peek != null ? peek : pick); });
+  /* 1211 사용자 — 연속 행동 칸(잭팟 아래 칸)에 마우스를 올려도 확정 줄에 그 기술 정보 (떨어진 칸만 · 내리면 원래대로) */
+  let bHov = -1;
+  bonusEl.addEventListener("mouseover", e => { const bx = e.target.closest(".cp-box"); if(!bx || busy || done) return;
+    const q = [...bonusEl.querySelectorAll(".cp-box")].indexOf(bx), x = bonuses[q]; if(!x || q === bHov) return;
+    bHov = q; els.forEach(el => el.classList.remove("peek")); pickEl.className = "lv-pick peek";
+    pickEl.innerHTML = `<span class="l1"><b>${x.ex ? "★★ " : x.gold ? "★ " : ""}${x.sk.name}</b>${infoLine(x)}</span><span class="l2">연속 행동</span>`; fitLines(); });
+  bonusEl.addEventListener("mouseleave", () => { if(bHov < 0) return; bHov = -1; if(pulled > 0 && !busy && !done) showPick(peek != null ? peek : pick); });
   rowEl.addEventListener("click", e => {
     const bx = e.target.closest(".cp-box"); if(!bx) return; const i = +bx.dataset.i; audioOn();
     if(e.target.closest(".lv-hold")){ if(tAllow("hold", i)) toggleHold(i); return; }
