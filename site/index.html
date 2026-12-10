@@ -2562,9 +2562,9 @@ html.ffop-pack.ffop-reveal #modalRoot [data-mon="mon_goddess"] img.monspr{
 .hs-comm{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .hs-comm a{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border:1px solid currentColor;border-radius:4px;color:inherit;text-decoration:none;font:inherit;font-size:12px;line-height:1.6;opacity:.8;cursor:pointer;transition:opacity .2s}
 .hs-comm a:hover,.hs-comm a:focus-visible{opacity:1}
-.hs-comm i{width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
-.hs-comm .hs-ic-discord{--ic:url(../assets/social/discord-white.svg)}
-.hs-comm .hs-ic-x{--ic:url(../assets/social/x-logo.svg);width:13px;height:13px}
+.hs-comm i{width:14px;height:14px;flex:none;display:inline-flex}
+.hs-comm i svg{width:100%;height:100%;display:block;fill:currentColor}
+.hs-comm .hs-ic-x{width:13px;height:13px}
 .hs-comm-ic a{padding:0;width:30px;height:30px;justify-content:center;border-radius:6px}
 .hs-comm-ic a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .title-menu .hs-comm{margin-top:4px;color:#998675}
@@ -10997,6 +10997,7 @@ function gradUnit(g){
   /* 졸업생 멘탈리티는 소수점을 버린 값으로 되살린다 — 리그에 올리는 값 · 순위표 · 전투력 표시가 모두 같아진다 */
   MENTAL.forEach(m=>{ if(g.ment[m.k] != null) st.ment[m.k] = Math.floor(g.ment[m.k]); });
   st.skMod = JSON.parse(JSON.stringify(g.skMod || {}));
+  if(Array.isArray(g.exSk) && g.exSk.some(Boolean)) st.exSk = JSON.parse(JSON.stringify(g.exSk));   // 1210 — 전수한 엑스트라 스킬 (졸업 기록 rec.exSk · 전투는 exBattle 이 그대로)
   st.relics = (g.relics||[]).map(r=>({id:"r"+RNG().toString(36).slice(2,9),
     grade:r.grade, name:r.name, aff:(r.aff||[]).map(a=>({k:a.k,n:a.n,v:a.v})), ...(r.kind? {kind:r.kind} : {})}));
   return st;
@@ -21191,6 +21192,7 @@ function graduateAll(){
       skillId: bestA.id, mod: {grade:bestA.m.grade|0, up:bestA.m.up|0}, from: dn(st), year: S.year});
     rec.gift = bestA.name;
     if(st.uniq) rec.uniq = st.uniq;   // 발렌타인 편지도 그 학생 말투로 (masterQ)
+    if(Array.isArray(st.exSk) && st.exSk.some(Boolean)) rec.exSk = JSON.parse(JSON.stringify(st.exSk));   // 1210 사용자 — 전수한 엑스트라 스킬도 졸업 기록에 (예전에는 졸업하면 사라졌다 · gradUnit 이 되살린다)
     cer.list.push(rec); cer.fame += fame; cer.gold += gold;
     cer.logs.push({h:`${_L`졸업 — <b>${dnH(st)}</b>(${JOBS[st.job].name}) 진로: <b>${c.n}</b>${c.dark? ` <span style="color:var(--bad)">${_L`(업보 ${karmaOf(st)})`}</span>`:""}${tr? ` <span style="color:var(--brass)">${_L`신뢰 ${trustBand(tr).step}`}</span>`:""}. ${reason}`}`, c: c.dark? (c.id==="lord"?"big":"bad") : (c.fame>=110?"big":(c.fame<20?"bad":"good"))});
     (st.relics||[]).forEach(r=> r && addRelicToPool(r));
@@ -22024,7 +22026,9 @@ window.QOL25 = {after: () => sideArt(false), sideArt, art: SIDE_ART};
 /* SIDEART2_START — 1209 PC 양옆 삽화 v2 (apply_sideart2.py · 목업 mockups/side-art-v2/plan.html · 'PC 사이드 삽화 배치 추천안.docx')
    · 밝은 삽화 9 는 왼쪽 · 어두운 삽화 7 은 오른쪽 · 인물이 가운데(책상)를 보게 몇 장은 좌우반전
    · 맞춤 — 얼굴 가운데: 그림마다 얼굴 가로 자리(fx)를 판 가운데에 · 좁은 판(1366 · 1440 화면)은 그림 폭의 SA2_K 만큼 보이게 줄이고 남는 아래는 같은 그림을 흐리게
-   · 계절마다 그 쪽 목록에서 무작위로 바꾼다 (바로 앞 그림은 빼고) · 세이브 S.sideArt = {key: '해-계절', l, r} — 다시 열어도 같은 계절이면 같은 그림
+   · 계절마다 그 쪽 목록에서 무작위로 바꾼다 (바로 앞 그림은 빼고) · 세이브 S.sideArt = {key: '해-계절', l, r, s}
+   · 1210 사용자 (플레이어 제보 '창을 다시 켜도 계속 드루이드 · 무영객만') — 게임을 다시 띄울 때도 바꾼다(s = 이 창의 표지가 다르면 다시 고른다) ·
+     그 쪽 목록 가운데 학원에 있는 직업을 먼저 (없으면 그 쪽 전부) — 예전에는 같은 계절이면 다시 열어도 같은 그림이었다
    · 바뀌는 순간 화면에 떠 있으면 앞 그림이 새 그림 위에서 1.2초 동안 사라진다 (크로스 페이드)
    · 예전 양옆 삽화(QOL25 · body::before / ::after)는 html.sa2 로 숨긴다 — QOL25.after 를 감싸 그릴 때마다 함께 */
 (function(){
@@ -22034,15 +22038,18 @@ const SA2_W = 1240;                         // 게임 판 폭 — 양옆 판 = (
 const box = {l: null, r: null}, shown = {l: null, r: null};
 let sess = null;                            // 학원이 없을 때(시작 화면) — 이 창에서 한 번 고른 것
 const find = (side, k) => SA2[side].find(a => a.k === k) || null;
+const SESS = Math.random().toString(36).slice(2, 8);   // 이 창(게임을 띄운 한 번)의 표지
 function pick(side, prev){
-  let L = SA2[side].map(a => a.k); if(L.length > 1) L = L.filter(k => k !== prev);
+  const held = new Set(((typeof S !== "undefined" && S && S.students) || []).map(x => x && x.job));
+  let L = SA2[side].map(a => a.k); const mine = L.filter(k => held.has(k)); if(mine.length) L = mine;   // 학원에 있는 직업 먼저
+  if(L.length > 1) L = L.filter(k => k !== prev);
   return L[Math.floor(Math.random() * L.length)];   // 연출 — 게임 난수와 상관없다
 }
 function want(){
   const has = typeof S !== "undefined" && S && S.year && S.phase;
   if(!has){ if(!sess) sess = {l: pick("l"), r: pick("r")}; return sess; }
   const key = S.year + "-" + S.phase, o = S.sideArt;
-  if(!o || o.key !== key || !find("l", o.l) || !find("r", o.r)) S.sideArt = {key, l: pick("l", o && o.l), r: pick("r", o && o.r)};
+  if(!o || o.key !== key || o.s !== SESS || !find("l", o.l) || !find("r", o.r)) S.sideArt = {key, s: SESS, l: pick("l", o && o.l), r: pick("r", o && o.r)};
   return S.sideArt;
 }
 function layer(a, w, H, cls){
@@ -25823,8 +25830,8 @@ function leagueRR(n){
 const SEASON_STEP  = 5 * 60 * 1000;        // 라운드 하나가 열리는 간격
 const SEASON_EVERY = 3 * 60 * 60 * 1000;   // 시즌이 새로 열리는 주기
 /* 빌드 표식 — 지금 보고 있는 파일이 언제 만들어진 것인지. wrap.py 가 갈아끼운다. */
-const BUILD = "1210-1414";
-const BUILD_TS = 1796879677935;   // 같은 순간의 밀리초 — 새 빌드인지 비교할 때 쓴다 (wrap_site.py 가 갈아끼운다)
+const BUILD = "1210-1501";
+const BUILD_TS = 1796882514495;   // 같은 순간의 밀리초 — 새 빌드인지 비교할 때 쓴다 (wrap_site.py 가 갈아끼운다)
 const SEASON_MIN   = 4;                    // 시즌이 열리기 위한 최소 팀 수
 /* 전투 규칙 판번호 —
    시즌 문서는 명단만 얼릴 뿐, 전투는 각자의 브라우저가 같은 시드로 다시 돌려서 맞춘다.
@@ -40179,7 +40186,7 @@ function openBattle(res, opt, onDone){ window.LV_SHOW_RES = res;   /* 레버 —
     if(window.__btDrawHook) window.__btDrawHook(i, false);              // 시험용 (tools/gen/sim/btpatch_check.py)
   };
   /* 1026 (FFOP) — 학원제 결승 장면: 다음 장에 대사가 있으면 세우고 끝나면 다시 재생 */
-  const step = ()=>{ if(window.FFOP && i<res.frames.length-1 && FFOP.hold(btId, i+1, pause, play)) return; if(i<res.frames.length-1){ i++; sfxFrame(res.frames[i]); if(i>=res.frames.length-1) bgmEnd(); draw(); } else { pause(); draw(); } };
+  const step = ()=>{ if(window.FFOP && i<res.frames.length-1 && FFOP.hold(btId, i+1, pause, play)) return; if(i<res.frames.length-1){ i++; sfxFrame(res.frames[i]); sfxKo(res.frames[i]); if(i>=res.frames.length-1) bgmEnd(); draw(); } else { pause(); draw(); } };
   /* ══ 스타일리시 연출 (0930) — 가로 화면 + 설정이 스타일리시일 때 ══
      행동 게이지 1000 을 0.1초에 100씩 채운다 → 차례가 온 학생과 스킬 대상을 가운데로 모아 줌인 →
      공격 1장(줌인 동안) · 2 · 3장(스킬명 외침) → 3장에서 피해 · 회복 숫자, 맞은 쪽은 피격 1 · 2장 뒤 멈춤 · 도움받은 쪽은 대기 1장 →
@@ -40583,16 +40590,16 @@ function openBattle(res, opt, onDone){ window.LV_SHOW_RES = res;   /* 레버 —
       if(!camOn()){ timer = null; draw(); play(); return; }                 // 세로로 바뀌면 심플 모드로
       let j = i+1; while(j < res.frames.length && !res.frames[j].call) j++;
       if(window.FFOP){ const g = FFOP.gate(btId, i+1, j); if(g){ if(!await g || camRun !== tok) return; continue; } }   // 1026 (FFOP) — 학원제 결승 장면: 다음 차례 앞 대사
-      if(j >= res.frames.length){ i++; sfxFrame(res.frames[i]); if(i >= res.frames.length-1) bgmEnd(); draw(); if(!await camW(tok, speed)) return; continue; }
+      if(j >= res.frames.length){ i++; sfxFrame(res.frames[i]); sfxKo(res.frames[i]); if(i >= res.frames.length-1) bgmEnd(); draw(); if(!await camW(tok, speed)) return; continue; }
       const a = res.frames[j].actor;
       window.NSF_TURN = {uid: a, ult: (res.frames[j].call && res.frames[j].call.kind === "ult") || res.frames[j].cls === "ult", f: res.frames[j], enc: (()=>{ for(let q = j - 1; q >= 0 && !res.frames[q].call; q--) if(res.frames[q].enc && res.frames[q].actor === a) return true; return false; })()}; { let lc = null; for(let q = j - 1; q >= 0 && !res.frames[q].call; q--) if(res.frames[q].lvc && res.frames[q].actor === a){ lc = res.frames[q].lvc; break; } if(lc && window.LVSLOT && LVSLOT.chain){ if(!await LVSLOT.chain(lc, ms => camW(tok, ms))) return; await camW(tok, 700); } } if(!await nsfOrderHold(nsfOrderFrame(res.frames[j], names, uids), ms => camW(tok, ms))) return;   /* 순서 카드 (목업 사본) */
       let p = j; while(p-1 > i && res.frames[p-1].actor === a && !res.frames[p-1].call && res.frames[p-1].cls !== "sec") p--;
-      if(i+1 < p){ i++; sfxFrame(res.frames[i]); draw(); if(!await camW(tok, speed*.6)) return; continue; }   // 사이에 낀 줄(지속 피해 · 알림)
+      if(i+1 < p){ i++; sfxFrame(res.frames[i]); sfxKo(res.frames[i]); draw(); if(!await camW(tok, speed*.6)) return; continue; }   // 사이에 낀 줄(지속 피해 · 알림)
       /* 필살기는 행동 게이지와 상관없이 바로 터진다 (1001) — 게이지 채우기 · 개방 줄 멈춤 없이 곧장 줌인 */
       const ultNow = res.frames[j].call && res.frames[j].call.kind === "ult";
       const lvChain = (()=>{ for(let q = j - 1; q >= 0 && !res.frames[q].call; q--) if(res.frames[q].lvc && res.frames[q].actor === a) return true; if(res.ffop){ for(let q = j - 1; q >= 0; q--) if(res.frames[q].call) return res.frames[q].actor === a; } return false; })();   /* 레버 — 연속 행동 · 1209 대본 전투(프롤로그)는 바로 앞 차례가 같은 학생이면 연속 행동 */
       if(!ultNow && !lvChain && !await camFill(tok, a, res.frames[i], res.frames[j])) return;
-      while(i < j-1){ i++; draw(); if(!ultNow && !await camW(tok, speed*.6)) return; }
+      while(i < j-1){ i++; sfxKo(res.frames[i]); draw(); if(!ultNow && !await camW(tok, speed*.6)) return; }
       if(j === BLP.first && !await camLine(tok, j, "first")) return;      // 1015 — 선공 대사 (게이지가 찬 뒤 · 기술 선택 앞)
       if(!ultNow && !await camPick(tok, j)) return;                       // 1015 — 체크포인트 ① 기술 선택
       if(window.LV_J != null){ j = window.LV_J; window.LV_J = null; if(i > j - 1) i = Math.max(0, j - 1); }   /* 레버 — 다시 셈한 기록의 외침 줄 자리 */
@@ -59270,10 +59277,14 @@ function wishUrl(place){
 }
 const WISH = _T("Steam에서 찜하기");
 const wishBtn = (place, cls) => `<a class="${cls || "btn primary"} hs-wish" href="${wishUrl(place)}" target="_blank" rel="noopener">${WISH}</a>`;
-const IC = {discord: "Discord", x: "X"};   /* 아이콘은 CSS 가림막(mask) — 글자 색을 따른다 (어두운 판 · 밝은 시작 화면 둘 다) */
+const IC = {discord: "Discord", x: "X"};
+/* 아이콘은 글 안에 그린 SVG — 글자 색(currentColor)을 따른다 (어두운 판 · 밝은 시작 화면 둘 다).
+   1210 사용자 '디코 · X 아이콘이 안 보인다' — 예전 CSS 가림막(mask: url(../assets/social/…))은 파일로 연 판 · PC 판(app:)에서 브라우저가 막아(CORS) 빈칸이었다 */
+const SVG = {discord: `<svg viewBox="0 0 126.644 96" aria-hidden="true"><path d="M81.15,0c-1.2376,2.1973-2.3489,4.4704-3.3591,6.794-9.5975-1.4396-19.3718-1.4396-28.9945,0-.985-2.3236-2.1216-4.5967-3.3591-6.794-9.0166,1.5407-17.8059,4.2431-26.1405,8.0568C2.779,32.5304-1.6914,56.3725.5312,79.8863c9.6732,7.1476,20.5083,12.603,32.0505,16.0884,2.6014-3.4854,4.8998-7.1981,6.8698-11.0623-3.738-1.3891-7.3497-3.1318-10.8098-5.1523.9092-.6567,1.7932-1.3386,2.6519-1.9953,20.281,9.547,43.7696,9.547,64.0758,0,.8587.7072,1.7427,1.3891,2.6519,1.9953-3.4601,2.0457-7.0718,3.7632-10.835,5.1776,1.97,3.8642,4.2683,7.5769,6.8698,11.0623,11.5419-3.4854,22.3769-8.9156,32.0509-16.0631,2.626-27.2771-4.496-50.9172-18.817-71.8548C98.9811,4.2684,90.1918,1.5659,81.1752.0505l-.0252-.0505ZM42.2802,65.4144c-6.2383,0-11.4159-5.6575-11.4159-12.6535s4.9755-12.6788,11.3907-12.6788,11.5169,5.708,11.4159,12.6788c-.101,6.9708-5.026,12.6535-11.3907,12.6535ZM84.3576,65.4144c-6.2637,0-11.3907-5.6575-11.3907-12.6535s4.9755-12.6788,11.3907-12.6788,11.4917,5.708,11.3906,12.6788c-.101,6.9708-5.026,12.6535-11.3906,12.6535Z"/></svg>`,
+  x: `<svg viewBox="0 0 1200 1227" aria-hidden="true"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"/></svg>`};
 function row(icOnly){
   return `<div class="hs-comm${icOnly ? " hs-comm-ic" : ""}">` + ["discord", "x"].filter(k => L[k]).map(k =>
-    `<a href="${L[k]}" target="_blank" rel="noopener" title="${IC[k]}" aria-label="${IC[k]}"><i class="hs-ic-${k}" aria-hidden="true"></i><span>${IC[k]}</span></a>`).join("") + `</div>`;
+    `<a href="${L[k]}" target="_blank" rel="noopener" title="${IC[k]}" aria-label="${IC[k]}"><i class="hs-ic-${k}" aria-hidden="true">${SVG[k]}</i><span>${IC[k]}</span></a>`).join("") + `</div>`;
 }
 const NOTE = _T("소식 · 패치 노트 · 버그 제보는 디스코드와 X 에서 전한다.");
 /* 시작 화면 — 저장 기록 줄 밑에 아이콘 둘 */
@@ -66016,6 +66027,8 @@ function masterSfxAt(e){
 }
 document.addEventListener("pointerdown", e => { const m = masterSfxAt(e); if(m && AWEB !== false && sfxGain() > 0) sfxLoad(SFX[m[1]].f); }, true);
 document.addEventListener("click", e => { const m = masterSfxAt(e); if(m) sfxPlay(m[1], m[2]); }, true);
+/* 쓰러짐 소리 — 줌인 차례 밖에서 쓰러진 줄 (지속 피해 · 차례 사이 줄 · 심플 연출). 줌인 차례(camTurn)는 제 자리에서 울린다 (1210 사용자 '가끔 의식을 잃을 때 소리가 안 난다') */
+function sfxKo(f){ if(f && (f.cls === "die" || (f.pop || []).some(x=> x.k === "die"))) sfxPlay("test_faint"); }
 /* 한 프레임에 실린 소리 */
 function sfxFrame(f, rate=1, active=()=>true){
   if(!f || !f.fx || !f.fx.s)return;
